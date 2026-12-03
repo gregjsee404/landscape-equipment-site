@@ -76,6 +76,7 @@ section{padding:80px 0}
 .card{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
 .card .img{aspect-ratio:16/10;background:#dfe8dd;display:grid;place-items:center;color:var(--green-2);position:relative}
 .card .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .img img.contain{object-fit:contain;background:#fff;padding:8px}
 .card .img small{position:absolute;bottom:10px;left:10px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.85);padding:2px 8px;border-radius:4px}
 .tag{z-index:1;position:absolute;top:12px;left:12px;background:var(--green);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
 .card .body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
@@ -277,7 +278,7 @@ footer a{color:#c4cec7;text-decoration:none}footer a:hover{color:#fff}
         </div>
       </article>
       <article class="card" data-type="golf">
-        <div class="img"><span class="tag">Golf</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 20h18"/><path d="M12 4v10"/><path d="M12 4l6 3-6 3"/></svg><small>Photo coming soon</small><img src="photos/2019-john-deere-2500e-hybrid-greens-mower.jpg" alt="2019 John Deere 2500E Hybrid Greens Mower" loading="lazy" onerror="this.remove()"></div>
+        <div class="img"><span class="tag">Golf</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 20h18"/><path d="M12 4v10"/><path d="M12 4l6 3-6 3"/></svg><small>Photo coming soon</small><img class="contain" src="photos/2019-john-deere-2500e-hybrid-greens-mower.jpg" alt="2019 John Deere 2500E Hybrid Greens Mower" loading="lazy" onerror="this.remove()"></div>
         <div class="body">
           <h3>2019 John Deere 2500E Hybrid Greens Mower</h3>
           <dl class="specs"><div><dt>Year</dt><dd>2019</dd></div><div><dt>Hours</dt><dd>1,090</dd></div><div><dt>Power</dt><dd>Gas, E-Cut</dd></div></dl>
@@ -317,7 +318,7 @@ footer a{color:#c4cec7;text-decoration:none}footer a:hover{color:#fff}
         </div>
       </article>
       <article class="card" data-type="land">
-        <div class="img"><span class="tag">Landscaping</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg><small>Photo coming soon</small><img src="photos/2021-exmark-lazer-z-e-series-60.jpg" alt="2021 Exmark Lazer Z E-Series 60" loading="lazy" onerror="this.remove()"></div>
+        <div class="img"><span class="tag">Landscaping</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg><small>Photo coming soon</small><img class="contain" src="photos/2021-exmark-lazer-z-e-series-60.jpg" alt="2021 Exmark Lazer Z E-Series 60" loading="lazy" onerror="this.remove()"></div>
         <div class="body">
           <h3>2021 Exmark Lazer Z E-Series 60"</h3>
           <dl class="specs"><div><dt>Year</dt><dd>2021</dd></div><div><dt>Hours</dt><dd>1,320</dd></div><div><dt>Engine</dt><dd>Kawasaki</dd></div></dl>
