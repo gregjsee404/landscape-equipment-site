@@ -35,7 +35,7 @@ header{background:var(--green);color:#fff;position:sticky;top:0;z-index:10}
 .nav .phone{color:#fff;font-weight:600;text-decoration:none}
 
 /* hero */
-.hero{background:linear-gradient(rgba(18,40,27,.88),rgba(18,40,27,.88)),repeating-linear-gradient(90deg,#2c5a3f 0 60px,#264f37 60px 120px);color:#fff;padding:88px 0 96px}
+.hero{background:linear-gradient(90deg,rgba(14,32,21,.92) 0%,rgba(14,32,21,.78) 55%,rgba(14,32,21,.55) 100%),url('https://images.unsplash.com/photo-1605144884374-ecbb643615f6?auto=format&fit=crop&w=1800&q=70') center/cover no-repeat,#1d3b2a;color:#fff;padding:88px 0 96px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}
 .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#b9d3c0;margin-bottom:16px}
 .hero h1{font-size:clamp(34px,5vw,56px);margin-bottom:20px}
@@ -75,8 +75,9 @@ section{padding:80px 0}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .card{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
 .card .img{aspect-ratio:16/10;background:#dfe8dd;display:grid;place-items:center;color:var(--green-2);position:relative}
+.card .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card .img small{position:absolute;bottom:10px;left:10px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.85);padding:2px 8px;border-radius:4px}
-.tag{position:absolute;top:12px;left:12px;background:var(--green);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.tag{z-index:1;position:absolute;top:12px;left:12px;background:var(--green);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
 .card .body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
 .card h3{font-size:19px}
 .specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
@@ -97,8 +98,9 @@ section{padding:80px 0}
 /* audiences */
 .aud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .aud article{border-radius:var(--radius);padding:36px;color:#fff;display:flex;flex-direction:column;gap:14px}
-.aud .golf{background:var(--green)}
-.aud .land{background:#3b4a3f}
+.aud article{min-height:380px;justify-content:flex-end}
+.aud .golf{background:linear-gradient(180deg,rgba(14,32,21,.25),rgba(14,32,21,.92) 70%),url('https://images.unsplash.com/photo-1776723670814-6f786c205117?auto=format&fit=crop&w=1200&q=70') center/cover,var(--green)}
+.aud .land{background:linear-gradient(180deg,rgba(20,26,22,.25),rgba(20,26,22,.92) 70%),url('https://images.unsplash.com/photo-1734303023491-db8037a21f09?auto=format&fit=crop&w=1200&q=70') center/cover,#3b4a3f}
 .aud h3{font-size:26px}
 .aud p{margin:0;color:#d6e3da}
 .aud ul{margin:0;padding-left:18px;color:#e6efe8}
@@ -259,7 +261,7 @@ footer a{color:#c4cec7;text-decoration:none}footer a:hover{color:#fff}
 
     <div class="grid" id="grid">
       <article class="card" data-type="golf">
-        <div class="img"><span class="tag">Golf</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 14V8h8l4 6"/></svg><small>Photo coming soon</small></div>
+        <div class="img"><span class="tag">Golf</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 14V8h8l4 6"/></svg><small>Photo coming soon</small><img src="photos/2018-toro-reelmaster-5510-crosstrax-awd.jpg" alt="2018 Toro Reelmaster 5510 CrossTrax AWD" loading="lazy" onerror="this.remove()"></div>
         <div class="body">
           <h3>2018 Toro Reelmaster 5510 CrossTrax AWD</h3>
           <dl class="specs"><div><dt>Year</dt><dd>2018</dd></div><div><dt>Hours</dt><dd>1,300</dd></div><div><dt>Drive</dt><dd>Diesel AWD</dd></div></dl>
@@ -267,7 +269,7 @@ footer a{color:#c4cec7;text-decoration:none}footer a:hover{color:#fff}
         </div>
       </article>
       <article class="card" data-type="golf">
-        <div class="img"><span class="tag">Golf</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 14V8h8l4 6"/></svg><small>Photo coming soon</small></div>
+        <div class="img"><span class="tag">Golf</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 14V8h8l4 6"/></svg><small>Photo coming soon</small><img src="photos/2019-toro-reelmaster-3550-d.jpg" alt="2019 Toro Reelmaster 3550-D" loading="lazy" onerror="this.remove()"></div>
         <div class="body">
           <h3>2019 Toro Reelmaster 3550-D</h3>
           <dl class="specs"><div><dt>Year</dt><dd>2019</dd></div><div><dt>Hours</dt><dd>1,400</dd></div><div><dt>Drive</dt><dd>Diesel 3WD</dd></div></dl>
@@ -275,7 +277,7 @@ footer a{color:#c4cec7;text-decoration:none}footer a:hover{color:#fff}
         </div>
       </article>
       <article class="card" data-type="golf">
-        <div class="img"><span class="tag">Golf</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 20h18"/><path d="M12 4v10"/><path d="M12 4l6 3-6 3"/></svg><small>Photo coming soon</small></div>
+        <div class="img"><span class="tag">Golf</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 20h18"/><path d="M12 4v10"/><path d="M12 4l6 3-6 3"/></svg><small>Photo coming soon</small><img src="photos/2019-john-deere-2500e-hybrid-greens-mower.jpg" alt="2019 John Deere 2500E Hybrid Greens Mower" loading="lazy" onerror="this.remove()"></div>
         <div class="body">
           <h3>2019 John Deere 2500E Hybrid Greens Mower</h3>
           <dl class="specs"><div><dt>Year</dt><dd>2019</dd></div><div><dt>Hours</dt><dd>1,090</dd></div><div><dt>Power</dt><dd>Gas, E-Cut</dd></div></dl>
@@ -283,7 +285,7 @@ footer a{color:#c4cec7;text-decoration:none}footer a:hover{color:#fff}
         </div>
       </article>
       <article class="card" data-type="golf">
-        <div class="img"><span class="tag">Golf</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 8h16"/><path d="M7 8v8M11 8v10M15 8v8M19 8v10"/></svg><small>Photo coming soon</small></div>
+        <div class="img"><span class="tag">Golf</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 8h16"/><path d="M7 8v8M11 8v10M15 8v8M19 8v10"/></svg><small>Photo coming soon</small><img src="photos/2017-toro-procore-648-aerator.jpg" alt="2017 Toro ProCore 648 Aerator" loading="lazy" onerror="this.remove()"></div>
         <div class="body">
           <h3>2017 Toro ProCore 648 Aerator</h3>
           <dl class="specs"><div><dt>Year</dt><dd>2017</dd></div><div><dt>Hours</dt><dd>860</dd></div><div><dt>Width</dt><dd>48" width</dd></div></dl>
@@ -291,7 +293,7 @@ footer a{color:#c4cec7;text-decoration:none}footer a:hover{color:#fff}
         </div>
       </article>
       <article class="card" data-type="golf">
-        <div class="img"><span class="tag">Golf</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 18h18"/><path d="M5 18l3-8h8l3 8"/><path d="M9 14h6"/></svg><small>Photo coming soon</small></div>
+        <div class="img"><span class="tag">Golf</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 18h18"/><path d="M5 18l3-8h8l3 8"/><path d="M9 14h6"/></svg><small>Photo coming soon</small><img src="photos/2020-toro-sand-pro-3040-bunker-rake.jpg" alt="2020 Toro Sand Pro 3040 Bunker Rake" loading="lazy" onerror="this.remove()"></div>
         <div class="body">
           <h3>2020 Toro Sand Pro 3040 Bunker Rake</h3>
           <dl class="specs"><div><dt>Year</dt><dd>2020</dd></div><div><dt>Hours</dt><dd>1,170</dd></div><div><dt>Incl.</dt><dd>Plow + rakes</dd></div></dl>
@@ -299,7 +301,7 @@ footer a{color:#c4cec7;text-decoration:none}footer a:hover{color:#fff}
         </div>
       </article>
       <article class="card" data-type="utility">
-        <div class="img"><span class="tag">Utility</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="9" width="13" height="6" rx="1"/><path d="M15 11h4l3 4H15"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><small>Photo coming soon</small></div>
+        <div class="img"><span class="tag">Utility</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="9" width="13" height="6" rx="1"/><path d="M15 11h4l3 4H15"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><small>Photo coming soon</small><img src="photos/2019-toro-workman-hdx-d.jpg" alt="2019 Toro Workman HDX-D" loading="lazy" onerror="this.remove()"></div>
         <div class="body">
           <h3>2019 Toro Workman HDX-D</h3>
           <dl class="specs"><div><dt>Year</dt><dd>2019</dd></div><div><dt>Hours</dt><dd>1,850</dd></div><div><dt>Drive</dt><dd>Diesel 2WD</dd></div></dl>
@@ -307,7 +309,7 @@ footer a{color:#c4cec7;text-decoration:none}footer a:hover{color:#fff}
         </div>
       </article>
       <article class="card" data-type="utility">
-        <div class="img"><span class="tag">Utility</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="9" width="13" height="6" rx="1"/><path d="M15 11h4l3 4H15"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><small>Photo coming soon</small></div>
+        <div class="img"><span class="tag">Utility</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="9" width="13" height="6" rx="1"/><path d="M15 11h4l3 4H15"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><small>Photo coming soon</small><img src="photos/2013-toro-workman-hdx.jpg" alt="2013 Toro Workman HDX" loading="lazy" onerror="this.remove()"></div>
         <div class="body">
           <h3>2013 Toro Workman HDX</h3>
           <dl class="specs"><div><dt>Year</dt><dd>2013</dd></div><div><dt>Hours</dt><dd>4,650</dd></div><div><dt>Drive</dt><dd>Gas 2WD</dd></div></dl>
@@ -315,7 +317,7 @@ footer a{color:#c4cec7;text-decoration:none}footer a:hover{color:#fff}
         </div>
       </article>
       <article class="card" data-type="land">
-        <div class="img"><span class="tag">Landscaping</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg><small>Photo coming soon</small></div>
+        <div class="img"><span class="tag">Landscaping</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg><small>Photo coming soon</small><img src="photos/2021-exmark-lazer-z-e-series-60.jpg" alt="2021 Exmark Lazer Z E-Series 60" loading="lazy" onerror="this.remove()"></div>
         <div class="body">
           <h3>2021 Exmark Lazer Z E-Series 60"</h3>
           <dl class="specs"><div><dt>Year</dt><dd>2021</dd></div><div><dt>Hours</dt><dd>1,320</dd></div><div><dt>Engine</dt><dd>Kawasaki</dd></div></dl>
@@ -323,7 +325,7 @@ footer a{color:#c4cec7;text-decoration:none}footer a:hover{color:#fff}
         </div>
       </article>
       <article class="card" data-type="land">
-        <div class="img"><span class="tag">Landscaping</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg><small>Photo coming soon</small></div>
+        <div class="img"><span class="tag">Landscaping</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg><small>Photo coming soon</small><img src="photos/exmark-lazer-z-x-series-60-rear-discharge.jpg" alt="Exmark Lazer Z X-Series 60 Rear Discharge" loading="lazy" onerror="this.remove()"></div>
         <div class="body">
           <h3>Exmark Lazer Z X-Series 60" Rear Discharge</h3>
           <dl class="specs"><div><dt>Year</dt><dd>2019</dd></div><div><dt>Hours</dt><dd>500</dd></div><div><dt>Engine</dt><dd>Kohler EFI</dd></div></dl>
@@ -377,6 +379,7 @@ footer a{color:#c4cec7;text-decoration:none}footer a:hover{color:#fff}
       <span class="eyebrow" style="color:var(--accent)">Sell or trade in</span>
       <h2 id="sell-title" style="font-size:clamp(28px,3.5vw,38px)">Turn retired equipment into capital.</h2>
       <p style="color:var(--muted)">Golf courses and landscape companies upgrade on a cycle. We buy single units and full fleets.</p>
+      <img src="https://images.unsplash.com/photo-1629335493470-f22db7852d39?auto=format&fit=crop&w=1200&q=70" alt="Ride-on mower parked on a freshly cut lawn" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-top:20px">
       <ol class="steps">
         <li><b>1</b><div><strong>Tell us what you have</strong><p>Make, model, year, hours and a few photos.</p></div></li>
         <li><b>2</b><div><strong>Get an offer</strong><p>We review and send a cash or trade-in offer.</p></div></li>
@@ -417,7 +420,7 @@ footer a{color:#c4cec7;text-decoration:none}footer a:hover{color:#fff}
       <div><h4>Sell</h4><ul><li><a href="#sell">Request an offer</a></li><li><a href="#sell">Trade-ins</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="tel:0000000000">[(555) 000-0000]</a></li><li><a href="mailto:sales@example.com">[sales@yourdomain.com]</a></li><li>[Hours: Mon–Fri 8–5]</li></ul></div>
     </div>
-    <div class="legal"><span>© 2026 [Company Name]. All rights reserved.</span><span>Equipment sold as-is unless otherwise stated.</span></div>
+    <div class="legal"><span>© 2026 [Company Name]. All rights reserved.</span><span>Equipment sold as-is unless otherwise stated. Stock photos via <a href="https://unsplash.com" style="text-decoration:underline">Unsplash</a>: Welcome, Bernd Dittrich, Michael Smith, Erik Mclean.</span></div>
   </div>
 </footer>
 
