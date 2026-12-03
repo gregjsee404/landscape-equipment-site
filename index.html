@@ -142,6 +142,17 @@ form.panel{background:var(--ground);border:1px solid var(--line);border-radius:v
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .thumbs button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(15,34,51,.75);color:#fff;cursor:pointer;font-size:16px;line-height:1}
 .thumbs p{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}
+dialog#info-dialog{border:0;border-radius:12px;padding:0;width:min(560px,calc(100% - 32px));box-shadow:0 30px 60px rgba(15,34,51,.3)}
+dialog#info-dialog::backdrop{background:rgba(15,34,51,.55)}
+.modal{padding:28px;background:linear-gradient(180deg,#fff,#f2f8fd)}
+.modal-head{display:flex;justify-content:space-between;gap:16px;margin-bottom:18px}
+.modal-head h2{font-size:24px;margin:4px 0}
+.modal-unit{margin:0;color:var(--muted)}
+.close{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;cursor:pointer;color:var(--ink)}
+.checks{border:0;padding:0;margin:0 0 14px;display:flex;flex-direction:column;gap:8px}
+.checks legend{font-size:14px;font-weight:600;margin-bottom:6px;padding:0}
+.checks label{display:flex;gap:10px;align-items:center;min-height:32px;font-size:15px}
+.checks input{width:18px;height:18px;accent-color:var(--green-2)}
 /* footer */
 footer{background:linear-gradient(180deg,#0f3b5f,#0a2740);color:#c9dbea;padding:56px 0 28px}
 .foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
@@ -295,7 +306,7 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
           <span class="stock">Stock #RDX-1001 · Inspected</span>
           <h3>2018 Toro Reelmaster 5510 CrossTrax AWD</h3>
           <dl class="specs"><div><dt>Year</dt><dd>2018</dd></div><div><dt>Hours</dt><dd>1,300</dd></div><div><dt>Drive</dt><dd>Diesel AWD</dd></div></dl>
-          <div class="foot"><span class="price">$24,900</span><a class="btn btn-outline" href="#contact">Request Info</a></div>
+          <div class="foot"><span class="price">$24,900</span><button type="button" class="btn btn-outline js-info">Request Info</button></div>
         </div>
       </article>
       <article class="card" data-type="golf" data-cat="fairway" data-make="Toro" data-price="19500" data-hours="1400" data-year="2019">
@@ -304,7 +315,7 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
           <span class="stock">Stock #RDX-1002 · Inspected</span>
           <h3>2019 Toro Reelmaster 3550-D</h3>
           <dl class="specs"><div><dt>Year</dt><dd>2019</dd></div><div><dt>Hours</dt><dd>1,400</dd></div><div><dt>Drive</dt><dd>Diesel 3WD</dd></div></dl>
-          <div class="foot"><span class="price">$19,500</span><a class="btn btn-outline" href="#contact">Request Info</a></div>
+          <div class="foot"><span class="price">$19,500</span><button type="button" class="btn btn-outline js-info">Request Info</button></div>
         </div>
       </article>
       <article class="card" data-type="golf" data-cat="greens" data-make="John Deere" data-price="18500" data-hours="1090" data-year="2019">
@@ -313,7 +324,7 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
           <span class="stock">Stock #RDX-1003 · Inspected</span>
           <h3>2019 John Deere 2500E Hybrid Greens Mower</h3>
           <dl class="specs"><div><dt>Year</dt><dd>2019</dd></div><div><dt>Hours</dt><dd>1,090</dd></div><div><dt>Power</dt><dd>Gas, E-Cut</dd></div></dl>
-          <div class="foot"><span class="price">$18,500</span><a class="btn btn-outline" href="#contact">Request Info</a></div>
+          <div class="foot"><span class="price">$18,500</span><button type="button" class="btn btn-outline js-info">Request Info</button></div>
         </div>
       </article>
       <article class="card" data-type="golf" data-cat="aerator" data-make="Toro" data-price="22500" data-hours="860" data-year="2017">
@@ -322,7 +333,7 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
           <span class="stock">Stock #RDX-1004 · Inspected</span>
           <h3>2017 Toro ProCore 648 Aerator</h3>
           <dl class="specs"><div><dt>Year</dt><dd>2017</dd></div><div><dt>Hours</dt><dd>860</dd></div><div><dt>Width</dt><dd>48" width</dd></div></dl>
-          <div class="foot"><span class="price">$22,500</span><a class="btn btn-outline" href="#contact">Request Info</a></div>
+          <div class="foot"><span class="price">$22,500</span><button type="button" class="btn btn-outline js-info">Request Info</button></div>
         </div>
       </article>
       <article class="card" data-type="golf" data-cat="rake" data-make="Toro" data-price="10900" data-hours="1170" data-year="2020">
@@ -331,7 +342,7 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
           <span class="stock">Stock #RDX-1005 · Inspected</span>
           <h3>2020 Toro Sand Pro 3040 Bunker Rake</h3>
           <dl class="specs"><div><dt>Year</dt><dd>2020</dd></div><div><dt>Hours</dt><dd>1,170</dd></div><div><dt>Incl.</dt><dd>Plow + rakes</dd></div></dl>
-          <div class="foot"><span class="price">$10,900</span><a class="btn btn-outline" href="#contact">Request Info</a></div>
+          <div class="foot"><span class="price">$10,900</span><button type="button" class="btn btn-outline js-info">Request Info</button></div>
         </div>
       </article>
       <article class="card" data-type="utility" data-cat="utility" data-make="Toro" data-price="23900" data-hours="1850" data-year="2019">
@@ -340,7 +351,7 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
           <span class="stock">Stock #RDX-1006 · Inspected</span>
           <h3>2019 Toro Workman HDX-D</h3>
           <dl class="specs"><div><dt>Year</dt><dd>2019</dd></div><div><dt>Hours</dt><dd>1,850</dd></div><div><dt>Drive</dt><dd>Diesel 2WD</dd></div></dl>
-          <div class="foot"><span class="price">$23,900</span><a class="btn btn-outline" href="#contact">Request Info</a></div>
+          <div class="foot"><span class="price">$23,900</span><button type="button" class="btn btn-outline js-info">Request Info</button></div>
         </div>
       </article>
       <article class="card" data-type="utility" data-cat="utility" data-make="Toro" data-price="10900" data-hours="4650" data-year="2013">
@@ -349,7 +360,7 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
           <span class="stock">Stock #RDX-1007 · Inspected</span>
           <h3>2013 Toro Workman HDX</h3>
           <dl class="specs"><div><dt>Year</dt><dd>2013</dd></div><div><dt>Hours</dt><dd>4,650</dd></div><div><dt>Drive</dt><dd>Gas 2WD</dd></div></dl>
-          <div class="foot"><span class="price">$10,900</span><a class="btn btn-outline" href="#contact">Request Info</a></div>
+          <div class="foot"><span class="price">$10,900</span><button type="button" class="btn btn-outline js-info">Request Info</button></div>
         </div>
       </article>
       <article class="card" data-type="land" data-cat="zeroturn" data-make="Exmark" data-price="6900" data-hours="1320" data-year="2021">
@@ -358,7 +369,7 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
           <span class="stock">Stock #RDX-1008 · Inspected</span>
           <h3>2021 Exmark Lazer Z E-Series 60"</h3>
           <dl class="specs"><div><dt>Year</dt><dd>2021</dd></div><div><dt>Hours</dt><dd>1,320</dd></div><div><dt>Engine</dt><dd>Kawasaki</dd></div></dl>
-          <div class="foot"><span class="price">$6,900</span><a class="btn btn-outline" href="#contact">Request Info</a></div>
+          <div class="foot"><span class="price">$6,900</span><button type="button" class="btn btn-outline js-info">Request Info</button></div>
         </div>
       </article>
       <article class="card" data-type="land" data-cat="zeroturn" data-make="Exmark" data-price="9400" data-hours="500" data-year="2019">
@@ -367,7 +378,7 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
           <span class="stock">Stock #RDX-1009 · Inspected</span>
           <h3>Exmark Lazer Z X-Series 60" Rear Discharge</h3>
           <dl class="specs"><div><dt>Year</dt><dd>2019</dd></div><div><dt>Hours</dt><dd>500</dd></div><div><dt>Engine</dt><dd>Kohler EFI</dd></div></dl>
-          <div class="foot"><span class="price">$9,400</span><a class="btn btn-outline" href="#contact">Request Info</a></div>
+          <div class="foot"><span class="price">$9,400</span><button type="button" class="btn btn-outline js-info">Request Info</button></div>
         </div>
       </article>
     </div>
@@ -493,6 +504,34 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
   </div>
 </footer>
 
+<dialog id="info-dialog" aria-labelledby="info-title">
+  <form method="dialog" class="modal" id="info-form">
+    <div class="modal-head">
+      <div>
+        <span class="stock" id="info-stock"></span>
+        <h2 id="info-title">Request info</h2>
+        <p id="info-unit" class="modal-unit"></p>
+      </div>
+      <button type="button" class="close" id="info-close" aria-label="Close">×</button>
+    </div>
+    <div class="field"><label for="i-name">Name</label><input id="i-name" name="name" required autocomplete="name"></div>
+    <div class="two">
+      <div class="field"><label for="i-email">Email</label><input id="i-email" name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="i-phone">Phone <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input id="i-phone" name="phone" type="tel" autocomplete="tel"></div>
+    </div>
+    <fieldset class="checks">
+      <legend>I'd also like</legend>
+      <label><input type="checkbox" name="extras" value="shipping"> A shipping quote</label>
+      <label><input type="checkbox" name="extras" value="trade-in"> To discuss a trade-in</label>
+      <label><input type="checkbox" name="extras" value="media"> More photos or a video</label>
+    </fieldset>
+    <div class="field"><label for="i-msg">Message <span style="font-weight:400;color:var(--muted)">(optional)</span></label><textarea id="i-msg" name="message" rows="3"></textarea></div>
+    <input type="hidden" name="unit" id="i-unit">
+    <button class="btn btn-primary" type="submit" style="width:100%">Send Request</button>
+    <p class="form-msg" id="info-msg" role="status">Thanks! We'll be in touch shortly. (This form isn't connected yet. Hook it up to a form service before launch.)</p>
+  </form>
+</dialog>
+
 <script>
 (function(){
   var grid=document.getElementById('grid');
@@ -535,6 +574,23 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
   ['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
   ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
   drop.addEventListener('drop',function(e){add(e.dataTransfer.files);});
+  var dlg=document.getElementById('info-dialog'),iform=document.getElementById('info-form'),imsg=document.getElementById('info-msg');
+  document.querySelectorAll('.js-info').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var card=btn.closest('.card'),name=card.querySelector('h3').textContent,
+          stock=card.querySelector('.stock').textContent.split(' · ')[0],price=card.querySelector('.price').textContent;
+      document.getElementById('info-title').textContent='Request info';
+      document.getElementById('info-unit').textContent=name+' · '+price;
+      document.getElementById('info-stock').textContent=stock;
+      document.getElementById('i-unit').value=stock+' – '+name;
+      iform.reset();document.getElementById('i-unit').value=stock+' – '+name;imsg.style.display='none';
+      if(dlg.showModal){dlg.showModal();}else{dlg.setAttribute('open','');}
+      document.getElementById('i-name').focus();
+    });
+  });
+  document.getElementById('info-close').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+  iform.addEventListener('submit',function(e){e.preventDefault();imsg.style.display='block';});
   document.getElementById('sell-form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('form-msg').style.display='block';});
 })();
 </script>
