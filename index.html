@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Company Name] | Used Turf &amp; Landscape Equipment</title>
+<meta name="description" content="Inspected, ready-to-work used turf and landscape equipment for golf courses and commercial landscapers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1d3b2a; --green-2:#2c5a3f; --turf:#e8efe6; --ground:#f7f8f5;
+  --ink:#16201a; --muted:#4f5d54; --line:#d5ddd4; --accent:#c9561a; --accent-d:#a8440f;
+  --radius:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--ground);line-height:1.55}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15;margin:0}
+a{color:var(--green-2)} a:hover{color:var(--green)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:15px;font-family:inherit}
+.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent-d);color:#fff}
+.btn-ghost{border-color:#fff;color:#fff;background:transparent}.btn-ghost:hover{background:#fff;color:var(--green)}
+.btn-outline{border-color:var(--green);color:var(--green);background:transparent}.btn-outline:hover{background:var(--green);color:#fff}
+
+/* header */
+header{background:var(--green);color:#fff;position:sticky;top:0;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px}
+.brand:hover{color:#fff}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{color:#dfe9e1;text-decoration:none;font-weight:500}.nav ul a:hover{color:#fff}
+.nav .phone{color:#fff;font-weight:600;text-decoration:none}
+
+/* hero */
+.hero{background:linear-gradient(rgba(18,40,27,.88),rgba(18,40,27,.88)),repeating-linear-gradient(90deg,#2c5a3f 0 60px,#264f37 60px 120px);color:#fff;padding:88px 0 96px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#b9d3c0;margin-bottom:16px}
+.hero h1{font-size:clamp(34px,5vw,56px);margin-bottom:20px}
+.hero p{font-size:18px;color:#d6e3da;max-width:560px;margin:0 0 28px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.search{background:#fff;color:var(--ink);border-radius:var(--radius);padding:28px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.search h2{font-size:22px;margin-bottom:16px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:14px;font-weight:600}
+.field select,.field input,.field textarea{min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+.search .btn{width:100%}
+
+/* trust strip */
+.strip{background:#fff;border-bottom:1px solid var(--line)}
+.strip ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.strip li{display:flex;gap:12px;align-items:center;font-weight:600;font-size:15px}
+.strip svg{flex:none;color:var(--green-2)}
+
+section{padding:80px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(28px,3.5vw,38px)}
+.section-head p{color:var(--muted);margin:8px 0 0;max-width:560px}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink);transition:border-color .15s, transform .15s}
+.cat:hover{border-color:var(--green-2);transform:translateY(-2px);color:var(--ink)}
+.cat .ico{width:48px;height:48px;border-radius:10px;background:var(--turf);display:grid;place-items:center;color:var(--green)}
+.cat strong{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.cat span{color:var(--muted);font-size:14px}
+
+/* inventory */
+.inventory{background:var(--turf)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--green-2);background:transparent;color:var(--green);font:inherit;font-weight:600;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.card .img{aspect-ratio:16/10;background:#dfe8dd;display:grid;place-items:center;color:var(--green-2);position:relative}
+.card .img small{position:absolute;bottom:10px;left:10px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.85);padding:2px 8px;border-radius:4px}
+.tag{position:absolute;top:12px;left:12px;background:var(--green);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card h3{font-size:19px}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.specs div{background:var(--ground);border-radius:6px;padding:8px 10px}
+.specs dt{font-size:12px;color:var(--muted)}
+.specs dd{margin:0;font-weight:600;font-size:14px}
+.card .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.price{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;color:var(--green)}
+.note{font-size:13px;color:var(--muted);margin-top:20px}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.why article{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.why .num{font-family:"Space Grotesk",sans-serif;font-size:14px;font-weight:700;color:var(--accent);margin-bottom:10px;display:block}
+.why h3{font-size:20px;margin-bottom:8px}
+.why p{color:var(--muted);margin:0}
+
+/* audiences */
+.aud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.aud article{border-radius:var(--radius);padding:36px;color:#fff;display:flex;flex-direction:column;gap:14px}
+.aud .golf{background:var(--green)}
+.aud .land{background:#3b4a3f}
+.aud h3{font-size:26px}
+.aud p{margin:0;color:#d6e3da}
+.aud ul{margin:0;padding-left:18px;color:#e6efe8}
+.aud .btn{align-self:flex-start;margin-top:6px}
+
+/* sell form */
+.sell{background:#fff;border-top:1px solid var(--line)}
+.sell-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.steps{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:18px}
+.steps li{display:flex;gap:14px}
+.steps b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--turf);color:var(--green);display:grid;place-items:center;font-family:"Space Grotesk",sans-serif}
+.steps p{margin:2px 0 0;color:var(--muted)}
+form.panel{background:var(--ground);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form-msg{display:none;margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--turf);color:var(--green);font-weight:600}
+
+/* footer */
+footer{background:var(--ink);color:#c4cec7;padding:56px 0 28px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{color:#fff;font-family:"Space Grotesk",sans-serif;margin:0 0 12px;font-size:16px}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+footer a{color:#c4cec7;text-decoration:none}footer a:hover{color:#fff}
+.legal{border-top:1px solid #2c3830;margin-top:40px;padding-top:20px;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:960px){
+  .hero-grid,.sell-grid{grid-template-columns:1fr}
+  .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid,.why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .nav ul{display:none}
+  .grid,.why,.aud,.cats,.two{grid-template-columns:1fr}
+  section{padding:56px 0}
+  .hero{padding:56px 0 64px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="[Company Name] home">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#c9561a"/><path d="M8 22c3-8 6-12 8-12s5 4 8 12" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="16" cy="10" r="2" fill="#fff"/></svg>
+      [Company Name]
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#inventory">Inventory</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#sell">Sell / Trade-In</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="phone" href="tel:0000000000">[(555) 000-0000]</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Used turf &amp; landscape equipment</span>
+      <h1 id="hero-title">Course-ready equipment without the new-equipment price.</h1>
+      <p>Inspected, serviced and ready to work. Reel and rotary mowers, utility vehicles, aerators and sprayers for golf courses and commercial landscape crews.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#inventory">Browse Inventory</a>
+        <a class="btn btn-ghost" href="#sell">Sell Your Equipment</a>
+      </div>
+    </div>
+    <form class="search" aria-labelledby="search-title" onsubmit="event.preventDefault();document.getElementById('inventory').scrollIntoView();">
+      <h2 id="search-title">Find equipment</h2>
+      <div class="field">
+        <label for="s-cat">Category</label>
+        <select id="s-cat">
+          <option>All categories</option>
+          <option>Reel / fairway mowers</option>
+          <option>Greens mowers</option>
+          <option>Rotary &amp; zero-turn mowers</option>
+          <option>Utility vehicles</option>
+          <option>Aerators</option>
+          <option>Sprayers &amp; spreaders</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="s-buyer">I'm buying for a</label>
+        <select id="s-buyer">
+          <option>Golf course</option>
+          <option>Commercial landscaping company</option>
+          <option>Municipality / parks</option>
+          <option>Sports field / school</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="s-budget">Budget</label>
+        <select id="s-budget">
+          <option>Any budget</option>
+          <option>Under $10,000</option>
+          <option>$10,000 – $25,000</option>
+          <option>$25,000 – $50,000</option>
+          <option>$50,000+</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" type="submit">Search Inventory</button>
+    </form>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <ul>
+      <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>Multi-point inspection</li>
+      <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="7" width="14" height="10" rx="1"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Delivery available</li>
+      <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg>Fleet &amp; bulk pricing</li>
+      <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 0115-6.7L21 8M21 3v5h-5M21 12a9 9 0 01-15 6.7L3 16M3 21v-5h5"/></svg>Trade-ins accepted</li>
+    </ul>
+  </div>
+</div>
+
+<section id="categories" aria-labelledby="cat-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2 id="cat-title">Shop by category</h2>
+        <p>Everything a grounds crew needs, from greens to roughs to the maintenance yard.</p>
+      </div>
+    </div>
+    <div class="cats">
+      <a class="cat" href="#inventory"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 14V8h8l4 6"/></svg></div><strong>Fairway mowers</strong><span>5-gang &amp; 7-gang reel units</span></a>
+      <a class="cat" href="#inventory"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20h18"/><path d="M12 4v10"/><path d="M12 4l6 3-6 3"/></svg></div><strong>Greens mowers</strong><span>Riding triplex &amp; walk-behind</span></a>
+      <a class="cat" href="#inventory"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg></div><strong>Rotary &amp; zero-turn</strong><span>Rough, trim &amp; commercial decks</span></a>
+      <a class="cat" href="#inventory"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="9" width="13" height="6" rx="1"/><path d="M15 11h4l3 4H15"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><strong>Utility vehicles</strong><span>Gas, diesel &amp; electric</span></a>
+      <a class="cat" href="#inventory"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h16"/><path d="M7 8v8M11 8v10M15 8v8M19 8v10"/></svg></div><strong>Aerators</strong><span>Walk-behind &amp; tractor-mounted</span></a>
+      <a class="cat" href="#inventory"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c3 4 5 7 5 10a5 5 0 01-10 0c0-3 2-6 5-10z"/></svg></div><strong>Sprayers &amp; spreaders</strong><span>Turf sprayers, topdressers</span></a>
+      <a class="cat" href="#inventory"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18h18"/><path d="M5 18l3-8h8l3 8"/><path d="M9 14h6"/></svg></div><strong>Bunker rakes</strong><span>Sand &amp; infield groomers</span></a>
+      <a class="cat" href="#inventory"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="16" r="4"/><circle cx="18" cy="17" r="3"/><path d="M7 12V6h6l3 8"/></svg></div><strong>Compact tractors</strong><span>With loaders &amp; attachments</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="inventory" class="inventory" aria-labelledby="inv-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2 id="inv-title">Featured inventory</h2>
+        <p>Every unit is inspected and comes with hours, service history and photos on request.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter inventory">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="golf" aria-pressed="false">Golf</button>
+        <button type="button" data-filter="land" aria-pressed="false">Landscaping</button>
+        <button type="button" data-filter="utility" aria-pressed="false">Utility</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+      <article class="card" data-type="golf">
+        <div class="img"><span class="tag">Golf</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 14V8h8l4 6"/></svg><small>Photo coming soon</small></div>
+        <div class="body">
+          <h3>5-Gang Fairway Reel Mower</h3>
+          <dl class="specs"><div><dt>Year</dt><dd>[Year]</dd></div><div><dt>Hours</dt><dd>[Hrs]</dd></div><div><dt>Drive</dt><dd>Diesel 4WD</dd></div></dl>
+          <div class="foot"><span class="price">[Price]</span><a class="btn btn-outline" href="#contact">Request Info</a></div>
+        </div>
+      </article>
+      <article class="card" data-type="golf">
+        <div class="img"><span class="tag">Golf</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 20h18"/><path d="M12 4v10"/><path d="M12 4l6 3-6 3"/></svg><small>Photo coming soon</small></div>
+        <div class="body">
+          <h3>Riding Triplex Greens Mower</h3>
+          <dl class="specs"><div><dt>Year</dt><dd>[Year]</dd></div><div><dt>Hours</dt><dd>[Hrs]</dd></div><div><dt>Power</dt><dd>Hybrid</dd></div></dl>
+          <div class="foot"><span class="price">[Price]</span><a class="btn btn-outline" href="#contact">Request Info</a></div>
+        </div>
+      </article>
+      <article class="card" data-type="utility">
+        <div class="img"><span class="tag">Utility</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="9" width="13" height="6" rx="1"/><path d="M15 11h4l3 4H15"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><small>Photo coming soon</small></div>
+        <div class="body">
+          <h3>Heavy-Duty Utility Vehicle w/ Dump Bed</h3>
+          <dl class="specs"><div><dt>Year</dt><dd>[Year]</dd></div><div><dt>Hours</dt><dd>[Hrs]</dd></div><div><dt>Fuel</dt><dd>Gas</dd></div></dl>
+          <div class="foot"><span class="price">[Price]</span><a class="btn btn-outline" href="#contact">Request Info</a></div>
+        </div>
+      </article>
+      <article class="card" data-type="land">
+        <div class="img"><span class="tag">Landscaping</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg><small>Photo coming soon</small></div>
+        <div class="body">
+          <h3>61" Commercial Zero-Turn Mower</h3>
+          <dl class="specs"><div><dt>Year</dt><dd>[Year]</dd></div><div><dt>Hours</dt><dd>[Hrs]</dd></div><div><dt>Deck</dt><dd>61" Fab</dd></div></dl>
+          <div class="foot"><span class="price">[Price]</span><a class="btn btn-outline" href="#contact">Request Info</a></div>
+        </div>
+      </article>
+      <article class="card" data-type="golf">
+        <div class="img"><span class="tag">Golf</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 8h16"/><path d="M7 8v8M11 8v10M15 8v8M19 8v10"/></svg><small>Photo coming soon</small></div>
+        <div class="body">
+          <h3>Walk-Behind Greens Aerator</h3>
+          <dl class="specs"><div><dt>Year</dt><dd>[Year]</dd></div><div><dt>Hours</dt><dd>[Hrs]</dd></div><div><dt>Width</dt><dd>[Width]</dd></div></dl>
+          <div class="foot"><span class="price">[Price]</span><a class="btn btn-outline" href="#contact">Request Info</a></div>
+        </div>
+      </article>
+      <article class="card" data-type="land">
+        <div class="img"><span class="tag">Landscaping</span><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="7" cy="16" r="4"/><circle cx="18" cy="17" r="3"/><path d="M7 12V6h6l3 8"/></svg><small>Photo coming soon</small></div>
+        <div class="body">
+          <h3>Compact Tractor w/ Front Loader</h3>
+          <dl class="specs"><div><dt>Year</dt><dd>[Year]</dd></div><div><dt>Hours</dt><dd>[Hrs]</dd></div><div><dt>HP</dt><dd>[HP]</dd></div></dl>
+          <div class="foot"><span class="price">[Price]</span><a class="btn btn-outline" href="#contact">Request Info</a></div>
+        </div>
+      </article>
+    </div>
+    <p class="note">Sample listings shown. Replace with your actual units, photos and pricing.</p>
+  </div>
+</section>
+
+<section id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2 id="why-title">Why buy used from us</h2>
+        <p>Used shouldn't mean unknown. We take the guesswork out of buying pre-owned turf equipment.</p>
+      </div>
+    </div>
+    <div class="why">
+      <article><span class="num">01</span><h3>Inspected &amp; serviced</h3><p>Reels and bedknives checked, fluids and filters changed, hydraulics tested before any unit is listed.</p></article>
+      <article><span class="num">02</span><h3>Honest condition reports</h3><p>Real hours, known issues and service records up front, so there are no surprises when it arrives.</p></article>
+      <article><span class="num">03</span><h3>Fleet packages</h3><p>Outfitting a new course or crew? We bundle mowers, utility vehicles and attachments at fleet pricing.</p></article>
+      <article><span class="num">04</span><h3>Delivery &amp; setup</h3><p>We arrange transport to your course or yard and can set heights of cut before handoff.</p></article>
+      <article><span class="num">05</span><h3>Trade-ins welcome</h3><p>Upgrading your fleet? Trade in your current equipment toward your next purchase.</p></article>
+      <article><span class="num">06</span><h3>Financing options</h3><p>[Describe your financing or leasing partners here.]</p></article>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" aria-label="Who we serve">
+  <div class="wrap aud">
+    <article class="golf">
+      <h3>For golf courses</h3>
+      <p>Keep playing conditions high and capital budgets in check.</p>
+      <ul><li>Greens, tees &amp; fairway reel mowers</li><li>Aerators, topdressers &amp; sprayers</li><li>Bunker rakes &amp; utility vehicles</li></ul>
+      <a class="btn btn-ghost" href="#contact">Talk to a Golf Specialist</a>
+    </article>
+    <article class="land">
+      <h3>For commercial landscapers</h3>
+      <p>Add crew capacity this season without waiting on new-equipment lead times.</p>
+      <ul><li>Zero-turn &amp; stand-on mowers</li><li>Compact tractors &amp; attachments</li><li>Trailers, blowers &amp; debris equipment</li></ul>
+      <a class="btn btn-ghost" href="#contact">Get a Fleet Quote</a>
+    </article>
+  </div>
+</section>
+
+<section id="sell" class="sell" aria-labelledby="sell-title">
+  <div class="wrap sell-grid">
+    <div>
+      <span class="eyebrow" style="color:var(--accent)">Sell or trade in</span>
+      <h2 id="sell-title" style="font-size:clamp(28px,3.5vw,38px)">Turn retired equipment into capital.</h2>
+      <p style="color:var(--muted)">Golf courses and landscape companies upgrade on a cycle. We buy single units and full fleets.</p>
+      <ol class="steps">
+        <li><b>1</b><div><strong>Tell us what you have</strong><p>Make, model, year, hours and a few photos.</p></div></li>
+        <li><b>2</b><div><strong>Get an offer</strong><p>We review and send a cash or trade-in offer.</p></div></li>
+        <li><b>3</b><div><strong>We pick it up</strong><p>We schedule pickup and handle the transport.</p></div></li>
+      </ol>
+    </div>
+    <form class="panel" id="sell-form" aria-labelledby="sell-form-title">
+      <h3 id="sell-form-title" style="font-size:22px;margin-bottom:18px">Request an offer</h3>
+      <div class="two">
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="f-org">Course / company</label><input id="f-org" name="organization" autocomplete="organization"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="field"><label for="f-equip">Equipment (make, model, year, hours)</label><textarea id="f-equip" name="equipment" rows="4" required></textarea></div>
+      <div class="field"><label for="f-intent">I'm interested in</label>
+        <select id="f-intent" name="intent"><option>Selling for cash</option><option>Trading in toward a purchase</option><option>Both / not sure</option></select>
+      </div>
+      <button class="btn btn-primary" type="submit" style="width:100%">Submit for an Offer</button>
+      <p class="form-msg" id="form-msg" role="status">Thanks! This form isn't connected yet. Hook it up to email or a form service before launch.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>[Company Name]</h4>
+        <p style="margin:0 0 12px">Used turf and landscape equipment for golf courses and commercial landscapers.</p>
+        <p style="margin:0">[Street Address]<br>[City, State ZIP]</p>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="#inventory">Inventory</a></li><li><a href="#categories">Categories</a></li><li><a href="#why">Fleet packages</a></li></ul></div>
+      <div><h4>Sell</h4><ul><li><a href="#sell">Request an offer</a></li><li><a href="#sell">Trade-ins</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:0000000000">[(555) 000-0000]</a></li><li><a href="mailto:sales@example.com">[sales@yourdomain.com]</a></li><li>[Hours: Mon–Fri 8–5]</li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 [Company Name]. All rights reserved.</span><span>Equipment sold as-is unless otherwise stated.</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var buttons = document.querySelectorAll('.filters button');
+  var cards = document.querySelectorAll('#grid .card');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var f = btn.getAttribute('data-filter');
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      cards.forEach(function(c){ c.style.display = (f === 'all' || c.getAttribute('data-type') === f) ? '' : 'none'; });
+    });
+  });
+  var form = document.getElementById('sell-form');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('form-msg').style.display = 'block';
+  });
+})();
+</script>
+</body>
+</html>
