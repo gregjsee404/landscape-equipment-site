@@ -132,6 +132,16 @@ form.panel{background:var(--ground);border:1px solid var(--line);border-radius:v
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .form-msg{display:none;margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--turf);color:var(--green);font-weight:600}
 
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:22px;border:2px dashed #9cc4e4;border-radius:8px;background:#fff;color:var(--green);cursor:pointer;font-weight:400 !important}
+.drop:hover,.drop.over{border-color:var(--green-2);background:#f0f7fd}
+.drop small{color:var(--muted);font-size:13px}
+#f-photos:focus-visible + .thumbs, .drop:focus-within{outline:2px solid var(--green-2)}
+.thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
+.thumbs figure{margin:0;position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;background:#dcecf8}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(15,34,51,.75);color:#fff;cursor:pointer;font-size:16px;line-height:1}
+.thumbs p{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}
 /* footer */
 footer{background:linear-gradient(180deg,#0f3b5f,#0a2740);color:#c9dbea;padding:56px 0 28px}
 .foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
@@ -435,7 +445,7 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
         <li><b>3</b><div><strong>We pick it up</strong><p>We schedule pickup and handle the transport.</p></div></li>
       </ol>
     </div>
-    <form class="panel" id="sell-form" aria-labelledby="sell-form-title">
+    <form class="panel" id="sell-form" enctype="multipart/form-data" aria-labelledby="sell-form-title">
       <h3 id="sell-form-title" style="font-size:22px;margin-bottom:18px">Request an offer</h3>
       <div class="two">
         <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"></div>
@@ -446,11 +456,21 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
         <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
       </div>
       <div class="field"><label for="f-equip">Equipment (make, model, year, hours)</label><textarea id="f-equip" name="equipment" rows="4" required></textarea></div>
+      <div class="field">
+        <label for="f-photos">Photos of your equipment <span style="font-weight:400;color:var(--muted)">(up to 10)</span></label>
+        <label class="drop" for="f-photos">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-8 7"/></svg>
+          <span><strong>Click to upload</strong> or drag photos here</span>
+          <small>Front, sides, deck or reels, hour meter and serial plate help us give an accurate offer.</small>
+        </label>
+        <input id="f-photos" name="photos" type="file" accept="image/*" multiple class="sr-only">
+        <div class="thumbs" id="thumbs" aria-live="polite"></div>
+      </div>
       <div class="field"><label for="f-intent">I'm interested in</label>
         <select id="f-intent" name="intent"><option>Selling for cash</option><option>Trading in toward a purchase</option><option>Both / not sure</option></select>
       </div>
       <button class="btn btn-primary" type="submit" style="width:100%">Submit for an Offer</button>
-      <p class="form-msg" id="form-msg" role="status">Thanks! This form isn't connected yet. Hook it up to email or a form service before launch.</p>
+      <p class="form-msg" id="form-msg" role="status">Thanks! This form isn't connected yet. Hook it up to a form service that accepts photo uploads before launch.</p>
     </form>
   </div>
 </section>
@@ -496,6 +516,25 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
   }
   [q,cat,make,max,sort].forEach(function(el){el.addEventListener(el===q?'input':'change',apply);});
   document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(){cat.value=a.dataset.go;apply();});});
+  var input=document.getElementById('f-photos'),thumbs=document.getElementById('thumbs'),drop=document.querySelector('.drop'),files=[];
+  function render(){
+    thumbs.innerHTML='';
+    files.forEach(function(f,i){
+      var fig=document.createElement('figure'),img=document.createElement('img'),b=document.createElement('button');
+      img.src=URL.createObjectURL(f);img.alt=f.name;b.type='button';b.textContent='×';b.setAttribute('aria-label','Remove '+f.name);
+      b.addEventListener('click',function(){files.splice(i,1);render();});
+      fig.appendChild(img);fig.appendChild(b);thumbs.appendChild(fig);
+    });
+    if(files.length){var p=document.createElement('p');p.textContent=files.length+' photo'+(files.length>1?'s':'')+' added';thumbs.appendChild(p);}
+  }
+  function add(list){
+    Array.prototype.forEach.call(list,function(f){if(f.type.indexOf('image/')===0&&files.length<10)files.push(f);});
+    render();
+  }
+  input.addEventListener('change',function(){add(input.files);input.value='';});
+  ['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+  drop.addEventListener('drop',function(e){add(e.dataTransfer.files);});
   document.getElementById('sell-form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('form-msg').style.display='block';});
 })();
 </script>
