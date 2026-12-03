@@ -58,6 +58,14 @@ header{background:linear-gradient(90deg,#0f3b5f,#1a6aa3);color:#fff;position:sti
 @keyframes heroFade{0%{opacity:0;transform:scale(1.04)}4%{opacity:1}25%{opacity:1}29%{opacity:0;transform:scale(1)}100%{opacity:0}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,rgba(236,247,255,.95) 0%,rgba(214,236,251,.86) 45%,rgba(170,214,243,.55) 100%)}
 @media (prefers-reduced-motion:reduce){.hero-slides div{animation:none}.hero-slides div:first-child{opacity:1}}
+.hero{min-height:520px;display:flex;align-items:center}
+.hero-grid{grid-template-columns:minmax(0,680px)}
+.findbar-wrap{background:linear-gradient(180deg,#d9ecfa,#eef7fe);padding:28px 0}
+.findbar{padding:22px 24px}
+.findbar h2{font-size:20px;margin-bottom:12px}
+.findbar-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:14px;align-items:end}
+.findbar .field{margin:0}
+.findbar .btn{width:auto;min-width:190px}
 /* trust strip */
 .strip{background:rgba(255,255,255,.85);border-bottom:1px solid var(--line)}
 .strip ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -171,6 +179,8 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
 .legal{border-top:1px solid #23506f;margin-top:40px;padding-top:20px;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media (max-width:960px){
+  .findbar-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .findbar .btn{width:100%}
   .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
   .guides{grid-template-columns:1fr}
   .hero-grid,.sell-grid{grid-template-columns:1fr}
@@ -180,6 +190,8 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
   .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
+  .findbar-fields{grid-template-columns:1fr}
+  .hero{min-height:0}
   .toolbar{grid-template-columns:1fr}
   .nav ul{display:none}
   .grid,.why,.aud,.cats,.two{grid-template-columns:1fr}
@@ -224,8 +236,14 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
         <a class="btn btn-ghost" href="#sell">Sell Your Equipment</a>
       </div>
     </div>
-    <form class="search" aria-labelledby="search-title" onsubmit="event.preventDefault();document.getElementById('inventory').scrollIntoView();">
+  </div>
+</section>
+
+<div class="findbar-wrap">
+  <div class="wrap">
+    <form class="search findbar" aria-labelledby="search-title" onsubmit="event.preventDefault();document.getElementById('inventory').scrollIntoView();">
       <h2 id="search-title">Find equipment</h2>
+      <div class="findbar-fields">
       <div class="field">
         <label for="s-cat">Category</label>
         <select id="s-cat">
@@ -258,9 +276,10 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
         </select>
       </div>
       <button class="btn btn-primary" type="submit">Search Inventory</button>
+      </div>
     </form>
   </div>
-</section>
+</div>
 
 <div class="strip">
   <div class="wrap">
