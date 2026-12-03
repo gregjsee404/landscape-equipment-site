@@ -56,7 +56,7 @@ header{background:linear-gradient(90deg,#0f3b5f,#1a6aa3);color:#fff;position:sti
 .hero-slides div:nth-child(3){background-image:url('https://images.unsplash.com/photo-1605144884374-ecbb643615f6?auto=format&fit=crop&w=1800&q=70');animation-delay:14s}
 .hero-slides div:nth-child(4){background-image:url('https://images.unsplash.com/photo-1501520158826-76df880863a3?auto=format&fit=crop&w=1800&q=70');animation-delay:21s}
 @keyframes heroFade{0%{opacity:0;transform:scale(1.04)}4%{opacity:1}25%{opacity:1}29%{opacity:0;transform:scale(1)}100%{opacity:0}}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,rgba(236,247,255,.95) 0%,rgba(214,236,251,.86) 45%,rgba(170,214,243,.55) 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(236,247,255,.9) 0%,rgba(236,247,255,.72) 35%,rgba(236,247,255,.25) 62%,rgba(236,247,255,0) 80%)}
 @media (prefers-reduced-motion:reduce){.hero-slides div{animation:none}.hero-slides div:first-child{opacity:1}}
 .hero{min-height:520px;display:flex;align-items:center}
 .hero-grid{grid-template-columns:minmax(0,680px)}
@@ -190,6 +190,7 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
   .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
+  .hero::before{background:rgba(236,247,255,.82)}
   .findbar-fields{grid-template-columns:1fr}
   .hero{min-height:0}
   .toolbar{grid-template-columns:1fr}
