@@ -35,7 +35,7 @@ header{background:linear-gradient(90deg,#0f3b5f,#1a6aa3);color:#fff;position:sti
 .nav .phone{color:#fff;font-weight:600;text-decoration:none}
 
 /* hero */
-.hero{background:linear-gradient(110deg,rgba(236,247,255,.97) 0%,rgba(205,232,250,.9) 50%,rgba(150,205,240,.6) 100%),url('https://images.unsplash.com/photo-1605144884374-ecbb643615f6?auto=format&fit=crop&w=1800&q=70') center/cover no-repeat,linear-gradient(135deg,#eaf6ff,#a9d4f2);color:var(--ink);padding:88px 0 96px}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#eaf6ff,#a9d4f2);color:var(--ink);padding:88px 0 96px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}
 .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1a6aa3;margin-bottom:16px}
 .hero .btn-ghost{border-color:var(--green);color:var(--green)}.hero .btn-ghost:hover{background:var(--green);color:#fff}
@@ -49,6 +49,16 @@ header{background:linear-gradient(90deg,#0f3b5f,#1a6aa3);color:#fff;position:sti
 .field select,.field input,.field textarea{min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
 .search .btn{width:100%}
 
+.hero-slides{position:absolute;inset:0;z-index:-2}
+.hero-slides div{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:heroFade 35s infinite;transform:scale(1.04)}
+.hero-slides div:nth-child(1){background-image:url('photos/hero-course-1.jpg');animation-delay:0s}
+.hero-slides div:nth-child(2){background-image:url('https://images.unsplash.com/photo-1776717163992-1919b844d715?auto=format&fit=crop&w=1800&q=70');animation-delay:7s}
+.hero-slides div:nth-child(3){background-image:url('https://images.unsplash.com/photo-1605144884374-ecbb643615f6?auto=format&fit=crop&w=1800&q=70');animation-delay:14s}
+.hero-slides div:nth-child(4){background-image:url('https://images.unsplash.com/photo-1780702828814-b9ac93cf01a9?auto=format&fit=crop&w=1800&q=70');animation-delay:21s}
+.hero-slides div:nth-child(5){background-image:url('https://images.unsplash.com/photo-1776723670814-6f786c205117?auto=format&fit=crop&w=1800&q=70');animation-delay:28s}
+@keyframes heroFade{0%{opacity:0;transform:scale(1.04)}4%{opacity:1}20%{opacity:1}24%{opacity:0;transform:scale(1)}100%{opacity:0}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,rgba(236,247,255,.95) 0%,rgba(214,236,251,.86) 45%,rgba(170,214,243,.55) 100%)}
+@media (prefers-reduced-motion:reduce){.hero-slides div{animation:none}.hero-slides div:first-child{opacity:1}}
 /* trust strip */
 .strip{background:rgba(255,255,255,.85);border-bottom:1px solid var(--line)}
 .strip ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -204,6 +214,7 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
 <main id="top">
 
 <section class="hero" aria-labelledby="hero-title">
+  <div class="hero-slides" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div></div>
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow">Used turf &amp; landscape equipment</span>
@@ -500,7 +511,7 @@ footer a{color:#c9dbea;text-decoration:none}footer a:hover{color:#fff}
       <div><h4>Sell</h4><ul><li><a href="#sell">Request an offer</a></li><li><a href="#sell">Trade-ins</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="tel:0000000000">[(555) 000-0000]</a></li><li><a href="mailto:sales@example.com">[sales@yourdomain.com]</a></li><li>[Hours: Mon–Fri 8–5]</li></ul></div>
     </div>
-    <div class="legal"><span>© 2026 Riv Doggie Exchange. All rights reserved.</span><span>Equipment sold as-is unless otherwise stated. Stock photos via <a href="https://unsplash.com" style="text-decoration:underline">Unsplash</a>: Welcome, Bernd Dittrich, Michael Smith, Erik Mclean.</span></div>
+    <div class="legal"><span>© 2026 Riv Doggie Exchange. All rights reserved.</span><span>Equipment sold as-is unless otherwise stated. Stock photos via <a href="https://unsplash.com" style="text-decoration:underline">Unsplash</a>: Welcome, Bernd Dittrich, Taryn Kaahanui, Michael Smith, Erik Mclean.</span></div>
   </div>
 </footer>
 
