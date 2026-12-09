@@ -102,6 +102,7 @@ pre{background:#0f2233;color:#d7e6f3;padding:12px;border-radius:10px;overflow:au
 .sign{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
 .sign div{border-top:1px solid var(--ink);padding-top:5px;font-size:11.5px;color:var(--mute)}
 .photos{display:flex;gap:8px;flex-wrap:wrap}.photos img{width:120px;height:90px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+.hdrsel{border:1.5px solid var(--blue);border-radius:8px;padding:8px 10px;font-weight:600;color:var(--navy);background:var(--sky);max-width:280px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:9px;font-size:13px;opacity:0;transition:.25s;pointer-events:none}
 .toast.on{opacity:1}
 @media(max-width:900px){.device{grid-template-columns:1fr}.rail{flex-direction:row;overflow:auto;padding:8px;justify-content:flex-start}.logo{margin:0 8px 0 0}.chkwrap,.g2,.g3,.g4{grid-template-columns:1fr}.irow{flex-direction:column;align-items:flex-start}.report{padding:20px}.bars div{grid-template-columns:120px 1fr 40px}}
@@ -192,7 +193,7 @@ function curLabel(){const m=MODEL(cur.modelId);return `${cur.id} · ${m?m.make+'
 
 /* ---------- screens ---------- */
 function home(){cur=cur&&DB.list.includes(cur)?cur:null;rail();
- head('Inspections','Technician workspace',`<button class="btn pri" onclick="newIns()">+ New inspection</button>`);
+ head('Inspections','Technician workspace',`<select class="hdrsel" id="newModel"><option value="">Model to inspect…</option>${MODELS.slice().sort((x,y)=>(x.make+x.model).localeCompare(y.make+y.model)).map(x=>`<option value="${x.id}">${esc(x.make+' '+x.model)}</option>`).join('')}</select><button class="btn pri" onclick="newIns($('#newModel').value)">+ New inspection</button>`);
  const rows=DB.list.map(i=>{const m=MODEL(i.modelId),s=score(i);return `<tr class="click" onclick="open_('${i.id}')"><td><b>${i.id}</b><div class="small muted">${esc(i.date)}</div></td><td>${m?esc(m.make+' '+m.model):'-'}<div class="small muted">SN ${esc(i.serial||'-')} · ${esc(i.year||'')}</div></td><td>${esc(i.hours||'-')}</td><td>${esc(i.tech)}</td><td>${s.done}/100<div class="prog" style="width:90px;margin-top:5px"><i style="width:${s.done}%"></i></div></td><td>${s.done?`<span class="pill" style="background:${s.grade[2]}1a;color:${s.grade[2]}">${s.pct} · ${s.grade[0]}</span>`:'-'}</td><td><span class="pill ${i.status==='Complete'?'p-P':i.status==='Draft'?'p-N':'p-B'}">${i.status}</span></td></tr>`}).join('');
  const done=DB.list.filter(i=>i.status==='Complete').length,withData=MODELS.filter(m=>m.parts.length||m.maint.length).length;
  $('#view').innerHTML=`<div class="grid g4 mb">
@@ -202,16 +203,17 @@ function home(){cur=cur&&DB.list.includes(cur)?cur:null;rail();
   <div class="card kpi"><div class="v">${withData}/75</div><div class="l">Models with manual data loaded</div></div></div>
   <div class="card"><table><thead><tr><th>Inspection</th><th>Unit</th><th>Hours</th><th>Technician</th><th>Progress</th><th>Score</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
   <p class="small muted mt">Tap an inspection to open it. The flow mirrors the Power Apps screens: Unit intake → 100-point checklist → Service due (from manuals) → Buyer report → Data export to SharePoint.</p>`}
-function newIns(){const n=Math.max(...DB.list.map(i=>+i.id.split('-')[1]),1000)+1;cur={id:'INS-'+n,modelId:'',serial:'',year:'',hours:'',location:'',tech:'',date:new Date().toISOString().slice(0,10),cost:'',price:'',seller:'',notes:'',results:{},svc:{},hist:'unknown',photos:[],status:'Draft'};DB.list.unshift(cur);save();go('unit')}
+function newIns(mid){const n=Math.max(...DB.list.map(i=>+i.id.split('-')[1]),1000)+1;cur={id:'INS-'+n,modelId:mid||'',serial:'',year:'',hours:'',location:'',tech:'',date:new Date().toISOString().slice(0,10),cost:'',price:'',seller:'',notes:'',results:{},svc:{},hist:'unknown',photos:[],status:mid?'In progress':'Draft'};DB.list.unshift(cur);save();go('unit')}
 function upd(k,v){cur[k]=v;if(cur.status==='Draft'&&cur.modelId)cur.status='In progress';save()}
 
-function unit(){const m=MODEL(cur.modelId);head('Unit intake',curLabel(),`<button class="btn pri" onclick="go('check')">Start checklist →</button>`);
- const groups={};MODELS.forEach(x=>(groups[x.make]=groups[x.make]||[]).push(x));
- const opts='<option value="">Select make / model…</option>'+Object.entries(groups).map(([g,a])=>`<optgroup label="${g}">${a.sort((x,y)=>x.model.localeCompare(y.model)).map(x=>`<option value="${x.id}" ${x.id===cur.modelId?'selected':''}>${esc(x.make+' '+x.model)}</option>`).join('')}</optgroup>`).join('');
+function modelSelect(cls){const groups={};MODELS.forEach(x=>(groups[x.make]=groups[x.make]||[]).push(x));
+ return `<select class="${cls||''}" onchange="pickModel(this.value)"><option value="">Select model to inspect…</option>${Object.entries(groups).map(([g,a])=>`<optgroup label="${g}">${a.slice().sort((x,y)=>x.model.localeCompare(y.model)).map(x=>`<option value="${x.id}" ${x.id===cur.modelId?'selected':''}>${esc(x.make+' '+x.model)}${(x.parts.length||x.maint.length)?'':' (no manual data)'}</option>`).join('')}</optgroup>`).join('')}</select>`}
+function pickModel(v){upd('modelId',v);go(view);toast(v?'Manual data loaded for '+MODEL(v).make+' '+MODEL(v).model:'Model cleared')}
+function unit(){const m=MODEL(cur.modelId);head('Unit intake',curLabel(),`${modelSelect('hdrsel')}<button class="btn pri" onclick="go('check')">Start checklist →</button>`);
  const F=(k,l,t='text',ph='')=>`<div class="field"><label class="lbl">${l}</label><input type="${t}" value="${esc(cur[k])}" placeholder="${ph}" onchange="upd('${k}',this.value)"></div>`;
  $('#view').innerHTML=`<div class="grid g2">
   <div class="card"><h3 class="mb" style="font-size:16px">Machine</h3>
-   <div class="field mb"><label class="lbl">Make / model</label><select onchange="upd('modelId',this.value);unit()">${opts}</select></div>
+   <div class="field mb"><label class="lbl">Make / model</label>${modelSelect()}</div>
    <div class="grid g3 mb">${F('serial','Serial / PIN')}${F('year','Model year','number')}${F('hours','Hour meter','number')}</div>
    <div class="grid g2 mb">${F('location','Yard / location')}${F('seller','Acquired from')}</div>
    <div class="grid g3 mb">${F('tech','Technician')}${F('date','Inspection date','date')}<div class="field"><label class="lbl">Service history</label><select onchange="upd('hist',this.value)"><option value="unknown" ${cur.hist==='unknown'?'selected':''}>Unknown / partial</option><option value="known" ${cur.hist==='known'?'selected':''}>Documented, current</option></select></div></div>
@@ -231,7 +233,7 @@ function modelCard(m){const sp=Object.entries(m.specs||{});
 function addPhotos(files){[...files].slice(0,6).forEach(f=>{const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,520/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);cur.photos.push(c.toDataURL('image/jpeg',.72));save();unit()};img.src=e.target.result};r.readAsDataURL(f)})}
 
 function check(){const m=MODEL(cur.modelId),s=score(cur);
- head('100-Point Inspection',curLabel(),`<span class="small muted">${s.done}/100 · score ${s.pct}</span><button class="btn" onclick="markRest()">Mark rest Pass</button><button class="btn pri" onclick="go('svc')">Next: Service →</button>`);
+ head('100-Point Inspection',curLabel(),`${modelSelect('hdrsel')}<span class="small muted">${s.done}/100 · score ${s.pct}</span><button class="btn" onclick="markRest()">Mark rest Pass</button><button class="btn pri" onclick="go('svc')">Next: Service →</button>`);
  const S=SECTIONS[sec];
  const secBtns=SECTIONS.map((x,i)=>{const its=ALL.filter(a=>a.secId===x.id);const d=its.filter(a=>cur.results[a.key]).length;const f=its.filter(a=>cur.results[a.key]?.s==='F').length;
   return `<button class="sec ${i===sec?'on':''}" onclick="sec=${i};check()"><div style="flex:1"><div>${i+1}. ${x.name}</div><div class="dots">${its.map(a=>`<i class="${cur.results[a.key]?.s||''}"></i>`).join('')}</div></div><span class="ct">${f?`<span style="color:var(--fail)">${f}✕</span> `:''}${d}/10</span></button>`}).join('');
@@ -247,7 +249,7 @@ function markRest(){ALL.filter(a=>a.secId===SECTIONS[sec].id&&!cur.results[a.key
 function itemPhoto(k,f){if(!f)return;const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,420/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);cur.results[k].p=c.toDataURL('image/jpeg',.7);save();check()};img.src=e.target.result};r.readAsDataURL(f)}
 
 function svc(){const m=MODEL(cur.modelId),L=services(cur);
- head('Service due (from manual)',curLabel(),`<button class="btn pri" onclick="go('rep')">Next: Report →</button>`);
+ head('Service due (from manual)',curLabel(),`${modelSelect('hdrsel')}<button class="btn pri" onclick="go('rep')">Next: Report →</button>`);
  if(!m){$('#view').innerHTML='<div class="card muted">Select a model on the Unit screen first.</div>';return}
  const fails=ALL.filter(it=>['F','M'].includes(cur.results[it.key]?.s));
  const dueN=L.filter(x=>x.due).length,doneN=L.filter(x=>cur.svc[x.task.slice(0,60)]).length;
