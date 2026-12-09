@@ -1,0 +1,1204 @@
+ModelID,Interval,IntervalHours,Task
+GM3150,After the first hour,,Check the torque of the wheel nuts.
+GM3150,After the first 8 hours,,Change the engine oil and filter.
+GM3150,After the first 10 hours,,Check the torque of the wheel nuts.
+GM3150,After the first 10 hours,,Change the hydraulic filter.
+GM3150,After the first 50 hours,,Check the engine RPM (at idle and full throttle).
+GM3150,After the first 50 hours,,Check the engine oil.
+GM3150,After the first 50 hours,,Check the hydraulic fluid level.
+GM3150,Before each use or daily,,Check the safety interlock system.
+GM3150,Before each use or daily,,Inspect and cleanup after mowing.
+GM3150,Before each use or daily,,Check the hydraulic lines and hoses.
+GM3150,Before each use or daily,,Grease the machine (immediately after every washing).
+GM3150,Before each use or daily,,Service the air cleaner foam pre-cleaner (more frequently when operating conditions are dusty or dirty).
+GM3150,Every 50 hours,50,Change the engine oil.
+GM3150,Every 50 hours,50,Check the battery electrolyte level.
+GM3150,Every 50 hours,50,Check the battery cable connections.
+GM3150,Every 50 hours,50,Service the air cleaner cartridge (more frequently when operating conditions are
+GM3150,Every 50 hours,50,Change the engine oil filter.
+GM3150,Every 50 hours,50,Check the torque of the wheel nuts.
+GM3150,Every 200 hours,200,Check the reel bearing preload adjustment.
+GM3150,Every 200 hours,200,Replace the spark plugs.
+GM3150,Every 200 hours,200,Replace the fuel filter.
+GM3150,Every 200 hours,200,Change the hydraulic oil.
+GM3150,Every 800 hours,800,Change the hydraulic filter.
+GM3150,Every 800 hours,800,Check the engine RPM (at idle and full throttle).
+GM3150,Every 800 hours,800,Check the valve clearance.
+GM3150,Every 800 hours,800,Check the fuel lines and connections.
+GM3150,Every 2 years,,Replace moving hoses.
+7700A,Change every 250/500 hrs (with oil),250,Engine oil filter
+7700A,Change every 250/500 hrs,250,"Engine oil, Plus-50 II 15W-40"
+7700A,Change every 500 hrs,500,"Air filter, primary"
+7700A,Change every 500 hrs,500,"Air filter, secondary"
+7700A,As required,,Multi-Purpose SD Polyurea grease
+7500A,Change every 250 hrs,250,"Engine oil, Plus-50 II 15W-40"
+7500A,Change every 500 hrs,500,"Air filter, primary"
+7500A,Change every 500 hrs,500,"Air filter, secondary"
+7500A,Change every 500 hrs,500,Fuel filter (non Tier 4)
+7500A,Change every 500 hrs,500,Fuel filter (Tier 4)
+7500A,Change every 50 hrs,50,Hydraulic filter
+7500A,As required,,Cutting unit grease
+9009A,250 hrs,250,Engine oil filter
+9009A,250 hrs,250,"Engine oil, Plus-50 II 15W-40"
+9009A,50 hrs (first),,Hydraulic oil filter
+9009A,As needed,,Cutting unit grease
+9009A,As needed,,Multi-Purpose SD Polyurea grease
+RM5010H,After the first hour,,Torque the wheel lug nuts to 94 to 122 N∙m (70 to 90 ft-lb).
+RM5010H,After the first 8 hours,,Check the condition and tension of the alternator belt.
+RM5010H,After the first 10 hours,,Torque the wheel lug nuts to 94 to 122 N∙m (70 to 90 ft-lb).
+RM5010H,After the first 10 hours,,Change the engine oil and filter.
+RM5010H,After the first 50 hours,,Check the engine speed (idle and full throttle).
+RM5010H,After the first 50 hours,,"Inspect the seat belt(s) for wear, cuts, and other damage. Replace the seat belt(s) if any component does not operate properly."
+RM5010H,After the first 50 hours,,Check the interlock switches.
+RM5010H,After the first 50 hours,,Check the level of the engine oil.
+RM5010H,After the first 50 hours,,Drain water and contaminants from the fuel-water separator.
+RM5010H,After the first 50 hours,,Check the tire air pressure.
+RM5010H,Before each use or daily,,Check the coolant level.
+RM5010H,Before each use or daily,,"Remove debris from the screen, oil coolers, and radiator. (More frequently in dirty operating conditions)."
+RM5010H,Before each use or daily,,Check the hydraulic-fluid level.
+RM5010H,Before each use or daily,,Check the hydraulic lines and hoses.
+RM5010H,Before each use or daily,,Check the reel to bedknife contact.
+RM5010H,Before each use or daily,,Inspect the seat belt.
+RM5010H,Before each use or daily,,Grease the bearings and bushings (and immediately after every washing).
+RM5010H,Every 50 hours,50,Service the battery.
+RM5010H,Every 50 hours,50,Inspect the cooling system hoses.
+RM5010H,Every 100 hours,100,Check the condition and tension of the alternator belt.
+RM5010H,Every 150 hours,150,Change the engine oil and filter.
+RM5010H,Every 200 hours,200,Drain moisture from the fuel and hydraulic fluid tanks. Maintenance Procedure
+RM5010H,Every 250 hours,250,Torque the wheel lug nuts to 94 to 122 N∙m (70 to 90 ft-lb).
+RM5010H,Every 250 hours,250,Service the air cleaner. (more frequently in extremely dirty or dusty conditions). Service the air cleaner earlier if the air-cleaner indicator shows red.
+RM5010H,Every 250 hours,250,Replace the fuel filter.
+RM5010H,Every 400 hours,400,"Check the fuel lines and connections for deterioration, damage, or loose connections. (Or yearly, whichever comes first)."
+RM5010H,Every 400 hours,400,Check the engine speed (idle and full throttle).
+RM5010H,Every 400 hours,400,Drain and clean the fuel tank. Drain and clean the fuel tank if the fuel system becomes contaminated.
+RM5010H,Every 400 hours,400,Check the rear wheel toe-in.
+RM5010H,Every 400 hours,400,If you are not using the recommended hydraulic fluid or have ever filled the reservoir
+RM5010H,Every 400 hours,400,"If you are not using the recommended hydraulic fluid or have ever filled the reservoir with an alternative fluid, change the hydraulic fluid."
+RM5010H,Every 400 hours,400,Pack the rear wheel bearings.
+RM5010H,Every 400 hours,400,Adjust the engine valves (refer to the engine service manual).
+RM5010H,"Every 1,000 hours",1000,"If you are using the recommended hydraulic fluid, replace the charge filter."
+RM5010H,"Every 2,000 hours",2000,"If you are using the recommended hydraulic fluid, change the hydraulic fluid."
+RM5010H,"Every 2,000 hours",2000,Drain and clean the fuel tank. Drain and clean the fuel tank if you store the machine
+RM5010H,"Every 2,000 hours",2000,Flush and replace the cooling system fluid.
+RM5010H,"Every 2,000 hours",2000,Replace the hydraulic hoses.
+RM5010H,Every 2 years,,Replace the coolant hoses.
+RM5010H,Every 2 years,,Flush and replace the coolant.
+2500B,Change every 250/500 hrs,250,Engine oil filter (gas)
+2500B,Change every 50/100/200 hrs,100,"Engine oil, Turf-Gard 10W-30 (gas)"
+2500B,Change every 500 hrs,500,"Fuel filter, in-line (gas)"
+2500B,Change every 50/750 hrs,50,Hydraulic filter
+2500B,Change every 50/750 hrs,50,Hydraulic oil
+2500B,Change every 500 hrs,500,"Air filter, secondary paper (gas)"
+2500B,Change every 500 hrs,500,"Air filter, primary foam (gas)"
+2500B,As needed,,Multi-Purpose SD Polyurea grease
+GDM4000D,After the first 10 hours,,Check the fan and alternator belt tension.
+GDM4000D,After the first 10 hours,,Check the blade drive belt tension.
+GDM4000D,After the first 10 hours,,Change the engine oil and filter.
+GDM4000D,After the first 50 hours,,Check the engine RPM (at idle and full throttle).
+GDM4000D,After the first 50 hours,,Change the front planetary gear oil.
+GDM4000D,After the first 50 hours,,Change the rear axle oil.
+GDM4000D,After the first 200 hours,,Change the hydraulic oil.
+GDM4000D,After the first 200 hours,,Change the hydraulic oil filters.
+GDM4000D,After the first 200 hours,,Check the engine oil level.
+GDM4000D,After the first 200 hours,,Check the coolant level.
+GDM4000D,Before each use or daily,,Check the hydraulic fluid level.
+GDM4000D,Before each use or daily,,Check the tire pressure.
+GDM4000D,Before each use or daily,,Lubricate all grease fittings.
+GDM4000D,Before each use or daily,,Inspect the air cleaner.
+GDM4000D,Every 50 hours,50,Check the battery level and cable connections.
+GDM4000D,Every 50 hours,50,Check the blade drive belt tension.
+GDM4000D,Every 50 hours,50,Remove all debris and chaff from the radiator and oil cooler.
+GDM4000D,Every 50 hours,50,Inspect the cooling system hoses.
+GDM4000D,Every 100 hours,100,Check the fan and alternator belt tension.
+GDM4000D,Every 150 hours,150,Change the engine oil and filter.
+GDM4000D,Every 150 hours,150,Torque the wheel lug nuts.
+GDM4000D,Every 200 hours,200,Service the spark arrestor.
+GDM4000D,Every 200 hours,200,Check the planetary gear drive oil.
+GDM4000D,Every 200 hours,200,Check the rear axle lubricant.
+GDM4000D,Every 200 hours,200,Check the rear axle gear box lubricant.
+GDM4000D,Every 400 hours,400,Service the air filter (if the indicator shows red).
+GDM4000D,Every 400 hours,400,Inspect the fuel lines and connections.
+GDM4000D,Every 400 hours,400,Replace the fuel filter canister.
+GDM4000D,Every 400 hours,400,Check the engine RPM (at idle and full throttle).
+GDM4000D,Every 400 hours,400,Drain and clean the fuel tank.
+GDM4000D,Every 400 hours,400,Change the front planetary gear oil.
+GDM4000D,Every 400 hours,400,Change the rear axle oil.
+GDM4000D,Every 400 hours,400,Check the rear wheel toe-in.
+GDM4000D,Every 400 hours,400,Inspect the blade drive belts.
+GDM4000D,Every 800 hours,800,Change the hydraulic oil.
+GDM4000D,Every 800 hours,800,Change the hydraulic oil filters.
+GDM4000D,Every 800 hours,800,Inspect the side cutting unit damper.
+GDM4000D,Every 800 hours,800,Inspect the cutting unit castor wheel assemblies.
+GDM4000D,Every 800 hours,800,Check and adjust the valve clearance.
+GDM4000D,Every 800 hours,800,Flush the cooling system and replace fluid.
+7400A,Every 250 hrs,250,Engine oil filter
+7400A,Every 250 hrs,250,"Engine oil, Plus-50 II 15W-40"
+7400A,Every 300 hrs,300,"Air filter element, primary"
+7400A,Every 500 hrs,500,"Air filter element, secondary"
+7400A,Every 500 hrs,500,Fuel filter (Tier 4)
+7400A,Every 500 hrs,500,Fuel filter (non Tier 4)
+7400A,Every 500 hrs,500,Fuel separator (non Tier 4)
+7400A,Every 500 hrs,500,Fuel separator (Tier 4)
+7400A,Every 500 hrs,500,Fan belt 1425 mm (Tier 4)
+7400A,Every 500 hrs,500,Fan belt 1475 mm (non Tier 4)
+7400A,As required,,Multi-Purpose HD grease
+260SL,Change every 300 hrs,300,Air filter element (S/N -110000)
+260SL,Change every 300 hrs,300,Air filter element (S/N 110001-)
+260SL,Change every 20/100/200/300 hrs,200,"Engine oil, Turf-Gard 10W-30"
+260SL,Change every 300 hrs,300,Spark plug
+260SL,Change after first 50 hrs,,"Transmission oil, Hy-Gard"
+260SL,As required,,Multi-Purpose SD Polyurea grease
+LF550,First 50 hours,,"Replace engine oil, oil filter and hydraulic filter; check steering, wiring, fan belt"
+LF550,Daily (10 hrs),,"Check interlock, engine oil, coolant, hydraulic fluid, tire pressure; clean radiator"
+LF550,Every 50 hours,50,Lubricate mower grease fittings; check fuel lines and loose components
+LF550,Every 100 hours,100,Check air filter and fan belt; drain fuel water; lube reel fittings
+LF550,Every 250 hours,250,"Inspect hydraulic hoses, exhaust, steering, wiring; lube reel motor splines"
+LF550,Every 400 hours,400,"Replace engine oil, oil filter and fuel filter"
+LF550,Every 500 hours,500,Replace fan belt; replace hydraulic oil and filter (or yearly)
+LF550,Yearly,,Replace air filter and antifreeze; lube wheel bearings (2WD)
+GDM4500D,After the first 8 hours,,Torque the wheel nuts.
+GDM4500D,After the first 50 hours,,Change the engine oil and filter.
+GDM4500D,After the first 50 hours,,Change the planetary gear drive oil.
+GDM4500D,After the first 200 hours,,Change the rear axle lubricant.
+GDM4500D,After the first 200 hours,,Change the hydraulic filters.
+GDM4500D,After the first 200 hours,,Check the engine oil level.
+GDM4500D,After the first 200 hours,,Check the cooling system.
+GDM4500D,After the first 200 hours,,Check the hydraulic fluid level.
+GDM4500D,After the first 200 hours,,Check the tire pressure.
+GDM4500D,Before each use or daily,,Check the interlock switches.
+GDM4500D,Before each use or daily,,Drain water or other contaminants from the water separator.
+GDM4500D,Before each use or daily,,"Remove debris from the engine area, oil cooler, and radiator."
+GDM4500D,Before each use or daily,,"Inspect the hydraulic lines and hoses for leaks, kinked lines, loose mounting supports, wear, loose fittings, weather deterioration, and chemical deterioration."
+GDM4500D,Before each use or daily,,Grease the bearings and bushings.
+GDM4500D,Every 50 hours,50,Check the battery condition.
+GDM4500D,Every 100 hours,100,Check the condition and tension of the alternator belt.
+GDM4500D,Every 150 hours,150,Change the engine oil and filter.
+GDM4500D,Every 150 hours,150,Torque the wheel nuts.
+GDM4500D,Every 200 hours,200,Clean the spark arrestor muffler.
+GDM4500D,Every 200 hours,200,Service the air cleaner. (Service the air cleaner earlier if the air cleaner indicator shows red. Service it more frequently in extremely dirty or dusty conditions.)
+GDM4500D,Every 200 hours,200,Check the fuel lines and connections.
+GDM4500D,Every 400 hours,400,Replace the fuel filter canister.
+GDM4500D,Every 400 hours,400,Check the planetary gear drive oil level (sooner if external leakage is noticed).
+GDM4500D,Every 400 hours,400,Check the rear axle lubricant level.
+GDM4500D,Every 400 hours,400,Drain and clean the fuel tank.
+GDM4500D,Every 400 hours,400,Change the planetary gear drive oil.
+GDM4500D,Every 400 hours,400,Change the rear axle lubricant.
+GDM4500D,Every 800 hours,800,Check the rear wheel toe-in.
+GDM4500D,Every 800 hours,800,Change the hydraulic fluid.
+GDM4500D,Every 800 hours,800,Change the hydraulic filters.
+GDM4500D,Every 800 hours,800,Drain and clean the fuel tank.
+GDM4500D,Every 800 hours,800,Check the tire pressure.
+GDM4500D,Before storage,,Check all fasteners.
+GDM4500D,Before storage,,Grease or oil all grease fittings and pivot points.
+GDM4500D,Before storage,,Paint chipped surfaces.
+GDM4500D,Before storage,,Check the fuel lines and connections.
+GDM4500D,Yearly,,Change the planetary gear drive oil.
+GDM4500D,Yearly,,Check the rear wheel toe-in.
+GDM5900,After the first 10 hours,,Check the compressor-belt tension.
+GDM5900,After the first 10 hours,,Check blade bolt torque
+GDM5900,After the first 10 hours,,Adjust the valve clearance.
+GDM5900,After the first 250 hours,,Change the planetary-drive gear/brake oil.
+GDM5900,After the first 250 hours,,Check the tire pressure.
+GDM5900,After the first 250 hours,,Lubricate the caster-arm bushings.
+GDM5900,After the first 250 hours,,Check the engine-oil level.
+GDM5900,After the first 250 hours,,Drain the water separator.
+GDM5900,After the first 250 hours,,Check the coolant level.
+GDM5900,Before each use or daily,,"Remove debris and chaff from the engine compartment, oil cooler, and radiator (more often in dusty or dirty conditions)."
+GDM5900,Before each use or daily,,Check the hydraulic fluid level.
+GDM5900,Before each use or daily,,Check mower blade condition
+GDM5900,Before each use or daily,,Check the safety-interlock-switch operation
+GDM5900,Before each use or daily,,Lubricate all grease fittings.
+GDM5900,Before each use or daily,,Remove air cleaner cover and clean out debris Do not remove filter.
+GDM5900,Before each use or daily,,Check the condition of the battery.
+GDM5900,Every 50 hours,50,Inspect the blade-drive belts.
+GDM5900,Every 50 hours,50,Check blade bolt torque
+GDM5900,Every 50 hours,50,"Remove all debris and chaff from the engine compartment, radiator, and oil cooler."
+GDM5900,Every 100 hours,100,Inspect the cooling-system hoses.
+GDM5900,Every 100 hours,100,Torque the wheel-lug nuts.
+GDM5900,Every 100 hours,100,Change the engine oil and filter.
+GDM5900,Every 100 hours,100,Service the spark arrestor.
+GDM5900,Every 250 hours,250,Clean the cab air filters; replace them if they are torn or excessively dirty.
+GDM5900,Every 250 hours,250,Clean the air-conditioning assembly (more frequently in extremely dusty or dirty conditions).
+GDM5900,Every 250 hours,250,Check the planetary-drive gear/brake-oil level (check if you observe external
+GDM5900,Every 250 hours,250,Inspect the fuel lines and connections.
+GDM5900,Every 250 hours,250,Replace the fuel/water separator element.
+GDM5900,Every 500 hours,500,Replace the fuel-filter element
+GDM5900,Every 500 hours,500,Inspect the mower-deck caster-wheel assemblies.
+GDM5900,Every 800 hours,800,"Change the planetary drive gear/brake oil (Or yearly, whichever comes first)."
+GDM5900,Every 800 hours,800,Drain and clean the fuel tank.
+GDM5900,Every 800 hours,800,Calibrate the traction pedal.
+GDM5900,Every 800 hours,800,Check the rear-wheel toe-in.
+GDM5900,"Every 1,000 hours",1000,Check the alternator-belt tension.
+GDM5900,"Every 1,000 hours",1000,Check the compressor-belt tension.
+GDM5900,"Every 1,000 hours",1000,Replace the blade-drive belts.
+GDM5900,"Every 1,000 hours",1000,Change the hydraulic fluid and filters. Maintenance Procedure
+GDM5900,"Every 2,000 hours",2000,Adjust the valve clearance.
+GDM5900,"Every 2,000 hours",2000,Flush the cooling system and replace fluid.
+GDM3500D,After the first hour,,Torque the wheel nuts.
+GDM3500D,After the first hour,,Torque the wheel nuts.
+GDM3500D,After the first 10 hours,,Check the condition and tension of all belts.
+GDM3500D,After the first 10 hours,,Change the hydraulic filter.
+GDM3500D,After the first 50 hours,,Change the oil and oil filter.
+GDM3500D,After the first 50 hours,,Check the engine oil level.
+GDM3500D,After the first 50 hours,,Check the engine coolant level.
+GDM3500D,After the first 50 hours,,Check the hydraulic fluid level.
+GDM3500D,After the first 50 hours,,Check the tire pressure.
+GDM3500D,Before each use or daily,,Check the interlock system.
+GDM3500D,Before each use or daily,,Drain the water separator.
+GDM3500D,Before each use or daily,,Clean debris off of the radiator and oil cooler.
+GDM3500D,Before each use or daily,,Check the hydraulic lines and hoses.
+GDM3500D,Every 25 hours,25,"Check the electrolyte level. (If machine is in storage, check every 30 days.)"
+GDM3500D,Every 25 hours,25,Lubricate all bearings and bushings. (Lubricate all bearings and bushings daily
+GDM3500D,Every 100 hours,100,Check the condition and tension of all belts.
+GDM3500D,Every 150 hours,150,Change the oil and oil filter.
+GDM3500D,Every 150 hours,150,Torque the wheel nuts.
+GDM3500D,Every 150 hours,150,Service the Air Cleaner (More frequently in extreme dusty or dirty conditions)
+GDM3500D,Every 200 hours,200,Check the parking-brake adjustment.
+GDM3500D,Every 200 hours,200,Change the hydraulic filter.
+GDM3500D,Every 200 hours,200,Check the fuel lines and connections.
+GDM3500D,Every 400 hours,400,Replace the fuel filter canister.
+GDM3500D,Every 400 hours,400,Change the hydraulic fluid.
+GDM3500D,Every 500 hours,500,Grease the bearings in the rear axle.
+GDM3500D,Every 2 years,,Drain and clean the fuel tank.
+2400,100/200/300/400/500 hrs,400,Engine oil filter
+2400,100/200/300/400/500 hrs,400,"Engine oil, Plus-50 II 15W-40"
+2400,500 hrs,500,"Air filter, primary"
+2400,500 hrs,500,"Air filter, secondary"
+2400,500 hrs,500,Fuel filter
+2400,50 hrs,50,Hydraulic filter
+2400,500 hrs,500,Spark plug
+2400,As needed,,Multi-Purpose HD grease
+ECLIPSE322,First 5 hours,,Initial engine oil change
+ECLIPSE322,Daily,,"Visually inspect whole unit for wear, loose hardware, missing/damaged parts and leaks"
+ECLIPSE322,Daily,,"Check fuel, coolant, crankcase oil and air cleaner indicator (engine cold)"
+ECLIPSE322,Daily,,Check battery water level (battery units)
+ECLIPSE322,Daily,,Confirm all reels set to same height of cut; check reel set-up
+ECLIPSE322,Daily,,Check tire inflation
+ECLIPSE322,Daily,,Test the interlock system
+ECLIPSE322,Every 50 hours,50,Pack front bearings with NLGI Grade 2 grease
+ECLIPSE322,Every 100 hours,100,Change engine oil
+ECLIPSE322,Every 100 hours,100,Grease all fittings; lubricate springs and chain with SAE 30
+AR522,First 50 hours,,"Replace engine oil, oil filter and hydraulic filter; check steering, wiring, fan belt"
+AR522,Daily (10 hrs),,Check safety interlock system
+AR522,Daily (10 hrs),,"Check engine oil, coolant and hydraulic fluid levels"
+AR522,Daily (10 hrs),,Check tire pressure; clean radiator and screens
+AR522,Daily (10 hrs),,"Lubricate rollers, spindles and casters after washing"
+AR522,Every 50 hours,50,Lubricate all grease fittings; check fuel lines; check for loose components
+AR522,Every 100 hours,100,Check air filter and fan belt tension; drain water from fuel system
+AR522,Every 250 hours,250,"Inspect hydraulic hoses/tubes, exhaust, steering, wiring"
+AR522,Every 400 hours,400,Replace engine oil and filter; replace fuel filter
+AR522,Every 500 hours,500,Replace fan belt; replace hydraulic oil and filter (or yearly)
+AR522,Yearly,,Replace air filter and radiator antifreeze
+2700,100-700 hrs (every 100),100,Engine oil filter
+2700,100-700 hrs (every 100),100,"Engine oil, Plus-50 II 15W-40"
+2700,500 hrs,500,"Air filter, primary"
+2700,500 hrs,500,"Air filter, secondary"
+2700,750 hrs,750,Fuel filter
+2700,50 hrs,50,Hydraulic filter
+2700,750 hrs,750,Spark plug
+2700,As needed,,Multi-Purpose HD grease
+1600TURBOIII,Every 250 hrs,250,Engine oil filter
+1600TURBOIII,Every 250 hrs,250,"Engine oil, Plus-50 II 15W-40"
+1600TURBOIII,Every 500 hrs,500,Hydraulic filter
+1600TURBOIII,Every 500 hrs,500,"Hydraulic oil, Hy-Gard J20C"
+1600TURBOIII,Every 100 hrs / annually,100,"Air filter, primary"
+1600TURBOIII,Every 100 hrs / annually,100,"Air filter, secondary"
+1600TURBOIII,Every 500 hrs,500,Fuel filter
+1600TURBOIII,As required,,Multi-Purpose SD grease
+RM3550D,After the first hour,,Torque the wheel nuts.
+RM3550D,After the first hour,,Torque the wheel nuts.
+RM3550D,After the first 10 hours,,Check the condition and tension of all belts.
+RM3550D,After the first 10 hours,,Change the hydraulic filter.
+RM3550D,After the first 50 hours,,Change the oil and oil filter.
+RM3550D,After the first 50 hours,,Check the engine-oil level.
+RM3550D,After the first 50 hours,,Check the engine-coolant level.
+RM3550D,After the first 50 hours,,Check the hydraulic-fluid level.
+RM3550D,After the first 50 hours,,Check the tire pressure.
+RM3550D,Before each use or daily,,Check the parking brake.
+RM3550D,Before each use or daily,,Check the interlock system.
+RM3550D,Before each use or daily,,Drain the water separator.
+RM3550D,Before each use or daily,,Clean debris off of the radiator.
+RM3550D,Before each use or daily,,Check the hydraulic lines and hoses.
+RM3550D,Every 25 hours,25,"Check the electrolyte level (if machine is in storage, check every 30 days)."
+RM3550D,Every 50 hours,50,Lubricate all bearings and bushings (daily when conditions are dusty and dirty).
+RM3550D,Every 100 hours,100,Check the condition and tension of all belts.
+RM3550D,Every 150 hours,150,Change the oil and oil filter.
+RM3550D,Every 150 hours,150,Torque the wheel nuts.
+RM3550D,Every 150 hours,150,Service the air cleaner (more frequently in extremely dusty or dirty conditions).
+RM3550D,Every 200 hours,200,Check the adjustment of the parking brake.
+RM3550D,Every 200 hours,200,Change the hydraulic filter.
+RM3550D,Every 200 hours,200,Check the fuel lines and connections.
+RM3550D,Every 200 hours,200,Replace the fuel filter canister.
+RM3550D,Every 400 hours,400,Service the parking brakes.
+RM3550D,Every 400 hours,400,Change the hydraulic fluid.
+RM3550D,Every 2 years,,Drain and clean the fuel tank.
+1600,"50 hrs first, then 200 hrs",,Engine oil filter
+1600,"50 hrs first, then 200 hrs",,"Engine oil, Plus-50 II 10W-30 (1600 Turbo)"
+1600,"50 hrs first, then 200 hrs",,"Engine oil, Torq-Gard 5W-30 (Turbo Series II)"
+1600,50 hrs (first),,Hydraulic filter
+1600,As needed,,Multi-Purpose SD grease
+8800A,250 hrs,250,Engine oil filter
+8800A,250 hrs,250,"Engine oil, Plus-50 II 15W-40"
+8800A,300 hrs,300,"Air filter element, primary"
+8800A,500 hrs,500,"Air filter element, secondary"
+8800A,500 hrs,500,Fuel filter (Tier 4)
+8800A,500 hrs,500,Fuel filter (non Tier 4)
+8800A,As required,,Multi-Purpose HD grease
+GM1000,After the first 8 hours,,Change the engine oil.
+GM1000,After the first 25 hours,,Clean the fuel filter.
+GM1000,After the first 25 hours,,Check the interlock switch operation.
+GM1000,Before each use or daily,,Check the engine oil level.
+GM1000,Before each use or daily,,Grease the machine. (Grease the fittings immediately after every washing regardless
+GM1000,Before each use or daily,,Clean and oil the air cleaner foam element. (More often in dirty or dusty conditions)
+GM1000,Before each use or daily,,Change the engine oil. (More frequently in dusty or dirty conditions)
+GM1000,Every 50 hours,50,Clean the fuel filter.
+GM1000,Every 50 hours,50,Clean or replace the paper air filter element. (More often in dirty or dusty conditions)
+GM1000,Every 100 hours,100,Check the spark plug.
+GM1000,Every 200 hours,200,Decarbon the engine.
+GM1000,Every 200 hours,200,Change the air filter paper element
+GM1000,Every 300 hours,300,Check the condition and tension of belts
+GM1000,Every 300 hours,300,Paint chipped surfaces.
+GM1000,Before storage,,Refer to the Storage Section for additional information.
+GDM5910,After the first 10 hours,,Check the compressor-belt tension.
+GDM5910,After the first 10 hours,,Check blade bolt torque
+GDM5910,After the first 10 hours,,Adjust the valve clearance.
+GDM5910,After the first 250 hours,,Change the planetary-drive gear/brake oil.
+GDM5910,After the first 250 hours,,Check the tire pressure.
+GDM5910,After the first 250 hours,,Lubricate the caster-arm bushings.
+GDM5910,After the first 250 hours,,Check the engine-oil level.
+GDM5910,After the first 250 hours,,Drain the water separator.
+GDM5910,After the first 250 hours,,Check the coolant level.
+GDM5910,Before each use or daily,,"Remove debris and chaff from the engine compartment, oil cooler, and radiator (more often in dusty or dirty conditions)."
+GDM5910,Before each use or daily,,Check the hydraulic fluid level.
+GDM5910,Before each use or daily,,Check mower blade condition
+GDM5910,Before each use or daily,,Check the safety-interlock-switch operation
+GDM5910,Before each use or daily,,Lubricate all grease fittings.
+GDM5910,Before each use or daily,,Remove air cleaner cover and clean out debris Do not remove filter.
+GDM5910,Before each use or daily,,Check the condition of the battery.
+GDM5910,Every 50 hours,50,Inspect the blade-drive belts.
+GDM5910,Every 50 hours,50,Check blade bolt torque
+GDM5910,Every 50 hours,50,"Remove all debris and chaff from the engine compartment, radiator, and oil cooler."
+GDM5910,Every 100 hours,100,Inspect the cooling-system hoses.
+GDM5910,Every 100 hours,100,Torque the wheel-lug nuts.
+GDM5910,Every 100 hours,100,Change the engine oil and filter.
+GDM5910,Every 100 hours,100,Service the spark arrestor.
+GDM5910,Every 250 hours,250,Clean the cab air filters; replace them if they are torn or excessively dirty.
+GDM5910,Every 250 hours,250,Clean the air-conditioning assembly (more frequently in extremely dusty or dirty conditions).
+GDM5910,Every 250 hours,250,Check the planetary-drive gear/brake-oil level (check if you observe external
+GDM5910,Every 250 hours,250,Inspect the fuel lines and connections.
+GDM5910,Every 250 hours,250,Replace the fuel/water separator element.
+GDM5910,Every 500 hours,500,Replace the fuel-filter element
+GDM5910,Every 500 hours,500,Inspect the mower-deck caster-wheel assemblies.
+GDM5910,Every 800 hours,800,"Change the planetary drive gear/brake oil (Or yearly, whichever comes first)."
+GDM5910,Every 800 hours,800,Drain and clean the fuel tank.
+GDM5910,Every 800 hours,800,Calibrate the traction pedal.
+GDM5910,Every 800 hours,800,Check the rear-wheel toe-in.
+GDM5910,"Every 1,000 hours",1000,Check the alternator-belt tension.
+GDM5910,"Every 1,000 hours",1000,Check the compressor-belt tension.
+GDM5910,"Every 1,000 hours",1000,Replace the blade-drive belts.
+GDM5910,"Every 1,000 hours",1000,Change the hydraulic fluid and filters. Maintenance Procedure
+GDM5910,"Every 2,000 hours",2000,Adjust the valve clearance.
+GDM5910,"Every 2,000 hours",2000,Flush the cooling system and replace fluid.
+GDM3505D,After the first hour,,Torque the wheel nuts.
+GDM3505D,After the first hour,,Torque the wheel nuts.
+GDM3505D,After the first 10 hours,,Check the condition and tension of all belts.
+GDM3505D,After the first 10 hours,,Change the hydraulic filter.
+GDM3505D,After the first 50 hours,,Change the oil and oil filter.
+GDM3505D,After the first 50 hours,,Check the engine oil level.
+GDM3505D,After the first 50 hours,,Check the engine coolant level.
+GDM3505D,After the first 50 hours,,Check the hydraulic fluid level.
+GDM3505D,After the first 50 hours,,Check the tire pressure.
+GDM3505D,Before each use or daily,,Check the interlock system.
+GDM3505D,Before each use or daily,,Drain the water separator.
+GDM3505D,Before each use or daily,,Clean debris off of the radiator and oil cooler.
+GDM3505D,Before each use or daily,,Check the hydraulic lines and hoses.
+GDM3505D,Every 25 hours,25,"Check the electrolyte level. (If machine is in storage, check every 30 days.)"
+GDM3505D,Every 25 hours,25,Lubricate all bearings and bushings. (Lubricate all bearings and bushings daily when
+GDM3505D,Every 100 hours,100,Check the condition and tension of all belts.
+GDM3505D,Every 150 hours,150,Change the oil and oil filter.
+GDM3505D,Every 150 hours,150,Torque the wheel nuts.
+GDM3505D,Every 150 hours,150,Service the Air Cleaner (More frequently in extreme dusty or dirty conditions)
+GDM3505D,Every 200 hours,200,Check the parking brake adjustment.
+GDM3505D,Every 200 hours,200,Change the hydraulic filter.
+GDM3505D,Every 200 hours,200,Check the fuel lines and connections.
+GDM3505D,Every 400 hours,400,Replace the fuel filter canister.
+GDM3505D,Every 400 hours,400,Change the hydraulic fluid.
+GDM3505D,Every 500 hours,500,Grease the bearings in the rear axle.
+GDM3505D,Every 2 years,,Drain and clean the fuel tank.
+GMTRIFLEX3300,After the first hour,,Torque the wheel nuts.
+GMTRIFLEX3300,After the first hour,,Torque the wheel hub nuts.
+GMTRIFLEX3300,After the first 10 hours,,Torque the wheel nuts.
+GMTRIFLEX3300,After the first 10 hours,,"Inspect the seat belt(s) for wear, cuts, and other damage. Replace the seat belt(s) if any component does not operate properly."
+GMTRIFLEX3300,After the first 10 hours,,Check the safety-interlock system
+GMTRIFLEX3300,After the first 10 hours,,Inspect and cleanup after mowing.
+GMTRIFLEX3300,Before each use or daily,,Check the engine oil.
+GMTRIFLEX3300,Before each use or daily,,Check the tire pressure.
+GMTRIFLEX3300,Before each use or daily,,Check the hydraulic-fluid level.
+GMTRIFLEX3300,Before each use or daily,,Check the hydraulic lines and hoses.
+GMTRIFLEX3300,Before each use or daily,,Check the reel-to-bedknife contact.
+GMTRIFLEX3300,Before each use or daily,,Service the air-cleaner foam element (more frequently when operating conditions
+GMTRIFLEX3300,Before each use or daily,,Service the air-cleaner paper element (more frequently when operating conditions
+GMTRIFLEX3300,Before each use or daily,,Change the engine oil and filter.
+GMTRIFLEX3300,Before each use or daily,,Torque the wheel hub nuts.
+GMTRIFLEX3300,Every 200 hours,200,Torque the wheel nuts.
+GMTRIFLEX3300,Every 400 hours,400,Grease the machine.
+GMTRIFLEX3300,Every 500 hours,500,Replace the fuel filter (sooner if the fuel flow is restricted).
+GMTRIFLEX3300,Every 500 hours,500,"If you are not using the recommended hydraulic fluid or have ever filled the reservoir with an alternative fluid, replace the hydraulic filter."
+GMTRIFLEX3300,Every 800 hours,800,"If you are not using the recommended hydraulic fluid or have ever filled the reservoir with an alternative fluid, change the hydraulic fluid."
+GMTRIFLEX3300,Every 800 hours,800,Replace the spark plugs.
+GMTRIFLEX3300,"Every 1,000 hours",1000,"If you are using the recommended hydraulic fluid, replace the hydraulic filter."
+GMTRIFLEX3300,"Every 2,000 hours",2000,"If you are using the recommended hydraulic fluid, change the hydraulic fluid."
+GMTRIFLEX3300,Yearly,,Burnish the brakes.
+GMTRIFLEX3300,Every 2 years,,Check the fuel lines and connections.
+2750ECUTHYBRID,500 hrs,500,Engine oil filter
+2750ECUTHYBRID,500 hrs,500,"Engine oil, Plus-50 II 15W-40"
+2750ECUTHYBRID,500 hrs,500,"Air filter, primary"
+2750ECUTHYBRID,500 hrs,500,"Air filter, secondary"
+2750ECUTHYBRID,500 hrs,500,Fuel filter
+2750ECUTHYBRID,50 hrs,50,Hydraulic filter
+2750ECUTHYBRID,As needed,,Multi-Purpose HD grease
+GM3150Q,After the first hour,,Check the torque of the wheel nuts.
+GM3150Q,After the first 10 hours,,Check the torque of the wheel nuts.
+GM3150Q,After the first 25 hours,,Change the engine oil and filter.
+GM3150Q,After the first 25 hours,,Ensure that the battery hold-down fasteners are tight.
+GM3150Q,After the first 50 hours,,Change the hydraulic filter.
+GM3150Q,After the first 50 hours,,Check the engine rpm (at idle and full throttle).
+GM3150Q,After the first 50 hours,,Check the engine oil.
+GM3150Q,After the first 50 hours,,Check the hydraulic fluid level.
+GM3150Q,Before each use or daily,,Check the safety interlock system.
+GM3150Q,Before each use or daily,,Inspect and cleanup after mowing.
+GM3150Q,Before each use or daily,,Check the hydraulic lines and hoses.
+GM3150Q,Before each use or daily,,Grease the machine (immediately after every washing).
+GM3150Q,Before each use or daily,,Service the air cleaner foam pre-cleaner (more frequently when operating conditions
+GM3150Q,Before each use or daily,,Check the battery electrolyte level.
+GM3150Q,Before each use or daily,,Check the battery cable connections.
+GM3150Q,Before each use or daily,,Service the air cleaner cartridge (more frequently when operating conditions are
+GM3150Q,Before each use or daily,,Change the engine oil and filter.
+GM3150Q,Before each use or daily,,Check the torque of the wheel nuts.
+GM3150Q,Every 200 hours,200,Check the reel bearing preload adjustment.
+GM3150Q,Every 200 hours,200,Replace the spark plugs.
+GM3150Q,Every 200 hours,200,Replace the fuel filter.
+GM3150Q,Every 200 hours,200,Change the hydraulic oil.
+GM3150Q,Every 800 hours,800,Change the hydraulic filter.
+GM3150Q,Every 800 hours,800,Check the engine rpm (at idle and full throttle).
+GM3150Q,Every 800 hours,800,Check the valve clearance.
+GM3150Q,Every 800 hours,800,Check the fuel lines and connections.
+GM3150Q,Every 2 years,,Replace moving hoses.
+2653B,250 hrs,250,Engine oil filter
+2653B,250 hrs,250,"Engine oil, Turf-Gard 10W-30"
+2653B,500 hrs,500,"Fuel filter, in-line"
+2653B,"50 hrs first, then 750 hrs",,Hydraulic filter
+2653B,"50 hrs first, then 750 hrs",,Hydraulic oil
+2653B,500 hrs,500,"Air filter, primary"
+2653B,500 hrs,500,"Air filter, secondary"
+2653B,As needed,,Multi-Purpose SD grease
+1200H,"8 hrs first, then every 50 hrs",,Engine oil filter
+1200H,"8 hrs first, then every 50 hrs",,"Engine oil, Turf-Gard 10W-30"
+1200H,200 hrs,200,Hydraulic oil filter
+1200H,200 hrs,200,"Hydraulic oil, Plus-50 II 15W-40"
+1200H,200 hrs,200,"Air filter, foam"
+1200H,200 hrs,200,"Air filter, paper"
+1200H,200 hrs,200,Fuel filter
+RM5510D,After the first hour,,Torque the wheel lug nuts to 94 to 122 N∙m (70 to 90 ft-lb).
+RM5510D,After the first hour,,Torque the wheel lug nuts to 94 to 122 N∙m (70 to 90 ft-lb).
+RM5510D,After the first 10 hours,,Check the alternator-belt tension.
+RM5510D,After the first 10 hours,,"Inspect the seat belt(s) for wear, cuts, and other damage. Replace the seat belt(s) if any component does not operate properly."
+RM5510D,After the first 10 hours,,Check the operation of the interlock switches.
+RM5510D,After the first 10 hours,,Check the level of the engine oil.
+RM5510D,After the first 10 hours,,Drain water and contaminants from the fuel-water separator.
+RM5510D,After the first 10 hours,,Check the tire air pressure.
+RM5510D,Before each use or daily,,Check the coolant level.
+RM5510D,Before each use or daily,,Remove debris from the screen and radiator/oil cooler. (More frequently in dirty operating conditions).
+RM5510D,Before each use or daily,,Check the hydraulic-fluid level.
+RM5510D,Before each use or daily,,Check the hydraulic lines and hoses.
+RM5510D,Before each use or daily,,Check the reel-to-bedknife contact.
+RM5510D,Before each use or daily,,Inspect the seat belt.
+RM5510D,Before each use or daily,,Grease the bearings and bushings (and immediately after every washing).
+RM5510D,Every 50 hours,50,Service the battery.
+RM5510D,Every 50 hours,50,Inspect the cooling-system hoses.
+RM5510D,Every 100 hours,100,Check the alternator-belt tension.
+RM5510D,Every 100 hours,100,Change the engine oil and filter.
+RM5510D,Every 250 hours,250,Torque the wheel lug nuts to 94 to 122 N∙m (70 to 90 ft-lb).
+RM5510D,Every 250 hours,250,Service the air cleaner. (more frequently in extremely dirty or dusty conditions). Service the air cleaner earlier if the air-cleaner indicator shows red.
+RM5510D,Every 250 hours,250,Replace the fuel filter.
+RM5510D,Every 400 hours,400,Replace the engine fuel filter.
+RM5510D,Every 400 hours,400,"Check the fuel lines and connections for deterioration, damage, or loose connections (or yearly, whichever comes first). Maintenance Procedure"
+RM5510D,Every 400 hours,400,Check the rear wheel toe-in.
+RM5510D,Every 400 hours,400,"If you are not using the recommended hydraulic fluid or have ever filled the reservoir with an alternative fluid, change the hydraulic fluid."
+RM5510D,Every 800 hours,800,If you are not using the recommended hydraulic fluid or have ever filled the reservoir
+RM5510D,Every 800 hours,800,Pack the rear wheel bearings.
+RM5510D,Every 800 hours,800,"If you are using the recommended hydraulic fluid, replace the return-hydraulic filter"
+RM5510D,"Every 2,000 hours",2000,"If you are using the recommended hydraulic fluid, change the hydraulic fluid."
+RM5510D,"Every 2,000 hours",2000,"Disassemble, clean, and assemble the soot filter of the DPF or clean the soot filter InfoCenter."
+RM5510D,"Every 2,000 hours",2000,Flush and replace the cooling-system fluid.
+RM5510D,"Every 2,000 hours",2000,Replace the hydraulic hoses.
+RM5510D,Every 2 years,,Replace the coolant hoses.
+RM5510D,Every 2 years,,Flush and replace the coolant.
+RM5510D,Every 2 years,,Replace all moving hoses.
+2500E,250/500 hrs,250,Engine oil filter (diesel)
+2500E,250/500 hrs,250,"Engine oil, Plus-50 II 10W-30 (diesel)"
+2500E,500 hrs,500,"Fuel filter, in-line (diesel)"
+2500E,"50 hrs first, then 750 hrs",,"Hydraulic oil, Hy-Gard"
+2500E,200/400 hrs,200,"Air filter, primary"
+2500E,200/400 hrs,200,"Air filter, secondary"
+2500E,As needed,,Multi-Purpose SD grease
+2700ECUTHYBRID,100-700 hrs (every 100),100,Engine oil filter
+2700ECUTHYBRID,100-700 hrs (every 100),100,"Engine oil, Plus-50 II 15W-40"
+2700ECUTHYBRID,500 hrs,500,"Air filter, primary"
+2700ECUTHYBRID,500 hrs,500,"Air filter, secondary"
+2700ECUTHYBRID,750 hrs,750,Fuel filter
+2700ECUTHYBRID,50 hrs,50,Hydraulic filter
+2700ECUTHYBRID,750 hrs,750,Spark plug
+2700ECUTHYBRID,As needed,,Multi-Purpose HD grease
+6700A,Change every 250 hrs,250,Engine oil filter
+6700A,Change every 250 hrs,250,Engine oil Plus-50 II 10W-30
+6700A,Change every 500 hrs,500,"Air filter element, primary"
+6700A,Change every 500 hrs,500,"Air filter element, secondary"
+6700A,Change every 500 hrs,500,Fuel filter
+6700A,Change every 500 hrs,500,Fuel filter element
+6700A,Change every 750 hrs / yearly,750,Hydraulic filter (S/N -050000)
+6700A,Change every 750 hrs / yearly,750,Hydraulic filter (S/N 050001-)
+7500,Change every 50/200 hrs,50,Engine oil filter
+7500,Change every 50/200 hrs,50,Engine oil Plus-50 II 15W-40
+7500,Change every 50 hrs,50,Hydraulic filter
+7500,Change every 500 hrs,500,Fuel filter (non Tier 4)
+8000A,Change every 250 hrs,250,Engine oil filter
+8000A,Change every 250 hrs,250,Engine oil Plus-50 II
+8000A,Change every 300 hrs,300,"Air filter, primary"
+8000A,Change every 500 hrs,500,"Air filter, secondary"
+8000A,Change every 500 hrs,500,"Fuel filter, Tier 4"
+8000A,Change every 500 hrs,500,"Fuel filter, non-Tier 4"
+LF570,First 50 hours,,"Replace engine oil, oil filter and hydraulic filter; check steering, wiring, fan belt"
+LF570,Daily (10 hrs),,"Check interlock, engine oil, coolant, hydraulic fluid, tire pressure; clean radiator"
+LF570,Every 50 hours,50,Lubricate mower grease fittings; check fuel lines and loose components
+LF570,Every 100 hours,100,Check air filter and fan belt; drain fuel water; lube reel fittings
+LF570,Every 250 hours,250,"Inspect hydraulic hoses, exhaust, steering, wiring; lube reel motor splines"
+LF570,Every 400 hours,400,"Replace engine oil, oil filter and fuel filter"
+LF570,Every 500 hours,500,Replace fan belt; replace hydraulic oil and filter (or yearly)
+LF570,Yearly,,Replace air filter and antifreeze; lube wheel bearings (2WD)
+R311T,First 25 hours,,Change engine oil and filter (new engine)
+R311T,Daily,,Check engine oil and hydraulic oil levels before starting
+R311T,Daily,,"Check fuel, coolant, crankcase oil and air cleaner indicator"
+R311T,Daily,,Check tire inflation; test interlock system
+R311T,Every 8-10 hours,8,Clean radiator screens; inspect belts and tension; inspect hydraulic hoses for leaks
+R311T,Every 25 hours,25,Grease all fittings
+R311T,Every 50 hours,50,"Inspect blades for bends, grooves and cracks"
+R311T,Yearly,,Drain and replace coolant; inspect tires
+R311T,Every 2 years,,Replace hydraulic oil
+R311T,Service light,,Replace air filter and hydraulic filters
+GM3250D,After the first hour,,Check the torque of the wheel nuts.
+GM3250D,After the first 8 hours,,Check the tension on the alternator belt.
+GM3250D,After the first 10 hours,,Check the torque of the wheel nuts.
+GM3250D,After the first 10 hours,,Change the engine oil and filter.
+GM3250D,After the first 50 hours,,Change the hydraulic oil filter.
+GM3250D,After the first 50 hours,,Check the engine RPM (at idle and full throttle).
+GM3250D,After the first 50 hours,,Check the engine oil.
+GM3250D,After the first 50 hours,,Clean debris off of the radiator screen and radiator. Clean hourly if conditions are extremely dusty and dirty.
+GM3250D,Before each use or daily,,Check the hydraulic fluid level.
+GM3250D,Before each use or daily,,Check the reel-to-bedknife contact.
+GM3250D,Before each use or daily,,Check the hydraulic lines and hoses.
+GM3250D,Before each use or daily,,"Check the battery electrolyte level. (If the machine is in storage, check every 30"
+GM3250D,Before each use or daily,,Grease the bearings and bushings (more frequently when operating conditions are dusty or dirty)
+GM3250D,Every 50 hours,50,Service the air cleaner foam pre-cleaner (more frequently when operating conditions are dusty or dirty).
+GM3250D,Every 50 hours,50,Check the battery cable connections.
+GM3250D,Every 150 hours,150,Change the engine oil and filter.
+GM3250D,Every 150 hours,150,Check the torque of the wheel nuts.
+GM3250D,Every 150 hours,150,Service the air cleaner cartridge (more frequently when operating conditions are
+GM3250D,Every 150 hours,150,Check the reel bearing preload adjustment.
+GM3250D,Every 150 hours,150,Replace the filter element.
+GM3250D,Every 150 hours,150,Change the hydraulic oil and filter.
+GM3250D,Every 800 hours,800,Check the engine RPM (at idle and full throttle).
+GM3250D,Every 800 hours,800,Check the valve clearance.
+GM3250D,Every 800 hours,800,Check the fuel lines and connections.
+GM3250D,Every 2 years,,Replace moving hoses.
+GDM7210,After the first 10 hours,,Torque wheel lug nuts.
+GDM7210,After the first 10 hours,,Change the mower deck gear box lubricant.
+GDM7210,After the first 50 hours,,Change the engine oil and filter.
+GDM7210,After the first 200 hours,,Change the hydraulic oil and filter.
+GDM7210,After the first 200 hours,,Test the safety system.
+GDM7210,After the first 200 hours,,Check the engine oil level.
+GDM7210,After the first 200 hours,,Check the engine coolant level.
+GDM7210,Before each use or daily,,Clean the radiator with compressed air (do not use water).
+GDM7210,Before each use or daily,,Check the hydraulic fluid level.
+GDM7210,Before each use or daily,,Check the mower blades.
+GDM7210,Before each use or daily,,Clean the mower deck.
+GDM7210,Before each use or daily,,Grease the bearing and bushing grease fittings.
+GDM7210,Before each use or daily,,Check battery cable connections.
+GDM7210,Every 50 hours,50,Check the tire pressure.
+GDM7210,Every 50 hours,50,Check the condition of the blade drive belts on the mower deck.
+GDM7210,Every 100 hours,100,Check the alternator belt tension.
+GDM7210,Every 100 hours,100,Check the lubricant in the mower deck gear box.
+GDM7210,Every 150 hours,150,Change the engine oil and filter.
+GDM7210,Every 150 hours,150,Inspect cooling system hoses and seals. Replace them if cracked or torn.
+GDM7210,Every 200 hours,200,Torque wheel lug nuts.
+GDM7210,Every 200 hours,200,Change the mower deck gear box lubricant.
+GDM7210,Every 200 hours,200,Service the air cleaner.
+GDM7210,Every 400 hours,400,Replace the fuel filter canister for the water separator.
+GDM7210,Every 400 hours,400,Drain water or other contaminants from the water separator.
+GDM7210,Every 400 hours,400,Check the fuel lines and connections.
+GDM7210,Every 400 hours,400,Change the hydraulic oil and filter.
+GDM7210,Every 800 hours,800,Inspect engine valve clearance. Refer to your Engine Operator's Manual.
+GDM7210,"Every 1,500 hours",1500,Replace moving hoses.
+GDM7210,"Every 1,500 hours",1500,Drain and clean the fuel tank.
+GDM7210,Every 2 years,,Flush and replace cooling system fluid.
+GM3320,After the first hour,,Torque the wheel nuts.
+GM3320,After the first hour,,Torque the wheel hub nuts.
+GM3320,After the first 10 hours,,Torque the wheel nuts.
+GM3320,After the first 50 hours,,Check the engine speed (at idle and full throttle).
+GM3320,After the first 50 hours,,"Inspect the seat belt(s) for wear, cuts, and other damage. Replace the seat belt(s) if any component does not operate properly."
+GM3320,After the first 50 hours,,Check the safety-interlock system
+GM3320,After the first 50 hours,,Check the safety-interlock system.
+GM3320,After the first 50 hours,,Inspect and cleanup after mowing.
+GM3320,Before each use or daily,,Check the engine oil.
+GM3320,Before each use or daily,,Check the tire pressure.
+GM3320,Before each use or daily,,Check the hydraulic-fluid level.
+GM3320,Before each use or daily,,Check the hydraulic lines and hoses.
+GM3320,Before each use or daily,,Check the reel-to-bedknife contact.
+GM3320,Before each use or daily,,Service the air-cleaner foam element (more frequently when operating conditions
+GM3320,Before each use or daily,,Check the battery cable connections.
+GM3320,Before each use or daily,,Service the air-cleaner paper element (more frequently when operating conditions
+GM3320,Before each use or daily,,Change the engine oil and filter.
+GM3320,Before each use or daily,,Torque the wheel hub nuts.
+GM3320,Every 200 hours,200,Torque the wheel nuts.
+GM3320,Every 200 hours,200,Grease the machine.
+GM3320,Every 400 hours,400,Grease the machine.
+GM3320,Every 500 hours,500,Replace the fuel filter (sooner if the fuel flow is restricted).
+GM3320,Every 500 hours,500,"If you are not using the recommended hydraulic fluid or have ever filled the reservoir with an alternative fluid, change the hydraulic fluid, filter, and tank breather."
+GM3320,Every 800 hours,800,Check the engine speed (at idle and full throttle).
+GM3320,Every 800 hours,800,Check the valve clearance.
+GM3320,Every 800 hours,800,Replace the spark plugs.
+GM3320,"Every 1,000 hours",1000,"If you are using the recommended hydraulic fluid, change the hydraulic-fluid filter."
+GM3320,"Every 2,000 hours",2000,"If you are using the recommended hydraulic fluid, change the hydraulic fluid."
+GM3320,Yearly,,Burnish the brakes.
+GM3320,Yearly,,Check the fuel lines and connections.
+GM3320,Every 2 years,,Replace moving hoses.
+GDM360,After the first 10 hours,,Torque the wheel lug nuts.
+GDM360,After the first 200 hours,,Change the hydraulic fluid and filter.
+GDM360,After the first 200 hours,,Test the safety system.
+GDM360,After the first 200 hours,,Check the air-cleaner indicator.
+GDM360,After the first 200 hours,,Drain water or other contaminants from the water separator.
+GDM360,Before each use or daily,,Check the engine-coolant level.
+GDM360,Before each use or daily,,Clean the radiator with compressed air (do not use water). Clean the radiator more frequently in extremely dusty and dirty conditions.
+GDM360,Before each use or daily,,Check the level of the hydraulic fluid.
+GDM360,Before each use or daily,,Grease the bearing and bushing grease fittings. Grease the bearing and bushing grease fittings more frequently in extremely dusty and dirty conditions.
+GDM360,Before each use or daily,,Check the connections of the battery cable.
+GDM360,Every 50 hours,50,Check the tire pressure.
+GDM360,Every 50 hours,50,Clean the air-conditioning coil. Clean the air-conditioning coil more frequently in extremely dusty or dirty conditions.
+GDM360,Every 100 hours,100,Check the tension of the alternator belt.
+GDM360,Every 100 hours,100,Inspect the cooling-system hoses and seals. Replace them if they are cracked or
+GDM360,Every 100 hours,100,Torque the wheel lug nuts.
+GDM360,Every 100 hours,100,Change the engine oil and filter.
+GDM360,Every 250 hours,250,Clean the cab air filters. Replace the cab air filters if they are torn or excessively dirty.
+GDM360,Every 250 hours,250,"Service the air cleaner (earlier if the air cleaner indicator shows red, and more frequently in extremely dirty or dusty conditions)."
+GDM360,Every 400 hours,400,Replace the fuel-filter canister.
+GDM360,Every 400 hours,400,Replace the engine fuel filter.
+GDM360,Every 400 hours,400,Check the fuel lines and connections.
+GDM360,Every 400 hours,400,Change the hydraulic fluid and filter.
+GDM360,Every 800 hours,800,Inspect the engine valve clearance; refer to your engine owner's manual.
+GDM360,"Every 1,500 hours",1500,Replace any moving hoses.
+GDM360,"Every 1,500 hours",1500,"Disassemble, clean, and assemble the soot filter of the DPF. or clean the soot in the InfoCenter."
+GDM360,Every 2 years,,Flush and replace the cooling-system fluid.
+8900A,Change every 250/500 hrs,250,Engine oil filter
+8900A,Change every 250/500 hrs,250,Engine oil Plus-50 II 15W-40
+8900A,Change every 500 hrs,500,"Air filter, primary"
+8900A,Change every 500 hrs,500,"Air filter, secondary"
+8900A,Change every 500 hrs,500,Fuel filter (non Tier 4)
+8900A,Change every 500 hrs,500,Fuel filter (Tier 4)
+8900A,Change every 50 hrs,50,Hydraulic filter
+GDM7200,After the first 10 hours,,Torque wheel lug nuts.
+GDM7200,After the first 10 hours,,Change the mower deck gear box lubricant.
+GDM7200,After the first 50 hours,,Change the engine oil and filter.
+GDM7200,After the first 200 hours,,Change the hydraulic oil and filter.
+GDM7200,After the first 200 hours,,Test the safety system.
+GDM7200,After the first 200 hours,,Check the engine oil level.
+GDM7200,After the first 200 hours,,Check the engine coolant level.
+GDM7200,Before each use or daily,,Clean the radiator with compressed air (do not use water).
+GDM7200,Before each use or daily,,Check the hydraulic fluid level.
+GDM7200,Before each use or daily,,Check the mower blades.
+GDM7200,Before each use or daily,,Clean the mower deck.
+GDM7200,Before each use or daily,,Grease the bearing and bushing grease fittings.
+GDM7200,Before each use or daily,,Check battery cable connections.
+GDM7200,Every 50 hours,50,Check the tire pressure.
+GDM7200,Every 50 hours,50,Check the condition of the blade drive belts on the mower deck.
+GDM7200,Every 100 hours,100,Check the alternator belt tension.
+GDM7200,Every 100 hours,100,Check the lubricant in the mower deck gear box.
+GDM7200,Every 150 hours,150,Change the engine oil and filter.
+GDM7200,Every 150 hours,150,Inspect cooling system hoses and seals. Replace them if cracked or torn.
+GDM7200,Every 200 hours,200,Torque wheel lug nuts.
+GDM7200,Every 200 hours,200,Change the mower deck gear box lubricant.
+GDM7200,Every 200 hours,200,Service the air cleaner.
+GDM7200,Every 400 hours,400,Replace the fuel filter canister for the water separator.
+GDM7200,Every 400 hours,400,Drain water or other contaminants from the water separator.
+GDM7200,Every 400 hours,400,Check the fuel lines and connections.
+GDM7200,Every 400 hours,400,Change the hydraulic oil and filter.
+GDM7200,Every 800 hours,800,Inspect engine valve clearance. Refer to your Engine Operator's Manual.
+GDM7200,"Every 1,500 hours",1500,Replace moving hoses.
+GDM7200,"Every 1,500 hours",1500,Drain and clean the fuel tank.
+GDM7200,Every 2 years,,Flush and replace cooling system fluid.
+220SL,Change every 50 hrs (see QRG schedule),50,Engine oil Turf-Gard 10W-30
+220SL,Change every 300 hrs,300,Air filter element (S/N 110001-)
+220SL,Change every 300 hrs,300,Air filter element (S/N -110000)
+220SL,Change every 300 hrs,300,Spark plug
+220SL,Change every 50/100 hrs,50,Hy-Gard transmission oil
+GDM3280D,After the first hour,,Torque the wheel-lug nuts.
+GDM3280D,After the first hour,,Torque the wheel-lug nuts.
+GDM3280D,After the first hour,,Check and adjust the service brakes.
+GDM3280D,After the first 10 hours,,Check the tension on the alternator belt.
+GDM3280D,After the first 10 hours,,Check the tension on the PTO belt.
+GDM3280D,After the first 10 hours,,Change the hydraulic-fluid filter.
+GDM3280D,After the first 10 hours,,Change the engine oil and filter.
+GDM3280D,After the first 50 hours,,Check and adjust the service brakes.
+GDM3280D,After the first 50 hours,,Check the tension on the PTO belt.
+GDM3280D,After the first 50 hours,,Check the air pressure in the tires.
+GDM3280D,After the first 50 hours,,Check the interlock system.
+GDM3280D,After the first 50 hours,,Check the air-cleaner indicator.
+GDM3280D,Before each use or daily,,Check the engine-oil level.
+GDM3280D,Before each use or daily,,Check the cooling system and the coolant level.
+GDM3280D,Before each use or daily,,Check the hood screen and radiator for debris.
+GDM3280D,Before each use or daily,,Check the hydraulic system and fluid level.
+GDM3280D,Before each use or daily,,Grease the bearings and bushings.
+GDM3280D,Before each use or daily,,Inspect the air-cleaner element.
+GDM3280D,Every 50 hours,50,Check the battery-cable connections.
+GDM3280D,Every 50 hours,50,Check the battery electrolyte level when in operation.
+GDM3280D,Every 50 hours,50,Lubricate the brake cables.
+GDM3280D,Every 150 hours,150,Change the engine oil and filter. Maintenance Procedure
+GDM3280D,Every 150 hours,150,Torque the wheel-lug nuts.
+GDM3280D,Every 150 hours,150,Check the rear axle lubricant (4-wheel drive machines only).
+GDM3280D,Every 150 hours,150,Check the bidirectional clutch lubricant (4-wheel drive machines only).
+GDM3280D,Every 150 hours,150,Check the rear wheel alignment.
+GDM3280D,Every 150 hours,150,Torque the bolts for the steering-cylinder mount (4-wheel drive machines only).
+GDM3280D,Every 200 hours,200,Inspect the cooling-system hoses.
+GDM3280D,Every 200 hours,200,Check the condition of the alternator belt.
+GDM3280D,Every 200 hours,200,Check the tension on the alternator belt.
+GDM3280D,Every 200 hours,200,Check the condition of and tension on the PTO belt.
+GDM3280D,Every 200 hours,200,Adjust the PTO-clutch gap.
+GDM3280D,Every 200 hours,200,Change the hydraulic-fluid filter.
+GDM3280D,Every 200 hours,200,Grease the rear-axle bearings.
+GDM3280D,Every 200 hours,200,"Replace the primary air-cleaner element(s) (earlier if the air cleaner indicator shows red, and more frequently in extremely dirty or dusty conditions). Replace the safety filter after every 3 primary air-cleaner element replacements."
+GDM3280D,Every 400 hours,400,Replace the fuel-filter canister.
+GDM3280D,Every 400 hours,400,Drain and clean the fuel tank
+GDM3280D,Every 400 hours,400,Inspect the fuel lines and connections.
+GDM3280D,Every 400 hours,400,Change the rear-axle lubricant (4-wheel drive machines only).
+GDM3280D,Every 400 hours,400,Change the bidirectional-clutch lubricant (4-wheel drive machines only).
+1600TURBOII,"50 hrs first, then 200 hrs",,Engine oil filter
+1600TURBOII,"50 hrs first, then 200 hrs",,"Engine oil, Plus-50 II 10W-30 (1600 Turbo)"
+1600TURBOII,"50 hrs first, then 200 hrs",,"Engine oil, Torq-Gard 5W-30 (Turbo Series II)"
+1600TURBOII,50 hrs (first),,Hydraulic filter
+1600TURBOII,As needed,,Multi-Purpose SD grease
+RM3555D,After the first hour,,Torque the wheel nuts.
+RM3555D,After the first hour,,Torque the wheel nuts.
+RM3555D,After the first 10 hours,,Check the condition and tension of all belts.
+RM3555D,After the first 10 hours,,Change the hydraulic filter.
+RM3555D,After the first 50 hours,,Change the oil and oil filter.
+RM3555D,After the first 50 hours,,"Inspect the seat belt(s) for wear, cuts, and other damage. Replace the seat belt(s) if any component does not operate properly."
+RM3555D,After the first 50 hours,,Check the level of the engine oil.
+RM3555D,After the first 50 hours,,Check the coolant level of the engine.
+RM3555D,After the first 50 hours,,Check the level of the hydraulic fluid.
+RM3555D,Before each use or daily,,Check the tire pressure.
+RM3555D,Before each use or daily,,Check the parking brake.
+RM3555D,Before each use or daily,,Check the interlock system.
+RM3555D,Before each use or daily,,Drain the water separator.
+RM3555D,Before each use or daily,,Clean debris off of the radiator.
+RM3555D,Before each use or daily,,Check the hydraulic lines and hoses.
+RM3555D,Every 25 hours,25,"Check the electrolyte level (if machine is in storage, check every 30 days)."
+RM3555D,Every 50 hours,50,Lubricate all bearings and bushings (daily when conditions are dusty and dirty).
+RM3555D,Every 100 hours,100,Check the condition and tension of all belts.
+RM3555D,Every 150 hours,150,Change the oil and oil filter.
+RM3555D,Every 150 hours,150,Torque the wheel nuts.
+RM3555D,Every 150 hours,150,Service the air cleaner (more frequently in extremely dusty or dirty conditions).
+RM3555D,Every 200 hours,200,Check the adjustment of the parking brake.
+RM3555D,Every 200 hours,200,Change the hydraulic filter.
+RM3555D,Every 200 hours,200,Check the fuel lines and connections.
+RM3555D,Every 200 hours,200,Replace the fuel filter canister.
+RM3555D,Every 400 hours,400,Service the parking brakes.
+RM3555D,Every 400 hours,400,Change the hydraulic fluid.
+RM3555D,Every 2 years,,Drain and clean the fuel tank.
+GMFLEX2100,After the first 20 hours,,Clean the fuel cup and screen.
+GMFLEX2100,After the first 20 hours,,Check the operation of the interlock switches.
+GMFLEX2100,Before each use or daily,,Check the engine-oil level.
+GMFLEX2100,Before each use or daily,,Check the Operator Presence Control Interlock system
+GMFLEX2100,Before each use or daily,,Change the engine oil.
+GMFLEX2100,Every 50 hours,50,Clean the air cleaner (more often in dirty or dusty conditions).
+GMFLEX2100,Every 50 hours,50,Replace the paper air filter element (more often in dirty or dusty conditions).
+GMFLEX2100,Every 100 hours,100,Check the spark plug.
+GMFLEX2100,Every 100 hours,100,Clean the fuel cup and screen.
+GMFLEX2100,Every 100 hours,100,Clean the carburetor
+GMFLEX2100,Every 500 hours,500,Inspect the intake and exhaust valves. Adjust as necessary.
+GMFLEX2100,Every 500 hours,500,Replace the fuel line
+GMFLEX2100,"Every 1,000 hours",1000,Inspect the reel drive belt
+GMFLEX2100,"Every 1,000 hours",1000,Inspect the transmission bearings Replace as necessary
+GMFLEX2100,Before storage,,Paint chipped surfaces.
+6080A,Change every 250 hrs,250,Engine oil filter
+6080A,Change every 250 hrs,250,Engine oil Plus-50 II 10W-30
+6080A,Change every 500 hrs,500,"Air filter element, primary"
+6080A,Change every 500 hrs,500,"Air filter element, secondary"
+6080A,Change every 500 hrs,500,Fuel filter
+6080A,Change every 500 hrs,500,Fuel filter element
+6080A,Change every 750 hrs / yearly,750,Hydraulic filter (S/N 050001-)
+220E,Change every 50 hrs (see QRG schedule),50,Engine oil Turf-Gard 10W-30
+220E,Replace every 300 hrs,300,Primary air cleaner
+220E,Replace every 300 hrs,300,Spark plug
+220E,Change every 50 hrs,50,Hy-Gard transmission oil
+8700A,Change every 250/500 hrs,250,Engine oil filter
+8700A,Change every 50 hrs,50,Hydraulic filter
+8700A,Change every 500 hrs,500,"Air filter, primary"
+8700A,Change every 500 hrs,500,"Air filter, secondary"
+8700A,Change every 500 hrs,500,Fuel filter (non Tier 4)
+8700A,Change every 500 hrs,500,Final fuel filter (Tier 4)
+GMTRIFLEX3420,After the first hour,,Torque the wheel nuts.
+GMTRIFLEX3420,After the first 8 hours,,Check the tension on the alternator belt.
+GMTRIFLEX3420,After the first 8 hours,,Torque the wheel hub nuts.
+GMTRIFLEX3420,After the first 10 hours,,Torque the wheel nuts.
+GMTRIFLEX3420,After the first 10 hours,,Change the engine oil and filter.
+GMTRIFLEX3420,After the first 50 hours,,Check the engine speed (at idle and full throttle).
+GMTRIFLEX3420,After the first 50 hours,,"Inspect the seat belt(s) for wear, cuts, and other damage. Replace the seat belt(s) if any component does not operate properly."
+GMTRIFLEX3420,After the first 50 hours,,Check the safety-interlock system
+GMTRIFLEX3420,After the first 50 hours,,Inspect and cleanup after mowing.
+GMTRIFLEX3420,After the first 50 hours,,Check the engine oil.
+GMTRIFLEX3420,After the first 50 hours,,Drain water from the fuel filter.
+GMTRIFLEX3420,Before each use or daily,,Check the tire pressure.
+GMTRIFLEX3420,Before each use or daily,,Clean the radiator screen. Clean it hourly if conditions are extremely dusty and dirty.
+GMTRIFLEX3420,Before each use or daily,,Check the engine-coolant level.
+GMTRIFLEX3420,Before each use or daily,,Check the hydraulic-fluid level.
+GMTRIFLEX3420,Before each use or daily,,Check the hydraulic lines and hoses.
+GMTRIFLEX3420,Before each use or daily,,Check the reel-to-bedknife contact.
+GMTRIFLEX3420,Every 50 hours,50,Check the battery cable connections.
+GMTRIFLEX3420,Every 100 hours,100,Change the engine oil and filter.
+GMTRIFLEX3420,Every 100 hours,100,Service the air-cleaner filter (more frequently when operating conditions are dusty or dirty).
+GMTRIFLEX3420,Every 200 hours,200,Torque the wheel hub nuts.
+GMTRIFLEX3420,Every 200 hours,200,Torque the wheel nuts.
+GMTRIFLEX3420,Every 400 hours,400,Grease the machine.
+GMTRIFLEX3420,Every 500 hours,500,Replace the fuel filter.
+GMTRIFLEX3420,Every 500 hours,500,"If you are not using the recommended hydraulic fluid or have ever filled the reservoir with an alternative fluid, change the hydraulic fluid, filter, and tank breather."
+GMTRIFLEX3420,Every 800 hours,800,Check the engine speed (at idle and full throttle).
+GMTRIFLEX3420,Every 800 hours,800,Check the valve clearance.
+GMTRIFLEX3420,"Every 1,000 hours",1000,"If you are using the recommended hydraulic fluid, change the hydraulic-fluid filter."
+GMTRIFLEX3420,"Every 2,000 hours",2000,"If you are using the recommended hydraulic fluid, change the hydraulic fluid."
+GMTRIFLEX3420,Yearly,,Burnish the brakes.
+GMTRIFLEX3420,Yearly,,Check the fuel lines and connections.
+GMTRIFLEX3420,Every 2 years,,Replace moving hoses.
+GMTRIFLEX3420,Every 2 years,,Drain and flush the cooling system.
+SLF1880,Daily,,"Check air filter indicator, battery, coolant, tires"
+SLF1880,Daily,,Check hydraulic hoses for leaks; inspect reels and bedknife
+SLF1880,Every 50 hours,50,Lubricate grease fittings A-I; inspect fuel lines and clamps
+SLF1880,First 50 hours,,Change engine oil and filter; adjust engine belt
+SLF1880,Every 100 hours,100,Lubricate fittings J-M; check battery electrolyte
+SLF1880,Every 200 hours,200,Change engine oil and filter
+SLF1880,Every 250 hours,250,"Inspect hydraulic tubes, hoses and connections"
+SLF1880,Every 400 hours,400,Replace hydraulic return and charge filters
+SLF1880,Every 500 hours,500,Replace fuel filter
+SLF1880,"Every 1,000 hours",1000,Replace hydraulic oil
+SLF1880,Yearly,,"Replace coolant; inspect belts, muffler and tires"
+7400,Every 250 hrs,250,Engine oil filter
+7400,Every 250 hrs,250,"Engine oil, Plus-50 II 15W-40"
+7400,Every 300 hrs,300,"Air filter element, primary"
+7400,Every 500 hrs,500,"Air filter element, secondary"
+7400,Every 500 hrs,500,Fuel filter (Tier 4)
+7400,Every 500 hrs,500,Fuel filter (non Tier 4)
+7400,Every 500 hrs,500,Fuel separator (non Tier 4)
+7400,Every 500 hrs,500,Fuel separator (Tier 4)
+7400,Every 500 hrs,500,Fan belt 1425 mm (Tier 4)
+7400,Every 500 hrs,500,Fan belt 1475 mm (non Tier 4)
+7400,As required,,Multi-Purpose HD grease
+GMTRIFLEX3320,After the first hour,,Torque the wheel nuts.
+GMTRIFLEX3320,After the first hour,,Torque the wheel hub nuts.
+GMTRIFLEX3320,After the first 10 hours,,Torque the wheel nuts.
+GMTRIFLEX3320,After the first 50 hours,,Check the engine speed (at idle and full throttle).
+GMTRIFLEX3320,After the first 50 hours,,"Inspect the seat belt(s) for wear, cuts, and other damage. Replace the seat belt(s) if any component does not operate properly."
+GMTRIFLEX3320,After the first 50 hours,,Check the safety-interlock system
+GMTRIFLEX3320,After the first 50 hours,,Check the safety-interlock system.
+GMTRIFLEX3320,After the first 50 hours,,Inspect and cleanup after mowing.
+GMTRIFLEX3320,Before each use or daily,,Check the engine oil.
+GMTRIFLEX3320,Before each use or daily,,Check the tire pressure.
+GMTRIFLEX3320,Before each use or daily,,Check the hydraulic-fluid level.
+GMTRIFLEX3320,Before each use or daily,,Check the hydraulic lines and hoses.
+GMTRIFLEX3320,Before each use or daily,,Check the reel-to-bedknife contact.
+GMTRIFLEX3320,Before each use or daily,,Service the air-cleaner foam element (more frequently when operating conditions
+GMTRIFLEX3320,Before each use or daily,,Check the battery cable connections.
+GMTRIFLEX3320,Before each use or daily,,Service the air-cleaner paper element (more frequently when operating conditions
+GMTRIFLEX3320,Before each use or daily,,Change the engine oil and filter.
+GMTRIFLEX3320,Before each use or daily,,Torque the wheel hub nuts.
+GMTRIFLEX3320,Every 200 hours,200,Torque the wheel nuts.
+GMTRIFLEX3320,Every 200 hours,200,Grease the machine.
+GMTRIFLEX3320,Every 400 hours,400,Grease the machine.
+GMTRIFLEX3320,Every 500 hours,500,Replace the fuel filter (sooner if the fuel flow is restricted).
+GMTRIFLEX3320,Every 500 hours,500,"If you are not using the recommended hydraulic fluid or have ever filled the reservoir with an alternative fluid, change the hydraulic fluid, filter, and tank breather."
+GMTRIFLEX3320,Every 800 hours,800,Check the engine speed (at idle and full throttle).
+GMTRIFLEX3320,Every 800 hours,800,Check the valve clearance.
+GMTRIFLEX3320,Every 800 hours,800,Replace the spark plugs.
+GMTRIFLEX3320,"Every 1,000 hours",1000,"If you are using the recommended hydraulic fluid, change the hydraulic-fluid filter."
+GMTRIFLEX3320,"Every 2,000 hours",2000,"If you are using the recommended hydraulic fluid, change the hydraulic fluid."
+GMTRIFLEX3320,Yearly,,Burnish the brakes.
+GMTRIFLEX3320,Yearly,,Check the fuel lines and connections.
+GMTRIFLEX3320,Every 2 years,,Replace moving hoses.
+HR9016T,First 50 hours,,"Replace engine oil, oil filter, hydraulic filter; check steering, wiring, fan belt; lube spindles and casters"
+HR9016T,Daily (10 hrs),,Check safety interlock system
+HR9016T,Daily (10 hrs),,"Check engine oil, coolant and hydraulic levels; tire pressure"
+HR9016T,Daily (10 hrs),,"Clean radiator, oil cooler and screen; check air cleaner indicator"
+HR9016T,Every 50 hours,50,Lubricate grease fittings; check fuel lines; inspect parking brake and steering cables
+HR9016T,Every 100 hours,100,Check air filter and fan belt; drain water from fuel system
+HR9016T,Every 250 hours,250,"Replace engine oil and filter; inspect hydraulic hoses, exhaust, steering, wiring"
+HR9016T,Every 400 hours,400,Replace fuel filter and water separator
+HR9016T,Every 500 hours,500,Replace fan belt
+HR9016T,Yearly,,"Replace air filter, antifreeze, hydraulic oil and filter"
+LF3400,Before each start,,Check engine oil and hydraulic oil
+LF3400,Daily,,"Check fuel, coolant, crankcase oil and air cleaner indicator"
+LF3400,Daily,,"Inspect unit for wear, loose hardware, missing parts and leaks"
+LF3400,Daily,,Set all mowers to same height of cut; check tires; test interlock
+LF3400,Daily,,"Inspect hydraulic hoses, tubes and covers"
+LF3400,After each use,,Grease and lubricate; wash cutting units (no high pressure)
+LF3400,Indicator,,Replace air filter when red band shows; change hydraulic filters when warning light on
+180ECUTHYBRID,Change every 50 hrs (see QRG schedule),50,Engine oil Turf-Gard 10W-30
+180ECUTHYBRID,Replace every 300 hrs,300,Primary air cleaner
+180ECUTHYBRID,Replace every 300 hrs,300,Spark plug
+180ECUTHYBRID,Change every 50 hrs,50,Hy-Gard transmission oil
+GP400,First 50 hours,,Change engine oil and filter; check fan belt; change hydraulic filter
+GP400,Daily,,"Check engine oil, coolant and hydraulic levels; interlock; tire pressure"
+GP400,Daily,,"Check air filter indicator, hydraulic leaks, oil cooler screen and fins"
+GP400,Daily,,Check bedknife and reel blades
+GP400,Every 50 hours,50,"Check loose components, fan belt, engine bay debris, battery"
+GP400,Every 100 hours,100,Change engine oil filter; check fuel filter for water
+GP400,Every 200 hours,200,Change engine oil and inline fuel filter
+GP400,Every 250 hours,250,Change hydraulic oil and filters
+GP400,Every 400 hours,400,Change air filter and fuel filter element
+GP400,"Every 1,000 hours / season",1000,Check parking brake and pads; clean fuel tank; replace coolant
+GREENSKINGIVPLUS,Daily,,"Check engine oil, air filter indicator, hydraulic oil, coolant, fuel, tires"
+GREENSKINGIVPLUS,Daily,,Inspect hydraulic hoses; clean after use; test interlock
+GREENSKINGIVPLUS,First 50 hours,,Change engine oil and filter; adjust fan/alternator belts and brakes
+GREENSKINGIVPLUS,Every 50 hours,50,Check fuel lines and clamps; grease rollers
+GREENSKINGIVPLUS,Every 75 hours,75,Replace engine oil and filter
+GREENSKINGIVPLUS,Every 100 hours,100,Check battery electrolyte
+GREENSKINGIVPLUS,Every 250 hours / yearly,250,Replace hydraulic oil and filter; inspect all hoses
+GREENSKINGIVPLUS,Yearly,,Replace radiator coolant
+SANDPRO3040,After the first 8 hours,,Torque the wheel lug nuts.
+SANDPRO3040,After the first 8 hours,,Check the safety interlock system.
+SANDPRO3040,After the first 8 hours,,Check the engine-oil level.
+SANDPRO3040,Before each use or daily,,Check the tire pressure.
+SANDPRO3040,Before each use or daily,,Check the condition of the hydraulic lines and hoses.
+SANDPRO3040,Before each use or daily,,Check the hydraulic-fluid level.
+SANDPRO3040,Every 25 hours,25,Check the cable connections and the level of the battery fluid.
+SANDPRO3040,Every 25 hours,25,Grease the machine.
+SANDPRO3040,Every 25 hours,25,Change the engine oil and filter (more often in extremely dirty or dusty conditions).
+SANDPRO3040,Every 100 hours,100,Replace the spark plugs.
+SANDPRO3040,Every 100 hours,100,Torque the wheel lug nuts.
+SANDPRO3040,Every 100 hours,100,"Service the air cleaner (earlier in extremely dusty, dirty conditions)."
+SANDPRO3040,Every 200 hours,200,Replace the air filter.
+SANDPRO3040,Every 200 hours,200,Replace the fuel filter.
+SANDPRO3040,Every 200 hours,200,Change the carbon-canister filter.
+SANDPRO3040,Every 500 hours,500,Clean the oil cooler.
+SANDPRO3040,Every 500 hours,500,Check the engine speed (at idle and full throttle). Contact your authorized Toro distributor for service.
+SANDPRO3040,Every 500 hours,500,"If you are not using the recommended hydraulic fluid or have ever filled the reservoir with an alternative fluid, replace the hydraulic filter."
+SANDPRO3040,Every 500 hours,500,"If you are not using the recommended hydraulic fluid or have ever filled the reservoir with an alternative fluid, change the hydraulic fluid."
+SANDPRO3040,Every 800 hours,800,De-carbon the combustion chamber. Contact your authorized Toro distributor for service.
+SANDPRO3040,Every 800 hours,800,Adjust the valves and torque head bolts. Contact your authorized Toro distributor for service.
+SANDPRO3040,Every 800 hours,800,Drain and clean the fuel tank.
+SANDPRO3040,"Every 1,000 hours",1000,"If you are using the recommended hydraulic fluid, replace the hydraulic filter."
+SANDPRO3040,"Every 1,000 hours",1000,Replace moving hoses.
+SANDPRO3040,"Every 1,500 hours",1500,Replace the neutral and seat interlock switches.
+SANDPRO3040,"Every 2,000 hours",2000,"If you are using the recommended hydraulic fluid, change the hydraulic fluid."
+8800,250 hrs,250,Engine oil filter
+8800,250 hrs,250,"Engine oil, Plus-50 II 15W-40"
+8800,300 hrs,300,"Air filter element, primary"
+8800,500 hrs,500,"Air filter element, secondary"
+8800,500 hrs,500,Fuel filter (Tier 4)
+8800,500 hrs,500,Fuel filter (non Tier 4)
+8800,As required,,Multi-Purpose HD grease
+GDM4700D,After the first 8 hours,,Torque the wheel nuts.
+GDM4700D,After the first 50 hours,,Change the engine oil and filter.
+GDM4700D,After the first 50 hours,,Change the planetary gear drive oil.
+GDM4700D,After the first 200 hours,,Change the rear axle lubricant.
+GDM4700D,After the first 200 hours,,Change the hydraulic filters.
+GDM4700D,After the first 200 hours,,Check the engine-oil level.
+GDM4700D,After the first 200 hours,,Check the coolant level.
+GDM4700D,After the first 200 hours,,Check the hydraulic-fluid level.
+GDM4700D,After the first 200 hours,,Check the tire pressure.
+GDM4700D,After the first 200 hours,,Check the interlock switches.
+GDM4700D,Before each use or daily,,Drain water or other contaminants from the water separator.
+GDM4700D,Before each use or daily,,Drain water or other contaminants from the fuel filter/water separator.
+GDM4700D,Before each use or daily,,"Remove debris from the engine area, oil cooler, and radiator."
+GDM4700D,Before each use or daily,,"Inspect the hydraulic lines and hoses for leaks, kinked lines, loose mounting supports, wear, loose fittings, weather deterioration, and chemical deterioration."
+GDM4700D,Before each use or daily,,Check the blade stopping time
+GDM4700D,Before each use or daily,,Grease the bearings and bushings.
+GDM4700D,Every 50 hours,50,Check the battery condition.
+GDM4700D,Every 100 hours,100,Check the condition and tension of the alternator belt.
+GDM4700D,Every 150 hours,150,Change the engine oil and filter.
+GDM4700D,Every 150 hours,150,Torque the wheel nuts.
+GDM4700D,Every 200 hours,200,Clean the spark arrester muffler.
+GDM4700D,Every 200 hours,200,"Service the air cleaner (earlier if the air cleaner indicator shows red, and more frequently in extremely dirty or dusty conditions)."
+GDM4700D,Every 200 hours,200,Check the fuel lines and connections.
+GDM4700D,Every 400 hours,400,Replace the fuel-filter canister.
+GDM4700D,Every 400 hours,400,Check for end-play in the planetary drives.
+GDM4700D,Every 400 hours,400,Check the planetary gear drive oil level (also check if external leakage is observed).
+GDM4700D,Every 400 hours,400,Check the rear axle lubricant level.
+GDM4700D,Every 400 hours,400,Drain and clean the fuel tank.
+GDM4700D,Every 400 hours,400,Change the planetary gear drive oil.
+GDM4700D,Every 400 hours,400,Change the rear axle lubricant.
+GDM4700D,Every 800 hours,800,Check the rear wheel toe-in.
+GDM4700D,Every 800 hours,800,Change the hydraulic fluid.
+GDM4700D,Every 800 hours,800,Change the hydraulic filters.
+GDM4700D,Every 800 hours,800,Drain and clean the fuel tank.
+GDM4700D,Every 800 hours,800,Check the tire pressure.
+GDM4700D,Before storage,,Check all fasteners.
+GDM4700D,Before storage,,Grease or oil all grease fittings and pivot points.
+GDM4700D,Before storage,,Paint chipped surfaces.
+GDM4700D,Yearly,,Check the fuel lines and connections.
+GREENSKINGIV,Daily,,"Inspect air filter, hydraulic oil and hoses, tires, fuel system; grease fittings"
+GREENSKINGIV,First 8 hours,,Initial engine oil change
+GREENSKINGIV,Every 50 hours,50,Change engine oil; clean air filter; adjust brakes; check fuel lines
+GREENSKINGIV,Every 100 hours,100,Replace air filter cartridge; grease rollers; check battery
+GREENSKINGIV,Every 250 hours,250,Replace hydraulic oil and filter; inspect hoses
+GREENSKINGIV,Yearly,,Replace hydraulic oil; inspect muffler and exhaust
+RM7000D,After the first 8 hours,,Torque the wheel nuts.
+RM7000D,After the first 50 hours,,Change the engine oil and filter.
+RM7000D,After the first 50 hours,,Change the planetary gear drive oil.
+RM7000D,After the first 200 hours,,Change the rear axle lubricant.
+RM7000D,After the first 200 hours,,Change the hydraulic filters.
+RM7000D,After the first 200 hours,,Check the engine oil level.
+RM7000D,After the first 200 hours,,Check the cooling system.
+RM7000D,After the first 200 hours,,Check the hydraulic fluid level.
+RM7000D,After the first 200 hours,,Check the tire pressure.
+RM7000D,After the first 200 hours,,Check the interlock switches.
+RM7000D,Before each use or daily,,Check the operation of the interlock switches.
+RM7000D,Before each use or daily,,Drain water or other contaminants from the water separator.
+RM7000D,Before each use or daily,,Drain water or other contaminants from fuel filter/water separator.
+RM7000D,Before each use or daily,,"Remove debris from the engine area, oil cooler, and radiator."
+RM7000D,Before each use or daily,,"Inspect the hydraulic lines and hoses for leaks, kinked lines, loose mounting supports, wear, loose fittings, weather deterioration, and chemical deterioration."
+RM7000D,Before each use or daily,,Grease the bearings and bushings.
+RM7000D,Every 50 hours,50,Check the battery condition.
+RM7000D,Every 100 hours,100,Check the condition and tension of the alternator belt.
+RM7000D,Every 100 hours,100,Torque the wheel nuts.
+RM7000D,Every 200 hours,200,Clean the spark arrestor muffler.
+RM7000D,Every 200 hours,200,Service the air cleaner. (Service the air cleaner earlier if the air cleaner indicator shows red. Service it more frequently in extremely dirty or dusty conditions.)
+RM7000D,Every 200 hours,200,Change the engine oil and filter.
+RM7000D,Every 400 hours,400,Check the fuel lines and connections.
+RM7000D,Every 400 hours,400,Replace the fuel filter canister.
+RM7000D,Every 400 hours,400,Check the planetary gear drive oil level (sooner if external leakage is noticed).
+RM7000D,Every 400 hours,400,Check the rear axle lubricant level.
+RM7000D,Every 400 hours,400,Drain and clean the fuel tank.
+RM7000D,Every 400 hours,400,"Change the planetary gear drive oil. (Or yearly, whichever comes first)"
+RM7000D,Every 400 hours,400,Change the rear axle lubricant.
+RM7000D,Every 800 hours,800,Check the rear wheel toe-in.
+RM7000D,Every 800 hours,800,Change the hydraulic fluid.
+RM7000D,Every 800 hours,800,Change the hydraulic filters.
+RM7000D,Every 800 hours,800,Drain and clean the fuel tank.
+RM7000D,Every 800 hours,800,Check the tire pressure.
+RM7000D,Before storage,,Check all fasteners.
+RM7000D,Before storage,,Grease or oil all grease fittings and pivot points.
+RM7000D,Before storage,,Paint chipped surfaces.
+RM7000D,Yearly,,Check the fuel lines and connections.
+GM3300,After the first hour,,Torque the wheel nuts.
+GM3300,After the first hour,,Torque the wheel hub nuts.
+GM3300,After the first 10 hours,,Torque the wheel nuts.
+GM3300,After the first 10 hours,,"Inspect the seat belt(s) for wear, cuts, and other damage. Replace the seat belt(s) if any component does not operate properly."
+GM3300,After the first 10 hours,,Check the safety-interlock system
+GM3300,After the first 10 hours,,Inspect and cleanup after mowing.
+GM3300,Before each use or daily,,Check the engine oil.
+GM3300,Before each use or daily,,Check the tire pressure.
+GM3300,Before each use or daily,,Check the hydraulic-fluid level.
+GM3300,Before each use or daily,,Check the hydraulic lines and hoses.
+GM3300,Before each use or daily,,Check the reel-to-bedknife contact.
+GM3300,Before each use or daily,,Service the air-cleaner foam element (more frequently when operating conditions
+GM3300,Before each use or daily,,Service the air-cleaner paper element (more frequently when operating conditions
+GM3300,Before each use or daily,,Change the engine oil and filter.
+GM3300,Before each use or daily,,Torque the wheel hub nuts.
+GM3300,Every 200 hours,200,Torque the wheel nuts.
+GM3300,Every 400 hours,400,Grease the machine.
+GM3300,Every 500 hours,500,Replace the fuel filter (sooner if the fuel flow is restricted).
+GM3300,Every 500 hours,500,"If you are not using the recommended hydraulic fluid or have ever filled the reservoir with an alternative fluid, replace the hydraulic filter."
+GM3300,Every 800 hours,800,"If you are not using the recommended hydraulic fluid or have ever filled the reservoir with an alternative fluid, change the hydraulic fluid."
+GM3300,Every 800 hours,800,Replace the spark plugs.
+GM3300,"Every 1,000 hours",1000,"If you are using the recommended hydraulic fluid, replace the hydraulic filter."
+GM3300,"Every 2,000 hours",2000,"If you are using the recommended hydraulic fluid, change the hydraulic fluid."
+GM3300,Yearly,,Burnish the brakes.
+GM3300,Every 2 years,,Check the fuel lines and connections.
+7200A,Change every 250 hrs,250,Engine oil filter
+7200A,Change every 250 hrs,250,Engine oil Plus-50 II 15W-40
+7200A,Change every 500 hrs,500,"Air filter element, primary"
+7200A,Change every 500 hrs,500,"Air filter element, secondary"
+7200A,Change every 500 hrs,500,Fuel filter
+7200A,Change every 500 hrs,500,Fuel separator element
+GDM4500,After the first 8 hours,,Torque the wheel nuts.
+GDM4500,After the first 50 hours,,Change the engine oil and filter.
+GDM4500,After the first 50 hours,,Change the planetary gear drive oil.
+GDM4500,After the first 200 hours,,Change the rear axle lubricant.
+GDM4500,After the first 200 hours,,Change the hydraulic filters.
+GDM4500,After the first 200 hours,,Check the engine oil level.
+GDM4500,After the first 200 hours,,Check the cooling system.
+GDM4500,After the first 200 hours,,Check the hydraulic fluid level.
+GDM4500,After the first 200 hours,,Check the tire pressure.
+GDM4500,Before each use or daily,,Check the interlock switches.
+GDM4500,Before each use or daily,,Drain water or other contaminants from the water separator.
+GDM4500,Before each use or daily,,"Remove debris from the engine area, oil cooler, and radiator."
+GDM4500,Before each use or daily,,"Inspect the hydraulic lines and hoses for leaks, kinked lines, loose mounting supports, wear, loose fittings, weather deterioration, and chemical deterioration."
+GDM4500,Before each use or daily,,Grease the bearings and bushings.
+GDM4500,Every 50 hours,50,Check the battery condition.
+GDM4500,Every 100 hours,100,Check the condition and tension of the alternator belt.
+GDM4500,Every 150 hours,150,Change the engine oil and filter.
+GDM4500,Every 150 hours,150,Torque the wheel nuts.
+GDM4500,Every 200 hours,200,Clean the spark arrestor muffler.
+GDM4500,Every 200 hours,200,Service the air cleaner. (Service the air cleaner earlier if the air cleaner indicator shows red. Service it more frequently in extremely dirty or dusty conditions.)
+GDM4500,Every 200 hours,200,Check the fuel lines and connections.
+GDM4500,Every 400 hours,400,Replace the fuel filter canister.
+GDM4500,Every 400 hours,400,Check the planetary gear drive oil level (sooner if external leakage is noticed).
+GDM4500,Every 400 hours,400,Check the rear axle lubricant level.
+GDM4500,Every 400 hours,400,Drain and clean the fuel tank.
+GDM4500,Every 400 hours,400,Change the planetary gear drive oil.
+GDM4500,Every 400 hours,400,Change the rear axle lubricant.
+GDM4500,Every 800 hours,800,Check the rear wheel toe-in.
+GDM4500,Every 800 hours,800,Change the hydraulic fluid.
+GDM4500,Every 800 hours,800,Change the hydraulic filters.
+GDM4500,Every 800 hours,800,Drain and clean the fuel tank.
+GDM4500,Every 800 hours,800,Check the tire pressure.
+GDM4500,Before storage,,Check all fasteners.
+GDM4500,Before storage,,Grease or oil all grease fittings and pivot points.
+GDM4500,Before storage,,Paint chipped surfaces.
+GDM4500,Before storage,,Check the fuel lines and connections.
+GDM4500,Yearly,,Change the planetary gear drive oil.
+GDM4500,Yearly,,Check the rear wheel toe-in.
+AR331,First 50 hours,,"Change engine oil, oil filter and hydraulic filters"
+AR331,Daily,,"Check interlock, engine oil, coolant, air filter indicator, hydraulic fluid, fuel, tires"
+AR331,Daily,,Clean engine bay and radiator screens
+AR331,Every 50 hours,50,"Check loose components, hydraulic leaks, tire pressure"
+AR331,Every 100 hours,100,Check alternator belt; clean fuel filter
+AR331,Every 200 hours,200,Change engine oil filter; check air intake
+AR331,Every 400 hours,400,Change air filter
+AR331,Every 500 hours,500,Clean water jacket; replace fan belt
+AR331,Yearly,,"Replace fuel filter, air element, hydraulic oil and filter; check battery"
+AR331,Every 800 hours,800,Check valve clearance
+GDM4300D,After the first hour,,Torque the wheel-lug nuts to 94 to 122 N∙m (70 to 90 ft-lb).
+GDM4300D,After the first 8 hours,,Check the condition and tension of the alternator belt.
+GDM4300D,After the first 10 hours,,Torque the wheel-lug nuts to 94 to 122 N∙m (70 to 90 ft-lb).
+GDM4300D,After the first 10 hours,,Change the engine oil and filter.
+GDM4300D,After the first 50 hours,,Check the engine rpm (idle and full throttle).
+GDM4300D,After the first 50 hours,,Check the tire pressure.
+GDM4300D,After the first 50 hours,,Check the operation of the safety-interlock switches.
+GDM4300D,After the first 50 hours,,Check the blade stopping time.
+GDM4300D,After the first 50 hours,,Check the engine-oil level.
+GDM4300D,After the first 50 hours,,"Check the level of coolant in the expansion tank and clean debris off the screen, oil cooler, and front of the radiator."
+GDM4300D,Before each use or daily,,"Remove debris from the screen, oil coolers, and radiator (more frequently in dirty operating conditions)."
+GDM4300D,Before each use or daily,,Check the hydraulic fluid level.
+GDM4300D,Before each use or daily,,"Check the hydraulic lines and hoses for leaks, kinked lines, loose mounting supports, wear, loose fittings, weather deterioration, and chemical deterioration."
+GDM4300D,Before each use or daily,,Clean the machine.
+GDM4300D,Before each use or daily,,Grease the bearings and bushings (immediately after every washing regardless of the interval listed).
+GDM4300D,Every 50 hours,50,Check the condition of and clean the battery.
+GDM4300D,Every 50 hours,50,Check the battery cable connections.
+GDM4300D,Every 50 hours,50,Inspect the cooling-system hoses.
+GDM4300D,Every 100 hours,100,Check the condition and tension of the alternator belt.
+GDM4300D,Every 150 hours,150,Change the engine oil and filter.
+GDM4300D,Every 200 hours,200,Drain moisture from the fuel and hydraulic fluid tanks.
+GDM4300D,Every 250 hours,250,Torque the wheel-lug nuts to 94 to 122 N∙m (70 to 90 ft-lb). Maintenance Procedure
+GDM4300D,Every 250 hours,250,Service the air cleaner. (Or earlier if the air-cleaner indicator illuminates red. Service it more frequently in extremely dirty or dusty conditions.)
+GDM4300D,Every 400 hours,400,Inspect the fuel lines and connections.
+GDM4300D,Every 400 hours,400,Replace the fuel filter canister.
+GDM4300D,Every 400 hours,400,Check the engine rpm (idle and full throttle).
+GDM4300D,Every 400 hours,400,Drain and clean the fuel tank.
+GDM4300D,Every 400 hours,400,Check the rear wheel toe-in.
+GDM4300D,Every 400 hours,400,"If you are not using the recommended hydraulic fluid or have ever filled the reservoir with an alternative fluid, change the hydraulic fluid."
+GDM4300D,Every 800 hours,800,"If you are not using the recommended hydraulic fluid or have ever filled the reservoir with an alternative fluid, replace the hydraulic filter (sooner if the service interval indicator is in the red zone)."
+GDM4300D,Every 800 hours,800,Adjust the engine valves (refer to the engine owner’s manual).
+GDM4300D,Every 800 hours,800,"If you are using the recommended hydraulic fluid, replace the hydraulic filter (sooner"
+GDM4300D,"Every 2,000 hours",2000,"If you are using the recommended hydraulic fluid, change the hydraulic fluid."
+GDM4300D,Before storage,,Drain and clean the fuel tank.
+GDM4300D,Before storage,,Flush and replace the cooling-system fluid.
+GDM4300D,Every 2 years,,Drain and flush the hydraulic tank.
+GDM4300D,Every 2 years,,Replace the hydraulic hoses.

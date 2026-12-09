@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RDX Inspect | 100-Point Equipment Inspection (Power Apps prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f3b5f;--blue:#1a6aa3;--sky:#eef7fe;--line:#dbe4ec;--ink:#16212b;--mute:#5d6b78;--bg:#f4f7fa;
+--pass:#1f8a4c;--pass-bg:#e5f5ec;--mon:#b7791f;--mon-bg:#fdf3e1;--fail:#c0392b;--fail-bg:#fbe9e7;--na:#6b7785;--na-bg:#eef1f4}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#d9e2ea;font-size:14px}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,sans-serif;margin:0}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:14px}
+.proto{max-width:1280px;margin:0 auto;padding:14px 14px 30px}
+.protobar{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--navy);margin-bottom:10px;flex-wrap:wrap}
+.protobar b{font-family:"Space Grotesk",sans-serif;font-size:15px}
+.protobar span{color:var(--mute);font-size:12.5px}
+.device{background:var(--bg);border-radius:18px;box-shadow:0 0 0 10px #1b2732,0 18px 50px rgba(10,30,50,.35);overflow:hidden;display:grid;grid-template-columns:78px 1fr;min-height:760px}
+.rail{background:var(--navy);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:6px}
+.logo{width:46px;height:46px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif;margin-bottom:12px}
+.nav{width:64px;border:0;background:transparent;color:#b9cde0;border-radius:10px;padding:9px 2px;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.nav svg{width:21px;height:21px}
+.nav.on,.nav:hover{background:rgba(255,255,255,.12);color:#fff}
+.nav:disabled{opacity:.35;cursor:default;background:transparent}
+.main{display:flex;flex-direction:column;min-width:0}
+.top{height:60px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;gap:12px}
+.top h2{font-size:19px;color:var(--navy)}
+.crumb{color:var(--mute);font-size:12.5px}
+.content{padding:20px 22px;overflow:auto;flex:1}
+.btn{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:8px;padding:9px 14px;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:7px}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri:hover{background:var(--navy)}
+.btn:hover{border-color:var(--blue)}
+.btn.sm{padding:6px 10px;font-size:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.kpi .v{font:700 26px "Space Grotesk",sans-serif;color:var(--navy)}
+.kpi .l{color:var(--mute);font-size:12px;margin-top:2px}
+.lbl{font-size:11.5px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px;display:block}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff}
+.field textarea{min-height:64px;resize:vertical}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid #eef2f5;vertical-align:top}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--sky)}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:600}
+.p-P{background:var(--pass-bg);color:var(--pass)}.p-M{background:var(--mon-bg);color:var(--mon)}.p-F{background:var(--fail-bg);color:var(--fail)}.p-N{background:var(--na-bg);color:var(--na)}.p-B{background:var(--sky);color:var(--blue)}
+.muted{color:var(--mute)}.small{font-size:12px}
+.chkwrap{display:grid;grid-template-columns:230px 1fr;gap:16px}
+.secs{display:flex;flex-direction:column;gap:6px}
+.sec{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--ink)}
+.sec.on{border-color:var(--blue);box-shadow:inset 3px 0 0 var(--blue);background:var(--sky)}
+.sec .ct{font-size:11.5px;color:var(--mute);white-space:nowrap}
+.sec .dots{display:flex;gap:2px;margin-top:5px}.sec .dots i{width:9px;height:4px;border-radius:2px;background:#dfe6ec}
+.dots i.P{background:var(--pass)}.dots i.M{background:var(--mon)}.dots i.F{background:var(--fail)}.dots i.N{background:#a9b4be}
+.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.item.st-F{border-left:4px solid var(--fail)}.item.st-M{border-left:4px solid var(--mon)}.item.st-P{border-left:4px solid var(--pass)}
+.irow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.inum{font:600 12px "Space Grotesk",sans-serif;color:var(--blue);margin-right:8px}
+.iname{font-weight:600}
+.wt{font-size:11px;color:var(--mute);margin-left:6px}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex-shrink:0}
+.seg button{border:0;background:#fff;padding:8px 12px;font-size:12.5px;font-weight:600;color:var(--mute);border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.P.on{background:var(--pass);color:#fff}.seg button.M.on{background:var(--mon);color:#fff}.seg button.F.on{background:var(--fail);color:#fff}.seg button.N.on{background:var(--na);color:#fff}
+.manual{margin-top:9px;background:var(--sky);border:1px dashed #b7d3ea;border-radius:9px;padding:8px 10px;font-size:12.5px}
+.manual b{color:var(--navy)}
+.manual .pn{font:600 12px ui-monospace,Menlo,monospace;color:var(--blue)}
+.extra{display:flex;gap:10px;margin-top:9px;align-items:flex-start}
+.extra input[type=text]{flex:1;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px}
+.cost{width:95px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px}
+.thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;border:1px solid var(--line)}
+.photo-btn{position:relative;overflow:hidden}
+.photo-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.prog{height:8px;background:#e3e9ef;border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#39a0e0)}
+.ring{width:132px;height:132px}
+.kb{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:12.5px}
+.kb div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--line);padding:4px 0}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:var(--mute);background:#fff}
+.flex{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}.wrap{flex-wrap:wrap}
+.mt{margin-top:14px}.mb{margin-bottom:14px}
+code,pre{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+pre{background:#0f2233;color:#d7e6f3;padding:12px;border-radius:10px;overflow:auto;white-space:pre-wrap}
+/* report */
+.report{background:#fff;max-width:860px;margin:0 auto;border:1px solid var(--line);border-radius:4px;padding:34px 40px;box-shadow:0 6px 24px rgba(15,59,95,.08)}
+.rhead{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--navy);padding-bottom:14px}
+.rbrand{font:700 20px "Space Grotesk",sans-serif;color:var(--navy)}
+.rtitle{font:600 13px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-top:4px}
+.rgrade{display:flex;gap:22px;align-items:center;margin:22px 0}
+.rgrade h3{font-size:24px;color:var(--navy)}
+.rsec{margin-top:20px}
+.rsec h4{font:600 12px Inter;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);margin:0 0 8px;border-bottom:1px solid var(--line);padding-bottom:5px}
+.bars div{display:grid;grid-template-columns:200px 1fr 46px;gap:10px;align-items:center;font-size:12.5px;margin:5px 0}
+.bars .b{height:9px;background:#e8eef3;border-radius:6px;overflow:hidden}.bars .b i{display:block;height:100%;background:var(--blue)}
+.rfoot{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--mute);display:flex;justify-content:space-between;gap:20px}
+.sign{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.sign div{border-top:1px solid var(--ink);padding-top:5px;font-size:11.5px;color:var(--mute)}
+.photos{display:flex;gap:8px;flex-wrap:wrap}.photos img{width:120px;height:90px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:9px;font-size:13px;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:900px){.device{grid-template-columns:1fr}.rail{flex-direction:row;overflow:auto;padding:8px;justify-content:flex-start}.logo{margin:0 8px 0 0}.chkwrap,.g2,.g3,.g4{grid-template-columns:1fr}.irow{flex-direction:column;align-items:flex-start}.report{padding:20px}.bars div{grid-template-columns:120px 1fr 40px}}
+@media print{body{background:#fff}.protobar,.rail,.top,.noprint{display:none!important}.proto{padding:0;max-width:none}.device{box-shadow:none;display:block;border-radius:0;background:#fff}.content{padding:0;overflow:visible}.report{border:0;box-shadow:none;max-width:none;padding:0}.rsec{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="proto">
+ <div class="protobar"><div><b>RDX Inspect</b> <span>· Interactive prototype of the Power Apps technician app · data saves in this browser only</span></div>
+ <div class="flex"><button class="btn sm" onclick="resetDemo()">Reset demo data</button></div></div>
+ <div class="device">
+  <nav class="rail" id="rail"></nav>
+  <section class="main">
+   <header class="top"><div><h2 id="ttl"></h2><div class="crumb" id="crumb"></div></div><div class="flex" id="topActions"></div></header>
+   <div class="content" id="view"></div>
+  </section>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="models.js"></script>
+<script src="checklist.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt$=n=>'$'+Math.round(n||0).toLocaleString();
+const ICON={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',unit:'<rect x="3" y="8" width="13" height="8" rx="1"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="17" r="3"/><path d="M16 11h3l2 3"/>',check:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/>',svc:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',rep:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',data:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'};
+const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+const ST={P:'Pass',M:'Monitor',F:'Fail',N:'N/A'};
+const KEY='rdx-inspect-v1';
+let DB,cur=null,view='home',sec=0;
+const MODEL=id=>MODELS.find(m=>m.id===id);
+const ALL=[];SECTIONS.forEach((s,si)=>s.items.forEach((it,ii)=>ALL.push({key:s.id+'-'+(ii+1),no:si*10+ii+1,sec:s.name,secId:s.id,name:it[0],w:it[1],c:it[2],k:it[3]})));
+
+function seed(){
+ const r={};const set=(no,s,n,c)=>{const it=ALL[no-1];r[it.key]={s,n:n||'',c:c??it.c}};
+ ALL.forEach(it=>r[it.key]={s:'P',n:'',c:it.c});
+ set(5,'M','Records for last 2 seasons only');set(9,'N','No recall database hit');
+ set(19,'M','Fan belt glazed, tension OK');set(23,'F','Fuel filter dark, water in bowl',60);set(25,'M','Element dirty, replace before delivery');
+ set(32,'M','Fins 15% bent, combed');set(43,'M','Indicator near red');set(44,'F','Rear reel hose abraded at clamp',180);
+ set(56,'M','~40% tread remaining');set(66,'N','No prior repairs');set(70,'M','Fading on hood, minor scuffs');
+ set(72,'M','Bedknife ~30% life, #2 unit');set(78,'F','#3 front roller bearing rough',140);set(81,'M','Battery 2022, passes load test at 9.8 V');set(90,'N','Not equipped');
+ const a={id:'INS-1042',modelId:'GM3150',serial:'316000412',year:'2017',hours:'2140',location:'Riverside Yard, Bay 3',tech:'M. Alvarez',date:'2026-12-08',cost:'6500',price:'11900',seller:'Trade-in, Pine Ridge GC',notes:'Unit runs strong. Cutting units recently ground (per seller).',results:r,svc:{'Change the engine oil.':true,'Replace the fuel filter.':true,'Service the air cleaner cartridge (more frequently when operating conditions are':true},hist:'unknown',photos:[],status:'In progress'};
+ const b={id:'INS-1041',modelId:'7700A',serial:'TC7700A030455',year:'2015',hours:'4380',location:'Riverside Yard',tech:'D. Chen',date:'2026-12-05',cost:'9000',price:'17500',seller:'Auction lot 118',notes:'',results:Object.fromEntries(ALL.map(it=>[it.key,{s:it.no%17==0?'F':it.no%7==0?'M':'P',n:'',c:it.c}])),svc:{},hist:'unknown',photos:[],status:'Complete'};
+ const c={id:'INS-1040',modelId:'GDM4000D',serial:'30604-312000155',year:'2012',hours:'',location:'Riverside Yard',tech:'M. Alvarez',date:'2026-12-04',cost:'',price:'',seller:'',notes:'',results:{},svc:{},hist:'unknown',photos:[],status:'Draft'};
+ return {list:[a,b,c]};
+}
+function load(){try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){DB=null}if(!DB||!DB.list)DB=seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('Browser storage full; photos may not be saved')}}
+function resetDemo(){DB=seed();save();cur=null;go('home')}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+
+/* ---------- scoring ---------- */
+function score(ins){let tot=0,got=0,done=0,cnt={P:0,M:0,F:0,N:0},recon=0;const bySec={};
+ ALL.forEach(it=>{const r=ins.results[it.key];const b=bySec[it.secId]||(bySec[it.secId]={tot:0,got:0,name:it.sec});
+  if(!r)return;done++;cnt[r.s]++;if(r.s==='N')return;tot+=it.w;b.tot+=it.w;const v=r.s==='P'?1:r.s==='M'?.5:0;got+=it.w*v;b.got+=it.w*v;
+  if(r.s==='F')recon+=+r.c||0;if(r.s==='M')recon+=(+r.c||0)*.3});
+ const pct=tot?Math.round(got/tot*100):0;return{pct,done,cnt,recon,bySec,grade:grade(pct)}}
+function grade(p){return p>=90?['A','Certified Excellent','#1f8a4c']:p>=80?['B','Certified Good','#1a6aa3']:p>=70?['C','Fair / Working','#b7791f']:['D','As-Is','#c0392b']}
+
+/* ---------- manual knowledge ---------- */
+function manualFor(it,m){if(!m||!it.k.length)return null;const ks=it.k.map(k=>k.toLowerCase());
+ const hit=t=>ks.some(k=>t.toLowerCase().includes(k));
+ const parts=(m.parts||[]).filter(p=>hit(p.desc)).slice(0,4);
+ const tasks=(m.maint||[]).filter(t=>hit(t[1])).slice(0,3);
+ const specs=Object.entries(m.specs||{}).filter(([k,v])=>hit(k.replace('_',' ')+' '+v)||(ks.includes('engine oil')&&k==='engine_oil')||(ks.some(x=>x.includes('tire'))&&k==='tire_pressure')||(ks.some(x=>x.includes('hydraulic'))&&/hyd/.test(k))||(ks.includes('coolant')&&k==='coolant'));
+ if(!parts.length&&!tasks.length&&!specs.length)return null;return{parts,tasks,specs}}
+function hrsOf(s){s=String(s).toLowerCase();if(/first|initial|daily|each day|before each|after each/.test(s))return 0;const m=s.match(/(\d[\d,]*)\s*(?:\/\s*\d+\s*)?(?:-\s*\d+\s*)?(?:hours|hrs|hour|h\b)/);return m?+m[1].replace(/,/g,''):0}
+function tags(t){t=t.toLowerCase().replace(/\bhyd\b/g,'hydraulic');const T=[];const hyd=/hydraulic/.test(t);
+ if(/filter|element|cartridge|cleaner/.test(t)){if(hyd)T.push('hydfilter');else if(/fuel|separator/.test(t))T.push('fuelfilter');else if(/air|pre-cleaner/.test(t))T.push('airfilter');else if(/oil/.test(t))T.push('oilfilter')}
+ if(/engine oil|change the oil|oil change|crankcase/.test(t)&&!hyd)T.push('engineoil');if(hyd&&/oil|fluid/.test(t)&&!/filter/.test(t))T.push('hydoil');
+ if(/belt/.test(t))T.push('belt');if(/spark/.test(t))T.push('spark');if(/battery/.test(t)&&!/cable/.test(t))T.push('battery');if(/coolant|antifreeze/.test(t))T.push('coolant');return T}
+function services(ins){const m=MODEL(ins.modelId);if(!m)return[];const h=+ins.hours||0;const out=[],seen=new Set();
+ (m.maint||[]).forEach(([iv,task])=>{const n=hrsOf(iv);const yearly=/year|annual|storage|season|2 years/i.test(iv);if(!n&&!yearly)return;
+  const key=task.slice(0,60);if(seen.has(key))return;seen.add(key);
+  let next=null,left=null,due=false;
+  if(n){next=Math.ceil((h||1)/n)*n;left=next-h;due=ins.hist==='unknown'?n<=1000:left<=Math.max(25,n*.1)}else due=ins.hist==='unknown';
+  const tt=tags(task);const parts=tt.length?(m.parts||[]).filter(p=>tags(p.desc).some(x=>tt.includes(x))).slice(0,3):[];
+  out.push({iv,n,task,next,left,due,parts,id:'S'+out.length})});
+ return out.sort((a,b)=>(b.due-a.due)||((a.n||99999)-(b.n||99999)))}
+
+/* ---------- chrome ---------- */
+function rail(){const has=!!cur;const nav=[['home','Home'],['unit','Unit'],['check','Checklist'],['svc','Service'],['rep','Report'],['data','Data']];
+ $('#rail').innerHTML='<div class="logo">RDX</div>'+nav.map(([v,l])=>`<button class="nav ${view===v?'on':''}" ${(!has&&!['home','data'].includes(v))?'disabled':''} onclick="go('${v}')">${svg(v)}${l}</button>`).join('')}
+function head(t,c,a){$('#ttl').textContent=t;$('#crumb').innerHTML=c||'';$('#topActions').innerHTML=a||''}
+function go(v){view=v;rail();({home,unit,check,svc,rep,data})[v]();$('.content').scrollTop=0}
+function open_(id){cur=DB.list.find(x=>x.id===id);go(cur.status==='Draft'?'unit':'check')}
+function curLabel(){const m=MODEL(cur.modelId);return `${cur.id} · ${m?m.make+' '+m.model:'No model'} · SN ${esc(cur.serial||'-')}`}
+
+/* ---------- screens ---------- */
+function home(){cur=cur&&DB.list.includes(cur)?cur:null;rail();
+ head('Inspections','Technician workspace',`<button class="btn pri" onclick="newIns()">+ New inspection</button>`);
+ const rows=DB.list.map(i=>{const m=MODEL(i.modelId),s=score(i);return `<tr class="click" onclick="open_('${i.id}')"><td><b>${i.id}</b><div class="small muted">${esc(i.date)}</div></td><td>${m?esc(m.make+' '+m.model):'-'}<div class="small muted">SN ${esc(i.serial||'-')} · ${esc(i.year||'')}</div></td><td>${esc(i.hours||'-')}</td><td>${esc(i.tech)}</td><td>${s.done}/100<div class="prog" style="width:90px;margin-top:5px"><i style="width:${s.done}%"></i></div></td><td>${s.done?`<span class="pill" style="background:${s.grade[2]}1a;color:${s.grade[2]}">${s.pct} · ${s.grade[0]}</span>`:'-'}</td><td><span class="pill ${i.status==='Complete'?'p-P':i.status==='Draft'?'p-N':'p-B'}">${i.status}</span></td></tr>`}).join('');
+ const done=DB.list.filter(i=>i.status==='Complete').length,withData=MODELS.filter(m=>m.parts.length||m.maint.length).length;
+ $('#view').innerHTML=`<div class="grid g4 mb">
+  <div class="card kpi"><div class="v">${DB.list.length}</div><div class="l">Inspections</div></div>
+  <div class="card kpi"><div class="v">${done}</div><div class="l">Completed, ready to list</div></div>
+  <div class="card kpi"><div class="v">100</div><div class="l">Checkpoints in 10 sections</div></div>
+  <div class="card kpi"><div class="v">${withData}/75</div><div class="l">Models with manual data loaded</div></div></div>
+  <div class="card"><table><thead><tr><th>Inspection</th><th>Unit</th><th>Hours</th><th>Technician</th><th>Progress</th><th>Score</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <p class="small muted mt">Tap an inspection to open it. The flow mirrors the Power Apps screens: Unit intake → 100-point checklist → Service due (from manuals) → Buyer report → Data export to SharePoint.</p>`}
+function newIns(){const n=Math.max(...DB.list.map(i=>+i.id.split('-')[1]),1000)+1;cur={id:'INS-'+n,modelId:'',serial:'',year:'',hours:'',location:'',tech:'',date:new Date().toISOString().slice(0,10),cost:'',price:'',seller:'',notes:'',results:{},svc:{},hist:'unknown',photos:[],status:'Draft'};DB.list.unshift(cur);save();go('unit')}
+function upd(k,v){cur[k]=v;if(cur.status==='Draft'&&cur.modelId)cur.status='In progress';save()}
+
+function unit(){const m=MODEL(cur.modelId);head('Unit intake',curLabel(),`<button class="btn pri" onclick="go('check')">Start checklist →</button>`);
+ const groups={};MODELS.forEach(x=>(groups[x.make]=groups[x.make]||[]).push(x));
+ const opts='<option value="">Select make / model…</option>'+Object.entries(groups).map(([g,a])=>`<optgroup label="${g}">${a.sort((x,y)=>x.model.localeCompare(y.model)).map(x=>`<option value="${x.id}" ${x.id===cur.modelId?'selected':''}>${esc(x.make+' '+x.model)}</option>`).join('')}</optgroup>`).join('');
+ const F=(k,l,t='text',ph='')=>`<div class="field"><label class="lbl">${l}</label><input type="${t}" value="${esc(cur[k])}" placeholder="${ph}" onchange="upd('${k}',this.value)"></div>`;
+ $('#view').innerHTML=`<div class="grid g2">
+  <div class="card"><h3 class="mb" style="font-size:16px">Machine</h3>
+   <div class="field mb"><label class="lbl">Make / model</label><select onchange="upd('modelId',this.value);unit()">${opts}</select></div>
+   <div class="grid g3 mb">${F('serial','Serial / PIN')}${F('year','Model year','number')}${F('hours','Hour meter','number')}</div>
+   <div class="grid g2 mb">${F('location','Yard / location')}${F('seller','Acquired from')}</div>
+   <div class="grid g3 mb">${F('tech','Technician')}${F('date','Inspection date','date')}<div class="field"><label class="lbl">Service history</label><select onchange="upd('hist',this.value)"><option value="unknown" ${cur.hist==='unknown'?'selected':''}>Unknown / partial</option><option value="known" ${cur.hist==='known'?'selected':''}>Documented, current</option></select></div></div>
+   <div class="grid g2 mb">${F('cost','Acquisition cost ($)','number')}${F('price','Target list price ($)','number')}</div>
+   <div class="field"><label class="lbl">Notes</label><textarea onchange="upd('notes',this.value)">${esc(cur.notes)}</textarea></div>
+   <div class="mt"><label class="lbl">Listing photos</label><div class="flex wrap">${(cur.photos||[]).map((p,i)=>`<img class="thumb" src="${p}" onclick="if(confirm('Remove photo?')){cur.photos.splice(${i},1);save();unit()}">`).join('')}<label class="btn sm photo-btn">+ Add photos<input type="file" accept="image/*" multiple onchange="addPhotos(this.files)"></label></div></div>
+  </div>
+  <div class="card">${m?modelCard(m):'<p class="muted">Pick a model to load its manual data: maintenance schedule, part numbers and fluid specs. The checklist uses it to show technicians exactly what to check.</p>'}</div></div>`}
+function modelCard(m){const sp=Object.entries(m.specs||{});
+ return `<div class="flex between"><h3 style="font-size:16px">${esc(m.make+' '+m.model)}</h3><span class="tag">${esc(m.category)}</span></div>
+ <p class="small muted">${m.listings} units of this model in our 2,000-listing market database</p>
+ ${m.note?`<p class="small" style="color:var(--mon)">⚠ ${esc(m.note)}</p>`:''}
+ ${sp.length?`<span class="lbl mt">Fluids & specs</span><div class="kb">${sp.map(([k,v])=>`<div><span class="muted">${esc(k.replace(/_/g,' '))}</span><b>${esc(v)}</b></div>`).join('')}</div>`:''}
+ <span class="lbl mt" style="margin-top:14px">Service parts (${m.parts.length})</span>
+ <div style="max-height:220px;overflow:auto"><table>${m.parts.slice(0,20).map(p=>`<tr><td class="small" style="padding:5px 8px"><span class="manual pn" style="background:none;border:0;padding:0">${esc(p.pn)}</span></td><td class="small" style="padding:5px 8px">${esc(p.desc)}${p.cap?` <span class="muted">· ${esc(p.cap)}</span>`:''}</td><td class="small muted" style="padding:5px 8px">${esc(p.interval)}</td></tr>`).join('')||'<tr><td class="muted small">No part numbers in the manual extract</td></tr>'}</table></div>
+ <p class="small muted" style="margin-top:10px">Maintenance tasks loaded: ${m.maint.length}. Source: ${esc((m.sources||[]).join('; ')||'none yet')}</p>`}
+function addPhotos(files){[...files].slice(0,6).forEach(f=>{const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,520/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);cur.photos.push(c.toDataURL('image/jpeg',.72));save();unit()};img.src=e.target.result};r.readAsDataURL(f)})}
+
+function check(){const m=MODEL(cur.modelId),s=score(cur);
+ head('100-Point Inspection',curLabel(),`<span class="small muted">${s.done}/100 · score ${s.pct}</span><button class="btn" onclick="markRest()">Mark rest Pass</button><button class="btn pri" onclick="go('svc')">Next: Service →</button>`);
+ const S=SECTIONS[sec];
+ const secBtns=SECTIONS.map((x,i)=>{const its=ALL.filter(a=>a.secId===x.id);const d=its.filter(a=>cur.results[a.key]).length;const f=its.filter(a=>cur.results[a.key]?.s==='F').length;
+  return `<button class="sec ${i===sec?'on':''}" onclick="sec=${i};check()"><div style="flex:1"><div>${i+1}. ${x.name}</div><div class="dots">${its.map(a=>`<i class="${cur.results[a.key]?.s||''}"></i>`).join('')}</div></div><span class="ct">${f?`<span style="color:var(--fail)">${f}✕</span> `:''}${d}/10</span></button>`}).join('');
+ const items=ALL.filter(a=>a.secId===S.id).map(it=>{const r=cur.results[it.key];const mk=manualFor(it,m);
+  return `<div class="item ${r?'st-'+r.s:''}" id="i-${it.key}"><div class="irow"><div><span class="inum">#${it.no}</span><span class="iname">${esc(it.name)}</span><span class="wt">${['','minor','major','critical'][it.w]}</span></div>
+   <div class="seg">${['P','M','F','N'].map(k=>`<button class="${k} ${r?.s===k?'on':''}" onclick="setR('${it.key}','${k}')">${ST[k]}</button>`).join('')}</div></div>
+   ${mk?`<div class="manual"><b>From the ${esc(m.make)} manual:</b> ${mk.specs.map(([k,v])=>`${esc(k.replace(/_/g,' '))} <b>${esc(v)}</b>`).join(' · ')}${mk.specs.length&&(mk.parts.length||mk.tasks.length)?' · ':''}${mk.parts.map(p=>`<span class="pn">${esc(p.pn)}</span> ${esc(p.desc)}${p.interval?` (${esc(p.interval)})`:''}`).join(' · ')}${mk.tasks.length?`<div class="muted" style="margin-top:3px">${mk.tasks.map(t=>`${esc(t[0])}: ${esc(t[1])}`).join(' &nbsp;|&nbsp; ')}</div>`:''}</div>`:''}
+   ${r&&(r.s==='F'||r.s==='M')?`<div class="extra"><input type="text" placeholder="Finding / repair note" value="${esc(r.n)}" onchange="cur.results['${it.key}'].n=this.value;save()"><div><input class="cost" type="number" value="${esc(r.c)}" onchange="cur.results['${it.key}'].c=this.value;save()" title="Repair cost estimate"><div class="small muted">est. repair $</div></div>${r.p?`<img class="thumb" src="${r.p}">`:''}<label class="btn sm photo-btn">📷<input type="file" accept="image/*" capture="environment" onchange="itemPhoto('${it.key}',this.files[0])"></label></div>`:''}
+  </div>`}).join('');
+ $('#view').innerHTML=`<div class="prog mb"><i style="width:${s.done}%"></i></div><div class="chkwrap"><div class="secs">${secBtns}</div><div><div class="flex between mb"><h3 style="font-size:16px">${sec+1}. ${S.name}</h3><div class="flex">${sec>0?`<button class="btn sm" onclick="sec--;check()">← Prev</button>`:''}${sec<9?`<button class="btn sm" onclick="sec++;check()">Next section →</button>`:''}</div></div>${m?'':'<p class="small" style="color:var(--mon)">Select a model on the Unit screen to see manual specs and part numbers on each checkpoint.</p>'}${items}</div></div>`}
+function setR(k,s){const it=ALL.find(a=>a.key===k);const o=cur.results[k]||{n:'',c:it.c};o.s=s;cur.results[k]=o;if(cur.status==='Draft')cur.status='In progress';save();const y=$('.content').scrollTop;check();$('.content').scrollTop=y}
+function markRest(){ALL.filter(a=>a.secId===SECTIONS[sec].id&&!cur.results[a.key]).forEach(a=>cur.results[a.key]={s:'P',n:'',c:a.c});save();check();toast('Unanswered items in this section marked Pass')}
+function itemPhoto(k,f){if(!f)return;const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,420/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);cur.results[k].p=c.toDataURL('image/jpeg',.7);save();check()};img.src=e.target.result};r.readAsDataURL(f)}
+
+function svc(){const m=MODEL(cur.modelId),L=services(cur);
+ head('Service due (from manual)',curLabel(),`<button class="btn pri" onclick="go('rep')">Next: Report →</button>`);
+ if(!m){$('#view').innerHTML='<div class="card muted">Select a model on the Unit screen first.</div>';return}
+ const fails=ALL.filter(it=>['F','M'].includes(cur.results[it.key]?.s));
+ const dueN=L.filter(x=>x.due).length,doneN=L.filter(x=>cur.svc[x.task.slice(0,60)]).length;
+ $('#view').innerHTML=`<div class="grid g3 mb"><div class="card kpi"><div class="v">${esc(cur.hours||'—')}</div><div class="l">Hours on meter</div></div><div class="card kpi"><div class="v">${dueN}</div><div class="l">Services recommended before sale${cur.hist==='unknown'?' (history unknown: all routine services)':''}</div></div><div class="card kpi"><div class="v">${doneN}</div><div class="l">Marked completed</div></div></div>
+ <div class="card mb"><div class="flex between"><h3 style="font-size:16px">${esc(m.make+' '+m.model)} maintenance schedule</h3><span class="small muted">${esc((m.sources||[]).join('; '))}</span></div>
+ <table class="mt"><thead><tr><th style="width:40px">Done</th><th>Interval</th><th>Task</th><th>Next due</th><th>Parts</th></tr></thead><tbody>${L.map(x=>{const k=x.task.slice(0,60);return `<tr><td><input type="checkbox" ${cur.svc[k]?'checked':''} onchange="cur.svc[${JSON.stringify(k).replace(/"/g,'&quot;')}]=this.checked;save()"></td><td><span class="pill ${x.due?'p-M':'p-N'}">${esc(x.iv)}</span></td><td>${esc(x.task)}</td><td class="small">${x.next?`${x.next.toLocaleString()} h <span class="muted">(${x.left} h)</span>`:'—'}</td><td class="small">${x.parts.map(p=>`<code>${esc(p.pn)}</code> ${esc(p.desc)}`).join('<br>')}</td></tr>`}).join('')||'<tr><td colspan="5" class="muted">No hour-based intervals in this model\'s manual extract.</td></tr>'}</tbody></table></div>
+ <div class="card"><h3 style="font-size:16px">Reconditioning from inspection findings</h3><table class="mt"><thead><tr><th>#</th><th>Checkpoint</th><th>Result</th><th>Note</th><th>Matching parts</th><th style="text-align:right">Est. $</th></tr></thead><tbody>${fails.map(it=>{const r=cur.results[it.key],mk=manualFor(it,m);return `<tr><td>${it.no}</td><td>${esc(it.name)}</td><td><span class="pill p-${r.s}">${ST[r.s]}</span></td><td class="small">${esc(r.n)}</td><td class="small">${mk?mk.parts.slice(0,2).map(p=>`<code>${esc(p.pn)}</code> ${esc(p.desc)}`).join('<br>'):''}</td><td style="text-align:right">${fmt$(r.s==='F'?r.c:r.c*.3)}</td></tr>`}).join('')||'<tr><td colspan="6" class="muted">No Fail or Monitor items.</td></tr>'}</tbody><tfoot><tr><td colspan="5" style="text-align:right"><b>Estimated reconditioning</b><div class="small muted">Fail = full estimate, Monitor = 30%</div></td><td style="text-align:right"><b>${fmt$(score(cur).recon)}</b></td></tr></tfoot></table></div>`}
+
+function ringSVG(p,col){const r=54,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 132 132"><circle cx="66" cy="66" r="${r}" fill="none" stroke="#e8eef3" stroke-width="12"/><circle cx="66" cy="66" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 66 66)"/><text x="66" y="66" text-anchor="middle" font-family="Space Grotesk" font-size="34" font-weight="700" fill="#0f3b5f">${p}</text><text x="66" y="88" text-anchor="middle" font-family="Inter" font-size="11" fill="#5d6b78">of 100</text></svg>`}
+function rep(){const m=MODEL(cur.modelId),s=score(cur),g=s.grade,L=services(cur);
+ head('Buyer inspection report',curLabel(),`<button class="btn" onclick="exportCSV()">Export CSV</button><button class="btn" onclick="exportJSON()">Export JSON</button><button class="btn" onclick="finish()">Mark complete</button><button class="btn pri" onclick="window.print()">Print / Save PDF</button>`);
+ const issues=ALL.filter(it=>['F','M'].includes(cur.results[it.key]?.s));
+ const svcDone=L.filter(x=>cur.svc[x.task.slice(0,60)]);
+ $('#view').innerHTML=`<div class="report">
+ <div class="rhead"><div><div class="rbrand">Riv Doggie Exchange</div><div class="rtitle">100-Point Certified Inspection Report</div></div><div style="text-align:right" class="small"><b>${cur.id}</b><br>${esc(cur.date)}<br>Inspector: ${esc(cur.tech||'—')}</div></div>
+ <div class="rgrade">${ringSVG(s.pct,g[2])}<div><div class="small muted">Overall condition</div><h3>Grade ${g[0]} · ${g[1]}</h3>
+  <div class="small" style="margin-top:6px"><b>${esc(cur.year)} ${m?esc(m.make+' '+m.model):''}</b> · ${esc(m?m.category:'')}<br>Serial ${esc(cur.serial||'—')} · ${(+cur.hours||0).toLocaleString()} hours</div>
+  <div class="flex wrap" style="margin-top:9px"><span class="pill p-P">${s.cnt.P} Pass</span><span class="pill p-M">${s.cnt.M} Monitor</span><span class="pill p-F">${s.cnt.F} Fail</span><span class="pill p-N">${s.cnt.N} N/A</span>${s.done<100?`<span class="pill p-B">${100-s.done} not yet inspected</span>`:''}</div></div></div>
+ <div class="rsec"><h4>Section scores</h4><div class="bars">${SECTIONS.map(x=>{const b=s.bySec[x.id];const p=b&&b.tot?Math.round(b.got/b.tot*100):0;return `<div><span>${x.name}</span><span class="b"><i style="width:${p}%;background:${grade(p)[2]}"></i></span><b style="text-align:right">${b&&b.tot?p:'—'}</b></div>`}).join('')}</div></div>
+ <div class="rsec"><h4>Findings & disclosures</h4>${issues.length?`<table><tbody>${issues.map(it=>{const r=cur.results[it.key];return `<tr><td style="width:36px" class="small">#${it.no}</td><td><b>${esc(it.name)}</b>${r.n?`<div class="small muted">${esc(r.n)}</div>`:''}</td><td style="width:80px"><span class="pill p-${r.s}">${ST[r.s]}</span></td></tr>`}).join('')}</tbody></table>`:'<p class="small muted">No issues found.</p>'}</div>
+ <div class="rsec"><h4>Service performed before sale (to manufacturer schedule)</h4>${svcDone.length?`<ul class="small" style="margin:0;padding-left:18px">${svcDone.map(x=>`<li>${esc(x.task)} <span class="muted">(${esc(x.iv)})</span>${x.parts.length?` · parts ${x.parts.map(p=>esc(p.pn)).join(', ')}`:''}</li>`).join('')}</ul>`:'<p class="small muted">None recorded yet. Tick services on the Service screen.</p>'}
+ ${m&&Object.keys(m.specs||{}).length?`<div class="kb" style="margin-top:10px">${Object.entries(m.specs).map(([k,v])=>`<div><span class="muted">${esc(k.replace(/_/g,' '))}</span><b>${esc(v)}</b></div>`).join('')}</div>`:''}</div>
+ ${(cur.photos||[]).length?`<div class="rsec"><h4>Photos</h4><div class="photos">${cur.photos.map(p=>`<img src="${p}">`).join('')}</div></div>`:''}
+ <div class="rsec"><h4>Inspection detail</h4><p class="small muted" style="margin:0">All 100 checkpoints across ${SECTIONS.length} systems were evaluated on a weighted scale (critical ×3, major ×2, minor ×1; Monitor = half credit). The full item-level data is available on request.${cur.notes?`<br><br><b style="color:var(--ink)">Technician notes:</b> ${esc(cur.notes)}`:''}</p></div>
+ <div class="sign"><div>Inspector signature</div><div>Date</div></div>
+ <div class="rfoot"><span>Specifications and service intervals referenced from: ${esc(m?(m.sources||[]).join('; '):'')}</span><span>Condition at time of inspection. Not a warranty.</span></div>
+ </div>`}
+function finish(){cur.status='Complete';save();toast('Inspection marked complete');rep()}
+function rows(){const m=MODEL(cur.modelId);return ALL.map(it=>{const r=cur.results[it.key]||{};const mk=manualFor(it,m);return{InspectionID:cur.id,ModelID:cur.modelId,Make:m?.make||'',Model:m?.model||'',Serial:cur.serial,Year:cur.year,Hours:cur.hours,ItemNo:it.no,Section:it.sec,Checkpoint:it.name,Weight:it.w,Result:r.s?ST[r.s]:'',Note:r.n||'',RepairEstimate:r.s==='F'?r.c:r.s==='M'?Math.round(r.c*.3):0,ManualParts:mk?mk.parts.map(p=>p.pn).join(' '):'',Technician:cur.tech,Date:cur.date}})}
+function dl(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click()}
+function exportCSV(){const R=rows(),h=Object.keys(R[0]);dl(cur.id+'-results.csv',[h.join(','),...R.map(r=>h.map(k=>'"'+String(r[k]).replace(/"/g,'""')+'"').join(','))].join('\n'),'text/csv');toast('CSV downloaded')}
+function exportJSON(){const s=score(cur);const o={...cur,photos:undefined,score:s.pct,grade:s.grade[1],reconEstimate:s.recon,results:rows()};dl(cur.id+'.json',JSON.stringify(o,null,1),'application/json');toast('JSON downloaded')}
+
+function data(){head('Power Apps data model','How this prototype maps to SharePoint / Dataverse');
+ const T=(n,d,cols)=>`<div class="card"><div class="flex between"><h3 style="font-size:15px">${n}</h3><span class="tag">${d}</span></div><table class="mt">${cols.map(c=>`<tr><td class="small" style="padding:5px 8px"><code>${c[0]}</code></td><td class="small muted" style="padding:5px 8px">${c[1]}</td></tr>`).join('')}</table></div>`;
+ $('#view').innerHTML=`<p class="muted" style="margin-top:0">Download the import files: <a href="sharepoint-import/Models.csv">Models.csv</a> · <a href="sharepoint-import/ModelParts.csv">ModelParts.csv</a> · <a href="sharepoint-import/ModelMaintenance.csv">ModelMaintenance.csv</a> · <a href="sharepoint-import/ChecklistTemplate.csv">ChecklistTemplate.csv</a>.<br>Build the real app in Power Apps (Canvas, tablet layout) on these SharePoint lists. Each screen in this prototype is one Power Apps screen.</p>
+ <div class="grid g3">
+ ${T('Models','75 rows · from manuals',[['ModelID','Text (key) e.g. GM3150'],['Make / Model / Category','Text / Choice'],['EngineOilSpec, HydFluidSpec, TirePressure','Text'],['SourceManuals','Text']])}
+ ${T('ModelParts','721 rows',[['ModelID','Lookup → Models'],['PartNo','Text'],['Description','Text'],['ChangeInterval','Text'],['Capacity','Text']])}
+ ${T('ModelMaintenance','1,203 rows',[['ModelID','Lookup → Models'],['Interval','Text'],['IntervalHours','Number (parsed)'],['Task','Text']])}
+ ${T('ChecklistTemplate','100 rows',[['ItemNo','Number 1-100'],['Section','Choice (10)'],['Checkpoint','Text'],['Weight','Number 1-3'],['DefaultRepairCost','Currency'],['ManualKeywords','Text (for part matching)']])}
+ ${T('Inspections','1 row per unit',[['InspectionID','Text'],['ModelID','Lookup → Models'],['Serial, Year, Hours','Text / Number'],['Technician, Date, Location','Person / Date / Text'],['ServiceHistory','Choice'],['Score, Grade, ReconEstimate','Number / Text / Currency'],['Status','Choice: Draft, In progress, Complete'],['Photos','Attachments']])}
+ ${T('InspectionResults','100 rows per inspection',[['InspectionID','Lookup → Inspections'],['ItemNo','Lookup → ChecklistTemplate'],['Result','Choice: Pass, Monitor, Fail, N/A'],['Note','Text'],['RepairEstimate','Currency'],['Photo','Image / attachment']])}
+ </div>
+ <div class="grid g2 mt"><div class="card"><h3 style="font-size:15px">Power Fx: score on the Report screen</h3><pre>With({r: Filter(InspectionResults, InspectionID.Value = varIns.ID && Result.Value <> "N/A")},
+  Round(
+    Sum(r, LookUp(ChecklistTemplate, ItemNo = ThisRecord.ItemNo.Value).Weight
+           * Switch(Result.Value, "Pass", 1, "Monitor", 0.5, 0))
+    / Sum(r, LookUp(ChecklistTemplate, ItemNo = ThisRecord.ItemNo.Value).Weight) * 100, 0))</pre>
+ <h3 style="font-size:15px" class="mt">Pass / Monitor / Fail buttons (gallery row)</h3><pre>Patch(InspectionResults,
+  Coalesce(LookUp(InspectionResults, InspectionID.Value = varIns.ID && ItemNo.Value = ThisItem.ItemNo),
+           Defaults(InspectionResults)),
+  {InspectionID: varInsLookup, ItemNo: ThisItem, Result: {Value: "Fail"}})</pre></div>
+ <div class="card"><h3 style="font-size:15px">Manual hint under each checkpoint</h3><pre>Concat(
+  Filter(ModelParts, ModelID.Value = varIns.ModelID &&
+    !IsBlank(Search(Split(ThisItem.ManualKeywords, ","), Description, "Result"))),
+  PartNo & " " & Description & "; ")</pre>
+ <h3 style="font-size:15px" class="mt">Buyer report output</h3><p class="small muted">Use a Power Automate flow triggered by "Mark complete": populate a Word template (Word Online connector) from Inspections + InspectionResults, convert to PDF, save to SharePoint /Reports and attach to the listing. The Print view of this prototype shows the report layout.</p>
+ <h3 style="font-size:15px" class="mt">Exports</h3><p class="small muted">The CSV export on the Report screen produces exactly the InspectionResults columns, so test data can be imported straight into the SharePoint list.</p></div></div>`}
+
+load();go('home');
+</script>
+</body>
+</html>
