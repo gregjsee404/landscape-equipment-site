@@ -124,30 +124,28 @@ pre{background:#0f2233;color:#d7e6f3;padding:12px;border-radius:10px;overflow:au
 <div class="toast" id="toast"></div>
 <script src="models.js"></script>
 <script src="checklist.js"></script>
+<script src="examples.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt$=n=>'$'+Math.round(n||0).toLocaleString();
-const ICON={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',unit:'<rect x="3" y="8" width="13" height="8" rx="1"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="17" r="3"/><path d="M16 11h3l2 3"/>',check:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/>',svc:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',rep:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',data:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'};
+const ICON={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',unit:'<rect x="3" y="8" width="13" height="8" rx="1"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="17" r="3"/><path d="M16 11h3l2 3"/>',check:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/>',svc:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',rep:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',parts:'<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>',data:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'};
 const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
 const ST={P:'Pass',M:'Monitor',F:'Fail',N:'N/A'};
-const KEY='rdx-inspect-v1';
+const KEY='rdx-inspect-v3';
 let DB,cur=null,view='home',sec=0;
 const MODEL=id=>MODELS.find(m=>m.id===id);
 const ALL=[];SECTIONS.forEach((s,si)=>s.items.forEach((it,ii)=>ALL.push({key:s.id+'-'+(ii+1),no:si*10+ii+1,sec:s.name,secId:s.id,name:it[0],w:it[1],c:it[2],k:it[3]})));
 
 function seed(){
- const r={};const set=(no,s,n,c)=>{const it=ALL[no-1];r[it.key]={s,n:n||'',c:c??it.c}};
- ALL.forEach(it=>r[it.key]={s:'P',n:'',c:it.c});
- set(5,'M','Records for last 2 seasons only');set(9,'N','No recall database hit');
- set(19,'M','Fan belt glazed, tension OK');set(23,'F','Fuel filter dark, water in bowl',60);set(25,'M','Element dirty, replace before delivery');
- set(32,'M','Fins 15% bent, combed');set(43,'M','Indicator near red');set(44,'F','Rear reel hose abraded at clamp',180);
- set(56,'M','~40% tread remaining');set(66,'N','No prior repairs');set(70,'M','Fading on hood, minor scuffs');
- set(72,'M','Bedknife ~30% life, #2 unit');set(78,'F','#3 front roller bearing rough',140);set(81,'M','Battery 2022, passes load test at 9.8 V');set(90,'N','Not equipped');
- const a={id:'INS-1042',modelId:'GM3150',serial:'316000412',year:'2017',hours:'2140',location:'Riverside Yard, Bay 3',tech:'M. Alvarez',date:'2026-12-08',cost:'6500',price:'11900',seller:'Trade-in, Pine Ridge GC',notes:'Unit runs strong. Cutting units recently ground (per seller).',results:r,svc:{'Change the engine oil.':true,'Replace the fuel filter.':true,'Service the air cleaner cartridge (more frequently when operating conditions are':true},hist:'unknown',photos:[],status:'In progress'};
- const b={id:'INS-1041',modelId:'7700A',serial:'TC7700A030455',year:'2015',hours:'4380',location:'Riverside Yard',tech:'D. Chen',date:'2026-12-05',cost:'9000',price:'17500',seller:'Auction lot 118',notes:'',results:Object.fromEntries(ALL.map(it=>[it.key,{s:it.no%17==0?'F':it.no%7==0?'M':'P',n:'',c:it.c}])),svc:{},hist:'unknown',photos:[],status:'Complete'};
- const c={id:'INS-1040',modelId:'GDM4000D',serial:'30604-312000155',year:'2012',hours:'',location:'Riverside Yard',tech:'M. Alvarez',date:'2026-12-04',cost:'',price:'',seller:'',notes:'',results:{},svc:{},hist:'unknown',photos:[],status:'Draft'};
- return {list:[a,b,c]};
+ const list=EXAMPLES.map(e=>{const fm={};e.f.forEach(([no,st,n,c])=>fm[no]={st,n,c});const upTo=e.upTo??100;const results={};
+  ALL.forEach(it=>{const x=fm[it.no];if(it.no>upTo&&!(x&&upTo>0&&it.no<=upTo))return;results[it.key]=x?{s:x.st,n:x.n||'',c:x.c??it.c}:{s:'P',n:'',c:it.c}});
+  const ins={id:e.id,modelId:e.modelId,serial:e.serial,year:e.year,hours:e.hours,location:e.location,tech:e.tech,date:e.date,cost:e.cost,price:e.price,seller:e.seller,notes:e.notes,results,svc:{},hist:'unknown',photos:[],status:e.status};
+  services(ins).forEach(x=>{if((e.svc||[]).some(p=>x.task.toLowerCase().startsWith(p.toLowerCase())))ins.svc[x.task.slice(0,60)]=true});
+  return ins});
+ list.sort((x,y)=>y.id.localeCompare(x.id));const db={list,orders:[]};
+ const mk=(insId,prio,status,date)=>{const ins=list.find(i=>i.id===insId),m=MODEL(ins.modelId);const L=poLines(ins).filter(l=>l.inc);db.orders.push({id:'PR-'+(5001+db.orders.length),ins:insId,unit:`${m.make} ${m.model} SN ${ins.serial}`,vendor:DEALER[m.make],date,by:ins.tech,prio,needBy:'',status,lines:L.map(l=>({pn:l.pn,desc:l.desc,qty:l.qty,price:'',reason:l.reasons.join('; '),note:''}))})};
+ mk('INS-1041','Standard','Ordered','2026-12-05');mk('INS-1042','Rush (unit sold)','Requested','2026-12-08');db.orders.reverse();return db;
 }
 function load(){try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){DB=null}if(!DB||!DB.list)DB=seed()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('Browser storage full; photos may not be saved')}}
@@ -155,12 +153,13 @@ function resetDemo(){DB=seed();save();cur=null;go('home')}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
 
 /* ---------- scoring ---------- */
-function score(ins){let tot=0,got=0,done=0,cnt={P:0,M:0,F:0,N:0},recon=0;const bySec={};
+function score(ins){let pen=0,done=0,cnt={P:0,M:0,F:0,N:0},recon=0;const bySec={};
  ALL.forEach(it=>{const r=ins.results[it.key];const b=bySec[it.secId]||(bySec[it.secId]={tot:0,got:0,name:it.sec});
-  if(!r)return;done++;cnt[r.s]++;if(r.s==='N')return;tot+=it.w;b.tot+=it.w;const v=r.s==='P'?1:r.s==='M'?.5:0;got+=it.w*v;b.got+=it.w*v;
+  if(!r)return;done++;cnt[r.s]++;if(r.s==='N')return;b.tot+=it.w;const v=r.s==='P'?1:r.s==='M'?.6:0;b.got+=it.w*v;
+  pen+=r.s==='F'?it.w*1.5:r.s==='M'?it.w*.4:0;
   if(r.s==='F')recon+=+r.c||0;if(r.s==='M')recon+=(+r.c||0)*.3});
- const pct=tot?Math.round(got/tot*100):0;return{pct,done,cnt,recon,bySec,grade:grade(pct)}}
-function grade(p){return p>=90?['A','Certified Excellent','#1f8a4c']:p>=80?['B','Certified Good','#1a6aa3']:p>=70?['C','Fair / Working','#b7791f']:['D','As-Is','#c0392b']}
+ const pct=done?Math.max(0,Math.round(100-pen)):0;return{pct,done,cnt,recon,bySec,grade:grade(pct)}}
+function grade(p){return p>=90?['A','Certified Excellent','#1f8a4c']:p>=80?['B','Certified Good','#1a6aa3']:p>=65?['C','Fair / Working','#b7791f']:['D','As-Is','#c0392b']}
 
 /* ---------- manual knowledge ---------- */
 function manualFor(it,m){if(!m||!it.k.length)return null;const ks=it.k.map(k=>k.toLowerCase());
@@ -184,10 +183,10 @@ function services(ins){const m=MODEL(ins.modelId);if(!m)return[];const h=+ins.ho
  return out.sort((a,b)=>(b.due-a.due)||((a.n||99999)-(b.n||99999)))}
 
 /* ---------- chrome ---------- */
-function rail(){const has=!!cur;const nav=[['home','Home'],['unit','Unit'],['check','Checklist'],['svc','Service'],['rep','Report'],['data','Data']];
+function rail(){const has=!!cur;const nav=[['home','Home'],['unit','Unit'],['check','Checklist'],['svc','Service'],['parts','Parts'],['rep','Report'],['data','Data']];
  $('#rail').innerHTML='<div class="logo">RDX</div>'+nav.map(([v,l])=>`<button class="nav ${view===v?'on':''}" ${(!has&&!['home','data'].includes(v))?'disabled':''} onclick="go('${v}')">${svg(v)}${l}</button>`).join('')}
 function head(t,c,a){$('#ttl').textContent=t;$('#crumb').innerHTML=c||'';$('#topActions').innerHTML=a||''}
-function go(v){view=v;rail();({home,unit,check,svc,rep,data})[v]();$('.content').scrollTop=0}
+function go(v){view=v;rail();({home,unit,check,svc,parts,rep,data})[v]();$('.content').scrollTop=0}
 function open_(id){cur=DB.list.find(x=>x.id===id);go(cur.status==='Draft'?'unit':'check')}
 function curLabel(){const m=MODEL(cur.modelId);return `${cur.id} · ${m?m.make+' '+m.model:'No model'} · SN ${esc(cur.serial||'-')}`}
 
@@ -199,7 +198,7 @@ function home(){cur=cur&&DB.list.includes(cur)?cur:null;rail();
  $('#view').innerHTML=`<div class="grid g4 mb">
   <div class="card kpi"><div class="v">${DB.list.length}</div><div class="l">Inspections</div></div>
   <div class="card kpi"><div class="v">${done}</div><div class="l">Completed, ready to list</div></div>
-  <div class="card kpi"><div class="v">100</div><div class="l">Checkpoints in 10 sections</div></div>
+  <div class="card kpi"><div class="v">${(DB.orders||[]).filter(o=>!['Received','Installed'].includes(o.status)).length}</div><div class="l">Open parts requests</div></div>
   <div class="card kpi"><div class="v">${withData}/75</div><div class="l">Models with manual data loaded</div></div></div>
   <div class="card"><table><thead><tr><th>Inspection</th><th>Unit</th><th>Hours</th><th>Technician</th><th>Progress</th><th>Score</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
   <p class="small muted mt">Tap an inspection to open it. The flow mirrors the Power Apps screens: Unit intake → 100-point checklist → Service due (from manuals) → Buyer report → Data export to SharePoint.</p>`}
@@ -249,7 +248,7 @@ function markRest(){ALL.filter(a=>a.secId===SECTIONS[sec].id&&!cur.results[a.key
 function itemPhoto(k,f){if(!f)return;const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,420/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);cur.results[k].p=c.toDataURL('image/jpeg',.7);save();check()};img.src=e.target.result};r.readAsDataURL(f)}
 
 function svc(){const m=MODEL(cur.modelId),L=services(cur);
- head('Service due (from manual)',curLabel(),`${modelSelect('hdrsel')}<button class="btn pri" onclick="go('rep')">Next: Report →</button>`);
+ head('Service due (from manual)',curLabel(),`${modelSelect('hdrsel')}<button class="btn pri" onclick="go('parts')">Next: Order parts →</button>`);
  if(!m){$('#view').innerHTML='<div class="card muted">Select a model on the Unit screen first.</div>';return}
  const fails=ALL.filter(it=>['F','M'].includes(cur.results[it.key]?.s));
  const dueN=L.filter(x=>x.due).length,doneN=L.filter(x=>cur.svc[x.task.slice(0,60)]).length;
@@ -258,6 +257,52 @@ function svc(){const m=MODEL(cur.modelId),L=services(cur);
  <table class="mt"><thead><tr><th style="width:40px">Done</th><th>Interval</th><th>Task</th><th>Next due</th><th>Parts</th></tr></thead><tbody>${L.map(x=>{const k=x.task.slice(0,60);return `<tr><td><input type="checkbox" ${cur.svc[k]?'checked':''} onchange="cur.svc[${JSON.stringify(k).replace(/"/g,'&quot;')}]=this.checked;save()"></td><td><span class="pill ${x.due?'p-M':'p-N'}">${esc(x.iv)}</span></td><td>${esc(x.task)}</td><td class="small">${x.next?`${x.next.toLocaleString()} h <span class="muted">(${x.left} h)</span>`:'—'}</td><td class="small">${x.parts.map(p=>`<code>${esc(p.pn)}</code> ${esc(p.desc)}`).join('<br>')}</td></tr>`}).join('')||'<tr><td colspan="5" class="muted">No hour-based intervals in this model\'s manual extract.</td></tr>'}</tbody></table></div>
  <div class="card"><h3 style="font-size:16px">Reconditioning from inspection findings</h3><table class="mt"><thead><tr><th>#</th><th>Checkpoint</th><th>Result</th><th>Note</th><th>Matching parts</th><th style="text-align:right">Est. $</th></tr></thead><tbody>${fails.map(it=>{const r=cur.results[it.key],mk=manualFor(it,m);return `<tr><td>${it.no}</td><td>${esc(it.name)}</td><td><span class="pill p-${r.s}">${ST[r.s]}</span></td><td class="small">${esc(r.n)}</td><td class="small">${mk?mk.parts.slice(0,2).map(p=>`<code>${esc(p.pn)}</code> ${esc(p.desc)}`).join('<br>'):''}</td><td style="text-align:right">${fmt$(r.s==='F'?r.c:r.c*.3)}</td></tr>`}).join('')||'<tr><td colspan="6" class="muted">No Fail or Monitor items.</td></tr>'}</tbody><tfoot><tr><td colspan="5" style="text-align:right"><b>Estimated reconditioning</b><div class="small muted">Fail = full estimate, Monitor = 30%</div></td><td style="text-align:right"><b>${fmt$(score(cur).recon)}</b></td></tr></tfoot></table></div>`}
 
+
+/* ---------- parts order request ---------- */
+const DEALER={'Toro':'Toro distributor','John Deere':'John Deere Golf dealer','Jacobsen':'Jacobsen dealer','Salsco':'Salsco direct'};
+function unitsQty(m,desc){const d=desc.toLowerCase();if(!/bedknife|stationary knife|knife|reel|blade|roller|scraper|spark/.test(d))return 1;
+ if(/spark/.test(d))return /walk|1000|flex|220|260|180/i.test(m.model)?1:2;
+ if(/Fairway/.test(m.category))return 5;if(/Greens/.test(m.category))return /walk|1000|flex|220|260|180|2100/i.test(m.model)?1:3;
+ if(/Rotary/.test(m.category))return /blade/.test(d)?(/5900|5910|1600|AR522|R311|HR9016/i.test(m.model)?5:3):1;return 1}
+function poLines(ins){const m=MODEL(ins.modelId);if(!m)return[];const L={};ins.po=ins.po||{};
+ const add=(p,reason,inc,alt)=>{const k=p.pn;if(!L[k])L[k]={pn:p.pn,desc:p.desc,qty:unitsQty(m,p.desc),reasons:[],inc:false,price:''};L[k].reasons.push(alt?reason+' (alternative: pick one)':reason);L[k].inc=L[k].inc||(inc&&!alt)};
+ services(ins).filter(x=>x.due&&!ins.svc[x.task.slice(0,60)]).forEach(x=>{const exact=x.parts.filter(p=>p.desc===x.task);(exact.length?exact:x.parts).forEach((p,i)=>add(p,'Service: '+x.task.replace(/\.$/,''),true,i>0))});
+ ALL.forEach(it=>{const r=ins.results[it.key];if(!r||!['F','M'].includes(r.s))return;const mk=manualFor(it,m);if(!mk)return;
+  mk.parts.slice(0,2).forEach((p,i)=>add(p,`#${it.no} ${ST[r.s]}: ${it.name}`,r.s==='F',i>0))});
+ ALL.forEach(it=>{const r=ins.results[it.key];if(!r||r.s!=='F'||!(+r.c>0))return;const mk=manualFor(it,m);if(mk&&mk.parts.length)return;
+  add({pn:'LOOKUP-'+it.no,desc:'Part no. needed from dealer: '+(r.n||it.name)},`#${it.no} Fail: ${it.name}`,true)});
+ (ins.poCustom||[]).forEach((c,i)=>L['C'+i]={...c,reasons:[c.reason||'Added by technician'],inc:true,custom:i});
+ return Object.entries(L).map(([k,l])=>{const o=ins.po[k]||{};return{...l,key:k,inc:o.inc??l.inc,qty:o.qty??l.qty,price:o.price??l.price,note:o.note||''}})}
+function poSet(k,f,v){cur.po=cur.po||{};cur.po[k]=cur.po[k]||{};cur.po[k][f]=v;save();if(f!=='note')parts()}
+function poAdd(){const pn=$('#npn').value.trim(),desc=$('#ndesc').value.trim();if(!pn&&!desc)return;(cur.poCustom=cur.poCustom||[]).push({pn:pn||'TBD',desc:desc||'Part',qty:+$('#nqty').value||1,price:$('#nprice').value,reason:$('#nreason').value});save();parts()}
+function parts(){const m=MODEL(cur.modelId);
+ head('Parts order request',curLabel(),`<button class="btn" onclick="go('rep')">Report →</button><button class="btn pri" onclick="submitPO()">Submit request</button>`);
+ if(!m){$('#view').innerHTML='<div class="card muted">Select a model first.</div>';return}
+ const L=poLines(cur),inc=L.filter(l=>l.inc),tot=inc.reduce((a,l)=>a+(+l.price||0)*(+l.qty||0),0);
+ const orders=(DB.orders||[]).filter(o=>o.ins===cur.id);
+ $('#view').innerHTML=`<div class="grid g4 mb"><div class="card kpi"><div class="v">${L.length}</div><div class="l">Parts suggested from manual + findings</div></div><div class="card kpi"><div class="v">${inc.length}</div><div class="l">Lines on this request</div></div><div class="card kpi"><div class="v">${inc.reduce((a,l)=>a+(+l.qty||0),0)}</div><div class="l">Total quantity</div></div><div class="card kpi"><div class="v">${tot?fmt$(tot):'—'}</div><div class="l">Est. parts cost (where priced)</div></div></div>
+ <div class="card mb"><div class="flex between wrap"><div><h3 style="font-size:16px">Request for ${esc(m.make+' '+m.model)} · SN ${esc(cur.serial||'—')}</h3><div class="small muted">Vendor: ${DEALER[m.make]||'Dealer'} · Part numbers from ${esc((m.sources||[]).join('; '))}</div></div>
+  <div class="flex"><div class="field"><label class="lbl">Priority</label><select id="prio"><option>Standard</option><option>Rush (unit sold)</option><option>Stock / no rush</option></select></div><div class="field"><label class="lbl">Needed by</label><input type="date" id="needby"></div></div></div>
+ <table class="mt"><thead><tr><th style="width:38px">Order</th><th>Part no.</th><th>Description</th><th>Why</th><th style="width:70px">Qty</th><th style="width:100px">Unit $</th><th>Note</th></tr></thead><tbody>
+ ${L.map(l=>`<tr style="${l.inc?'':'opacity:.55'}"><td><input type="checkbox" ${l.inc?'checked':''} onchange="poSet('${l.key}','inc',this.checked)"></td><td>${l.pn.startsWith('LOOKUP')?'<span class="pill p-M">Dealer lookup</span>':`<code style="color:var(--blue);font-weight:600">${esc(l.pn)}</code>`}</td><td>${esc(l.desc)}</td><td class="small muted">${l.reasons.map(esc).join('<br>')}</td>
+  <td><input class="cost" style="width:60px" type="number" min="0" value="${esc(l.qty)}" onchange="poSet('${l.key}','qty',this.value)"></td><td><input class="cost" style="width:90px" type="number" placeholder="price" value="${esc(l.price)}" onchange="poSet('${l.key}','price',this.value)"></td><td><input class="cost" style="width:130px" type="text" value="${esc(l.note)}" onchange="poSet('${l.key}','note',this.value)"></td></tr>`).join('')||'<tr><td colspan="7" class="muted">No parts needed: no Fail/Monitor findings with matching parts and all due services are done.</td></tr>'}
+ </tbody></table>
+ <div class="flex wrap mt" style="align-items:flex-end;border-top:1px solid var(--line);padding-top:12px"><span class="lbl" style="width:100%">Add a part not in the manual list</span>
+  <input id="npn" class="cost" style="width:120px" placeholder="Part no."><input id="ndesc" class="cost" style="width:220px" placeholder="Description"><input id="nqty" class="cost" style="width:60px" type="number" value="1"><input id="nprice" class="cost" style="width:90px" type="number" placeholder="Unit $"><input id="nreason" class="cost" style="width:200px" placeholder="Reason"><button class="btn sm" onclick="poAdd()">+ Add line</button></div></div>
+ <div class="card"><div class="flex between"><h3 style="font-size:16px">Submitted requests for this unit</h3><span class="small muted">In Power Apps these go to the PartRequests list and an approval flow emails the parts desk</span></div>
+ <table class="mt"><thead><tr><th>Request</th><th>Submitted</th><th>Lines</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody>${orders.map(o=>`<tr><td><b>${o.id}</b></td><td class="small">${esc(o.date)} · ${esc(o.by)}</td><td>${o.lines.length} lines · ${o.lines.reduce((a,l)=>a+(+l.qty||0),0)} pcs</td><td>${esc(o.prio)}</td>
+  <td><select onchange="setPO('${o.id}',this.value)">${['Requested','Approved','Ordered','Received','Installed'].map(x=>`<option ${o.status===x?'selected':''}>${x}</option>`).join('')}</select></td><td><button class="btn sm" onclick="printPO('${o.id}')">Print</button> <button class="btn sm" onclick="poCSV('${o.id}')">CSV</button> <button class="btn sm" onclick="poMail('${o.id}')">Email</button></td></tr>`).join('')||'<tr><td colspan="6" class="muted">None yet.</td></tr>'}</tbody></table></div>`}
+function submitPO(){const L=poLines(cur).filter(l=>l.inc&&+l.qty>0);if(!L.length){toast('No lines selected');return}const m=MODEL(cur.modelId);
+ DB.orders=DB.orders||[];const n=Math.max(5000,...DB.orders.map(o=>+o.id.split('-')[1]))+1;
+ DB.orders.unshift({id:'PR-'+n,ins:cur.id,unit:`${m.make} ${m.model} SN ${cur.serial}`,vendor:DEALER[m.make],date:new Date().toISOString().slice(0,10),by:cur.tech||'Technician',prio:$('#prio').value,needBy:$('#needby').value,status:'Requested',lines:L.map(l=>({pn:l.pn,desc:l.desc,qty:l.qty,price:l.price,reason:l.reasons.join('; '),note:l.note}))});
+ save();parts();toast('Parts request PR-'+n+' submitted')}
+function setPO(id,v){DB.orders.find(o=>o.id===id).status=v;save();toast(id+' → '+v)}
+function poCSV(id){const o=DB.orders.find(x=>x.id===id);const h=['RequestID','InspectionID','Unit','Vendor','PartNo','Description','Qty','UnitPrice','Reason','Note','Priority','NeededBy','Status'];
+ dl(id+'.csv',[h.join(','),...o.lines.map(l=>[o.id,o.ins,o.unit,o.vendor,l.pn,l.desc,l.qty,l.price,l.reason,l.note,o.prio,o.needBy,o.status].map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','))].join('\n'),'text/csv')}
+function poMail(id){const o=DB.orders.find(x=>x.id===id);const body=`Parts request ${o.id}\nUnit: ${o.unit} (${o.ins})\nPriority: ${o.prio}${o.needBy?' · needed by '+o.needBy:''}\n\n`+o.lines.map(l=>`${l.qty} x ${l.pn}  ${l.desc}`).join('\n');
+ location.href='mailto:?subject='+encodeURIComponent(`Parts request ${o.id} - ${o.unit}`)+'&body='+encodeURIComponent(body)}
+function printPO(id){const o=DB.orders.find(x=>x.id===id);const w=window.open('','_blank');
+ w.document.write(`<html><head><title>${o.id}</title><style>body{font:13px Inter,Arial,sans-serif;padding:30px;color:#16212b}h1{font-size:20px;color:#0f3b5f;margin:0}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border-bottom:1px solid #ccd;padding:7px;text-align:left}th{font-size:11px;text-transform:uppercase;color:#5d6b78}code{font-weight:600}</style></head><body><h1>Riv Doggie Exchange · Parts Request ${o.id}</h1><p>${esc(o.unit)} · Inspection ${o.ins}<br>Vendor: ${esc(o.vendor)} · Priority: ${esc(o.prio)}${o.needBy?' · Needed by '+o.needBy:''}<br>Requested by ${esc(o.by)} on ${o.date} · Status: ${o.status}</p><table><tr><th>Qty</th><th>Part no.</th><th>Description</th><th>Reason</th><th>Unit $</th></tr>${o.lines.map(l=>`<tr><td>${l.qty}</td><td><code>${esc(l.pn)}</code></td><td>${esc(l.desc)}</td><td>${esc(l.reason)}</td><td>${esc(l.price)}</td></tr>`).join('')}</table><p style="margin-top:40px">Approved by: ____________________ &nbsp; PO #: ____________</p><script>print()<\/script></body></html>`);w.document.close()}
 function ringSVG(p,col){const r=54,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 132 132"><circle cx="66" cy="66" r="${r}" fill="none" stroke="#e8eef3" stroke-width="12"/><circle cx="66" cy="66" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 66 66)"/><text x="66" y="66" text-anchor="middle" font-family="Space Grotesk" font-size="34" font-weight="700" fill="#0f3b5f">${p}</text><text x="66" y="88" text-anchor="middle" font-family="Inter" font-size="11" fill="#5d6b78">of 100</text></svg>`}
 function rep(){const m=MODEL(cur.modelId),s=score(cur),g=s.grade,L=services(cur);
  head('Buyer inspection report',curLabel(),`<button class="btn" onclick="exportCSV()">Export CSV</button><button class="btn" onclick="exportJSON()">Export JSON</button><button class="btn" onclick="finish()">Mark complete</button><button class="btn pri" onclick="window.print()">Print / Save PDF</button>`);
@@ -273,7 +318,7 @@ function rep(){const m=MODEL(cur.modelId),s=score(cur),g=s.grade,L=services(cur)
  <div class="rsec"><h4>Service performed before sale (to manufacturer schedule)</h4>${svcDone.length?`<ul class="small" style="margin:0;padding-left:18px">${svcDone.map(x=>`<li>${esc(x.task)} <span class="muted">(${esc(x.iv)})</span>${x.parts.length?` · parts ${x.parts.map(p=>esc(p.pn)).join(', ')}`:''}</li>`).join('')}</ul>`:'<p class="small muted">None recorded yet. Tick services on the Service screen.</p>'}
  ${m&&Object.keys(m.specs||{}).length?`<div class="kb" style="margin-top:10px">${Object.entries(m.specs).map(([k,v])=>`<div><span class="muted">${esc(k.replace(/_/g,' '))}</span><b>${esc(v)}</b></div>`).join('')}</div>`:''}</div>
  ${(cur.photos||[]).length?`<div class="rsec"><h4>Photos</h4><div class="photos">${cur.photos.map(p=>`<img src="${p}">`).join('')}</div></div>`:''}
- <div class="rsec"><h4>Inspection detail</h4><p class="small muted" style="margin:0">All 100 checkpoints across ${SECTIONS.length} systems were evaluated on a weighted scale (critical ×3, major ×2, minor ×1; Monitor = half credit). The full item-level data is available on request.${cur.notes?`<br><br><b style="color:var(--ink)">Technician notes:</b> ${esc(cur.notes)}`:''}</p></div>
+ <div class="rsec"><h4>Inspection detail</h4><p class="small muted" style="margin:0">All 100 checkpoints across ${SECTIONS.length} systems were evaluated. Each finding deducts points by severity: a Fail deducts 1.5 × the checkpoint weight and a Monitor deducts 0.4 × (critical = 3, major = 2, minor = 1). Grades: A 90+, B 80+, C 65+, D below 65. The full item-level data is available on request.${cur.notes?`<br><br><b style="color:var(--ink)">Technician notes:</b> ${esc(cur.notes)}`:''}</p></div>
  <div class="sign"><div>Inspector signature</div><div>Date</div></div>
  <div class="rfoot"><span>Specifications and service intervals referenced from: ${esc(m?(m.sources||[]).join('; '):'')}</span><span>Condition at time of inspection. Not a warranty.</span></div>
  </div>`}
@@ -292,13 +337,14 @@ function data(){head('Power Apps data model','How this prototype maps to SharePo
  ${T('ModelMaintenance','1,203 rows',[['ModelID','Lookup → Models'],['Interval','Text'],['IntervalHours','Number (parsed)'],['Task','Text']])}
  ${T('ChecklistTemplate','100 rows',[['ItemNo','Number 1-100'],['Section','Choice (10)'],['Checkpoint','Text'],['Weight','Number 1-3'],['DefaultRepairCost','Currency'],['ManualKeywords','Text (for part matching)']])}
  ${T('Inspections','1 row per unit',[['InspectionID','Text'],['ModelID','Lookup → Models'],['Serial, Year, Hours','Text / Number'],['Technician, Date, Location','Person / Date / Text'],['ServiceHistory','Choice'],['Score, Grade, ReconEstimate','Number / Text / Currency'],['Status','Choice: Draft, In progress, Complete'],['Photos','Attachments']])}
+ ${T('PartRequests','1 row per request',[['RequestID','Text'],['InspectionID','Lookup → Inspections'],['Vendor, Priority, NeededBy','Choice / Date'],['Status','Choice: Requested, Approved, Ordered, Received, Installed'],['RequestedBy','Person']])}
+ ${T('PartRequestLines','1 row per part',[['RequestID','Lookup → PartRequests'],['PartNo, Description','Text (from ModelParts)'],['Qty, UnitPrice','Number / Currency'],['Reason','Text (service task or failed checkpoint)']])}
  ${T('InspectionResults','100 rows per inspection',[['InspectionID','Lookup → Inspections'],['ItemNo','Lookup → ChecklistTemplate'],['Result','Choice: Pass, Monitor, Fail, N/A'],['Note','Text'],['RepairEstimate','Currency'],['Photo','Image / attachment']])}
  </div>
- <div class="grid g2 mt"><div class="card"><h3 style="font-size:15px">Power Fx: score on the Report screen</h3><pre>With({r: Filter(InspectionResults, InspectionID.Value = varIns.ID && Result.Value <> "N/A")},
-  Round(
-    Sum(r, LookUp(ChecklistTemplate, ItemNo = ThisRecord.ItemNo.Value).Weight
-           * Switch(Result.Value, "Pass", 1, "Monitor", 0.5, 0))
-    / Sum(r, LookUp(ChecklistTemplate, ItemNo = ThisRecord.ItemNo.Value).Weight) * 100, 0))</pre>
+ <div class="grid g2 mt"><div class="card"><h3 style="font-size:15px">Power Fx: score on the Report screen</h3><pre>Max(0, Round(100 - Sum(
+  Filter(InspectionResults, InspectionID.Value = varIns.ID),
+  LookUp(ChecklistTemplate, ItemNo = ThisRecord.ItemNo.Value).Weight
+    * Switch(Result.Value, "Fail", 1.5, "Monitor", 0.4, 0)), 0))</pre>
  <h3 style="font-size:15px" class="mt">Pass / Monitor / Fail buttons (gallery row)</h3><pre>Patch(InspectionResults,
   Coalesce(LookUp(InspectionResults, InspectionID.Value = varIns.ID && ItemNo.Value = ThisItem.ItemNo),
            Defaults(InspectionResults)),
@@ -308,6 +354,7 @@ function data(){head('Power Apps data model','How this prototype maps to SharePo
     !IsBlank(Search(Split(ThisItem.ManualKeywords, ","), Description, "Result"))),
   PartNo & " " & Description & "; ")</pre>
  <h3 style="font-size:15px" class="mt">Buyer report output</h3><p class="small muted">Use a Power Automate flow triggered by "Mark complete": populate a Word template (Word Online connector) from Inspections + InspectionResults, convert to PDF, save to SharePoint /Reports and attach to the listing. The Print view of this prototype shows the report layout.</p>
+ <h3 style="font-size:15px" class="mt">Parts request flow</h3><p class="small muted">Submit on the Parts screen → Patch PartRequests + ForAll(PartRequestLines) → Power Automate "When an item is created" → Approvals to the service manager → email the parts desk / dealer, and the status updates back on the request.</p>
  <h3 style="font-size:15px" class="mt">Exports</h3><p class="small muted">The CSV export on the Report screen produces exactly the InspectionResults columns, so test data can be imported straight into the SharePoint list.</p></div></div>`}
 
 load();go('home');
